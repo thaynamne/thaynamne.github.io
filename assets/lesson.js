@@ -3,6 +3,12 @@ const root=document.getElementById('app'), grade=window.LESSON_DATA;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const total=grade.subjects.reduce((n,s)=>n+s.units.reduce((m,u)=>m+u.questions.length,0),0);
 let score=0, done=0, curSub=0, curWeek=0;
+// Mở thẳng một môn/tuần qua địa chỉ: ?mon=toan|tv|en&tuan=11
+(function(){try{const q=new URLSearchParams(location.search),m=(q.get('mon')||'').toLowerCase(),t=parseInt(q.get('tuan'),10);
+ const key={toan:'toán',tv:'tiếng việt',en:'english',ta:'english'}[m]||m;
+ if(key){const si=grade.subjects.findIndex(s=>s.name.toLowerCase().includes(key));if(si>=0)curSub=si}
+ if(t){const ui=grade.subjects[curSub].units.findIndex(u=>new RegExp('^Tuần '+t+'\\b').test(u.title));if(ui>=0)curWeek=ui}}catch(_){}})();
+function docsHTML(u){if(!u.docs||!u.docs.length)return '';return `<div class="docs"><div class="docs-h">🖨️ Phiếu in của thầy (PDF, Word)</div>${u.docs.map(d=>`<div class="doc"><div class="doc-t"><b>${esc(d.t)}</b>${d.d?`<span class="tiny">${esc(d.d)}</span>`:''}</div><div class="doc-b">${d.pdf?`<a class="docbtn" href="${esc(d.pdf)}" target="_blank" rel="noopener">📄 Xem / in PDF</a>`:''}${d.docx?`<a class="docbtn w" href="${esc(d.docx)}" download>⬇️ Tải Word</a>`:''}</div></div>`).join('')}</div>`}
 const state={}; // id -> {done:1, good:bool, picked:oi|value}
 const TYPE_NAME={choice:'Trắc nghiệm',fill:'Điền vào chỗ trống',tf:'Đúng hay Sai'};
 const qtype=q=>q.type||'choice';
@@ -29,6 +35,7 @@ function questionHTML(q,si,ui,qi){
 function render(){
  const s=grade.subjects[curSub], u=s.units[curWeek];
  let html=header()+`<section class="subject"><h2>${esc(s.name)} · ${esc(u.title)}</h2>`;
+ html+=docsHTML(u);
  html+=u.questions.map((q,qi)=>questionHTML(q,curSub,curWeek,qi)).join('');
  html+=`<div class="navrow">${curWeek>0?`<button class="navbtn" data-goweek="${curWeek-1}">← Tuần ${curWeek}</button>`:'<span></span>'}${curWeek<s.units.length-1?`<button class="navbtn" data-goweek="${curWeek+1}">Tuần ${curWeek+2} →</button>`:''}</div></section><div class="footer">Thầy Nam Nè! · Cùng học từng chút một 💛</div>`;
  root.innerHTML=html; bind();
