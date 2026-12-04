@@ -62,6 +62,12 @@
   .btn-photo { display: block; background: #e65100; color: #fff; font-size: clamp(22px, 4.5vw, 32px); font-weight: 900; padding: 16px; border-radius: 18px; text-align: center; cursor: pointer; box-shadow: 0 6px 0 #bf360c; border: 4px solid #bf360c; }
   .btn-drive { display: block; background: #1565c0; color: #fff; font-size: clamp(19px, 3.6vw, 26px); font-weight: 900; padding: 13px; border-radius: 18px; text-align: center; text-decoration: none; margin-top: 10px; border: 4px solid #0d47a1; }
   .photo-preview { display: none; max-width: 100%; max-height: 20svh; margin: 10px auto 0; border-radius: 14px; border: 4px solid #2e7d32; }
+  .photo-status { font-size: clamp(16px, 3vw, 21px); font-weight: 900; color: #2e7d32; margin-top: 8px; min-height: 26px; }
+  .chart { display: flex; align-items: flex-end; gap: 10px; height: 32svh; width: 100%; padding: 8px 6px 0; border-bottom: 4px solid #0d47a1; }
+  .col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+  .col .bar2 { width: 72%; border: 3px solid rgba(0,0,0,.35); border-bottom: none; border-radius: 10px 10px 0 0; min-height: 5px; transition: height .4s; }
+  .col .val { font-weight: 900; font-size: clamp(16px, 3vw, 22px); }
+  .col .lab { font-weight: 900; margin-top: 6px; font-size: clamp(14px, 2.6vw, 18px); }
   .task-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; width: 100%; }
   .task-card { background: #fff; border: 4px solid #1565c0; border-radius: 14px; padding: 8px 2px; text-align: center; font-weight: 900; font-size: clamp(14px, 2.4vw, 18px); }
   .task-card .ml { font-size: clamp(20px, 3.6vw, 30px); color: #0d47a1; }
@@ -157,6 +163,7 @@
       <label class="btn-photo" for="photoCan">📷 CHỤP ẢNH MINH CHỨNG</label>
       <input id="photoCan" type="file" accept="image/*" capture="environment" hidden>
       <img class="photo-preview" id="previewCan" alt="Ảnh minh chứng trạm Cân">
+      <p class="photo-status" id="statusCan"></p>
       <a class="btn-drive" href="https://drive.google.com/drive/folders/1cAdBeORfNTGbW6J03GF1D2Sx8rv_cYu5" target="_blank" rel="noopener">⬆ TẢI ẢNH LÊN DRIVE</a>
     </div>
   </div>
@@ -177,6 +184,7 @@
       <label class="btn-photo" for="photoDong">📷 CHỤP ẢNH MINH CHỨNG</label>
       <input id="photoDong" type="file" accept="image/*" capture="environment" hidden>
       <img class="photo-preview" id="previewDong" alt="Ảnh minh chứng trạm Đong">
+      <p class="photo-status" id="statusDong"></p>
       <a class="btn-drive" href="https://drive.google.com/drive/folders/1cAdBeORfNTGbW6J03GF1D2Sx8rv_cYu5" target="_blank" rel="noopener">⬆ TẢI ẢNH LÊN DRIVE</a>
     </div>
   </div>
@@ -195,8 +203,9 @@
 <section class="slide" id="ket-qua">
   <div class="inner card-slide">
     <h2>Kết quả các nhóm</h2>
+    <div class="chart" id="chart"></div>
     <div id="results" style="width:100%"></div>
-    <p class="note">Số bạn tích đủ 3 trạm và kết quả 3 trạm của mỗi nhóm (lưu trên máy này).</p>
+    <p class="note">Biểu đồ cột: số bạn tích đủ 3 trạm của mỗi nhóm.</p>
   </div>
 </section>
 
@@ -219,19 +228,73 @@ video.addEventListener('play', () => overlay.style.display = 'none');
 video.addEventListener('pause', () => overlay.style.display = 'flex');
 video.addEventListener('ended', () => overlay.style.display = 'flex');
 
-/* ---- Ảnh minh chứng ---- */
-function setupPhoto(inputId, previewId) {
+/* ---- Ảnh minh chứng: gửi thẳng lên Drive qua API (dán URL /exec sau khi deploy) ---- */
+const API_ANH = 'https://script.google.com/macros/s/AKfycbwlwUhFPolH2GGtMfI4Mo3KIktWeZawmQmimvqBZ2KcZ14Bu-7RNHcv9kgUWRGkIi7sGg/exec';
+
+function groupPayload(gi) {
+  const g = groups[gi];
+  let done = 0;
+  g.members.forEach((m, mi) => { if ([0,1,2].every(si => store[`mb-${gi}-${mi}-${si}`])) done++; });
+  return {
+    group: g.n,
+    doneMembers: done,
+    tempScore: store[`temp-${gi}`] || 0,
+    canOk: !!store[`st-${gi}-1`],
+    dongMl: dongMl[gi],
+    photoCount: store[`pc-${gi}`] || 0
+  };
+}
+function sendResult() {
+  if (!API_ANH) return;
+  fetch(API_ANH, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify(Object.assign({ action: 'result' }, groupPayload(currentGroup)))
+  }).then(() => loadSummary()).catch(() => {});
+}
+function setupPhoto(inputId, previewId, statusId, station) {
   const input = document.getElementById(inputId);
   const preview = document.getElementById(previewId);
+  const status = document.getElementById(statusId);
   input.addEventListener('change', () => {
-    if (input.files && input.files[0]) {
-      preview.src = URL.createObjectURL(input.files[0]);
-      preview.style.display = 'block';
-    }
+    const file = input.files && input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, 1280 / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+        preview.src = dataUrl;
+        preview.style.display = 'block';
+        if (!API_ANH) { status.textContent = 'Đã chụp ✓ Bấm nút Drive bên dưới để tải lên nhé!'; return; }
+        status.textContent = 'Đang gửi ảnh lên Drive…';
+        fetch(API_ANH, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain' },
+          body: JSON.stringify({ action: 'photo', group: groups[currentGroup].n, station: station, data: dataUrl })
+        })
+          .then(r => r.json())
+          .then(j => {
+            if (j.ok) {
+              status.textContent = 'Đã gửi lên Drive ✓';
+              store[`pc-${currentGroup}`] = (store[`pc-${currentGroup}`] || 0) + 1;
+              saveStore(); sendResult(); updateResults();
+            } else status.textContent = 'Chưa gửi được — bấm nút Drive bên dưới nhé!';
+          })
+          .catch(() => { status.textContent = 'Chưa gửi được — bấm nút Drive bên dưới nhé!'; });
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
   });
 }
-setupPhoto('photoCan', 'previewCan');
-setupPhoto('photoDong', 'previewDong');
+setupPhoto('photoCan', 'previewCan', 'statusCan', 'Can');
+setupPhoto('photoDong', 'previewDong', 'statusDong', 'Dong');
 
 /* ---- Trò chơi nhiệt độ: nối bằng đường SVG ---- */
 const thermos = [
@@ -294,6 +357,8 @@ function renderGame() {
       tc.classList.add('done'); tc.classList.remove('selected');
       matchedPairs.push({ t: t.id, p: c.dataset.pic });
       selected = null;
+      store[`temp-${currentGroup}`] = matchedPairs.length;
+      saveStore(); sendResult();
       drawLines();
       progress.textContent = `Đã nối ${matchedPairs.length}/3 cặp`;
       feedback.textContent = matchedPairs.length === 3 ? 'Giỏi quá! Nhóm đã nối đúng cả 3 cặp!' : 'Đúng rồi! Tiếp tục nhé!';
@@ -353,15 +418,27 @@ function renderGroupPage() {
     else store[`mb-${currentGroup}-${cb.dataset.m}-${cb.dataset.s}`] = cb.checked;
     saveStore();
     updateResults();
+    sendResult();
   }));
 }
+const colColors = ['#ef6c00', '#43a047', '#1e88e5', '#8e24aa', '#e53935', '#00897b'];
+function renderChart(data) {
+  document.getElementById('chart').innerHTML = data.map((d, i) =>
+    `<div class="col"><span class="val">${d.doneMembers}</span><div class="bar2" style="height:${Math.max(3, d.doneMembers / 6 * 100)}%;background:${colColors[i]}"></div><span class="lab">Nhóm ${d.group}</span></div>`).join('');
+  document.getElementById('results').innerHTML = data.map(d =>
+    `<div class="result-row"><span>Nhóm ${d.group}</span><div class="bar"><i style="width:${d.doneMembers/6*100}%"></i></div><span>${d.doneMembers}/6 bạn · 🌡 ${d.tempScore}/3 · ⚖ ${d.canOk?'đạt':'chưa'} · 💧 ${d.dongMl} ml · 📷 ${d.photoCount}</span></div>`).join('');
+}
+function localSummary() { return groups.map((g, gi) => groupPayload(gi)); }
+function loadSummary() {
+  if (!API_ANH) { renderChart(localSummary()); return; }
+  fetch(API_ANH + '?action=summary')
+    .then(r => r.json())
+    .then(j => { if (j.ok && j.groups) renderChart(j.groups); else renderChart(localSummary()); })
+    .catch(() => renderChart(localSummary()));
+}
 function updateResults() {
-  document.getElementById('results').innerHTML = groups.map((g, gi) => {
-    let full = 0;
-    g.members.forEach((m, mi) => { if ([0,1,2].every(si => store[`mb-${gi}-${mi}-${si}`])) full++; });
-    const stDone = [0,1,2].filter(si => store[`st-${gi}-${si}`]).length;
-    return `<div class="result-row"><span>Nhóm ${g.n}</span><div class="bar"><i style="width:${full/g.members.length*100}%"></i></div><span>${full}/${g.members.length} bạn · ${stDone}/3 trạm</span></div>`;
-  }).join('');
+  renderChart(localSummary());
+  loadSummary();
   const g = groups[currentGroup];
   let full = 0;
   g.members.forEach((m, mi) => { if ([0,1,2].every(si => store[`mb-${currentGroup}-${mi}-${si}`])) full++; });
