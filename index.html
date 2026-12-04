@@ -13,6 +13,11 @@ h1,h2{font-family:'Be Vietnam Pro',sans-serif;margin:.25em 0}
 .deco{position:fixed;z-index:0;pointer-events:none;opacity:.55;animation:fl 7s ease-in-out infinite}
 @keyframes fl{50%{transform:translateY(-18px)}}
 .wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:28px 18px 48px}
+.open-class{display:block;text-decoration:none;color:#fff;background:linear-gradient(135deg,#ff5a3c,#ff8a00 55%,#ffb703);border:5px solid #fff;border-radius:34px;padding:26px 28px;margin:0 0 30px;text-align:center;box-shadow:0 14px 0 rgba(255,90,60,.28),0 22px 38px rgba(45,42,74,.18);transition:transform .12s,box-shadow .12s}
+.open-class:active{transform:translateY(5px);box-shadow:0 8px 0 rgba(255,90,60,.28),0 14px 24px rgba(45,42,74,.16)}
+.open-class .open-badge{display:inline-block;background:#fff;color:#e64a19;font-size:17px;font-weight:900;letter-spacing:.05em;padding:7px 16px;border-radius:999px;margin-bottom:12px}
+.open-class h2{font-size:clamp(34px,7vw,58px);line-height:1.12;margin:0;text-shadow:0 3px 0 rgba(0,0,0,.12)}
+.open-class p{font-size:clamp(20px,3.4vw,26px);font-weight:900;margin:10px 0 0}
 .hero{text-align:center;margin:8px 0 28px}
 .hero .brand{display:inline-block;background:#fff;color:var(--co);font-weight:900;font-size:18px;letter-spacing:.04em;padding:8px 18px;border-radius:999px;box-shadow:0 6px 0 rgba(255,107,107,.25);margin-bottom:14px}
 .hero h1{font-size:clamp(36px,7vw,56px);line-height:1.15}
@@ -39,6 +44,11 @@ footer{position:relative;z-index:1;text-align:center;padding:8px 16px 28px;font-
 <svg class="deco" style="bottom:8%;left:5%;animation-delay:1s" width="110" viewBox="0 0 100 100"><path d="M70 10c20 10 25 40 10 60S30 95 15 75 10 25 30 12s30-8 40-2z" fill="#6BCB77"/></svg>
 <svg class="deco" style="bottom:14%;right:6%;animation-delay:3s" width="90" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#4D96FF"/></svg>
 <div class="wrap">
+  <a class="open-class" href="lop3/bai34/" aria-label="Vào lớp học mở Toán Bài 34">
+    <span class="open-badge">BẤM VÀO ĐÂY ĐỂ VÀO LỚP</span>
+    <h2>LỚP HỌC MỞ — TOÁN BÀI 34</h2>
+    <p>Thực hành và trải nghiệm với mi-li-mét, gam, mi-li-lít, độ C</p>
+  </a>
   <div class="hero">
     <div class="brand">THẦY NAM NÈ</div>
     <h1>Vui học</h1>
