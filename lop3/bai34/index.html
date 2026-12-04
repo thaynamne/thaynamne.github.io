@@ -15,6 +15,15 @@
   .card-slide { background: #fff; border: 4px solid #1565c0; border-radius: 22px; box-shadow: 0 6px 0 rgba(21,101,192,.25); padding: 12px; width: 100%; }
   .station-slide .inner { gap: 6px; }
   .station-slide h2 { font-size: clamp(20px, 3.4vw, 28px); line-height: 1.12; }
+  #nhiet-do .inner { gap: 4px; }
+  #nhiet-do .station-banner { height: clamp(46px, 8svh, 72px); }
+  #nhiet-do .game-grid { margin-bottom: 6px; }
+  #nhiet-do .card { padding: 3px 2px; gap: 2px; }
+  #nhiet-do .card img { max-height: 9svh; }
+  #nhiet-do .thermo { width: 24px; height: 46px; }
+  #nhiet-do .feedback { min-height: 20px; }
+  #nhiet-do .photo-box { padding: 6px; }
+  #nhiet-do .photo-preview { max-height: 7svh; }
   h1 { font-size: clamp(24px, 4.5vw, 40px); font-weight: 900; color: #0d47a1; text-align: center; }
   h2 { font-size: clamp(22px, 4vw, 32px); font-weight: 900; color: #0d47a1; text-align: center; text-transform: uppercase; }
   .sub { font-size: clamp(14px, 2.6vw, 19px); font-weight: 700; text-align: center; color: #37474f; }
@@ -164,6 +173,13 @@
     </div>
     <p class="feedback" id="gameFeedback"></p>
     <p><button class="btn" id="playAgain" style="display:none">Chơi lại</button></p>
+    <div class="photo-box">
+      <label class="btn-photo" for="photoNhietDo">📷 CHỤP ẢNH MINH CHỨNG</label>
+      <input id="photoNhietDo" type="file" accept="image/*" capture="environment" hidden>
+      <img class="photo-preview" id="previewNhietDo" alt="Ảnh minh chứng trạm Nhiệt độ">
+      <p class="photo-status" id="statusNhietDo"></p>
+      <a class="btn-drive" href="https://drive.google.com/drive/folders/1cAdBeORfNTGbW6J03GF1D2Sx8rv_cYu5" target="_blank" rel="noopener">⬆ TẢI ẢNH LÊN DRIVE</a>
+    </div>
   </div>
 </section>
 
@@ -321,6 +337,7 @@ function setupPhoto(inputId, previewId, statusId, station) {
     reader.readAsDataURL(file);
   });
 }
+setupPhoto('photoNhietDo', 'previewNhietDo', 'statusNhietDo', 'NhietDo');
 setupPhoto('photoCan', 'previewCan', 'statusCan', 'Can');
 setupPhoto('photoDong', 'previewDong', 'statusDong', 'Dong');
 
@@ -471,7 +488,7 @@ function memberDoneCount(gi) {
 }
 function photoSent(gi, station) { return !!store[`photo-${gi}-${station}`]; }
 function canFinishGroup(gi) {
-  return memberDoneCount(gi) === groups[gi].members.length && photoSent(gi, 'Can') && photoSent(gi, 'Dong');
+  return memberDoneCount(gi) === groups[gi].members.length && photoSent(gi, 'NhietDo') && photoSent(gi, 'Can') && photoSent(gi, 'Dong');
 }
 function updateFinishButton() {
   const btn = document.getElementById('finishGroupBtn');
@@ -497,6 +514,7 @@ function updateFinishButton() {
   }
   const missing = [];
   if (done < groups[currentGroup].members.length) missing.push(`còn ${groups[currentGroup].members.length - done} bạn chưa tích đủ 3 trạm`);
+  if (!photoSent(currentGroup, 'NhietDo')) missing.push('chưa gửi ảnh trạm Nhiệt độ');
   if (!photoSent(currentGroup, 'Can')) missing.push('chưa gửi ảnh trạm Cân');
   if (!photoSent(currentGroup, 'Dong')) missing.push('chưa gửi ảnh trạm Đong');
   status.textContent = `Chưa hoàn tất: ${missing.join(' · ')}.`;
