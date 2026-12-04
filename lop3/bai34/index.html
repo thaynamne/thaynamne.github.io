@@ -8,11 +8,13 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
   body { font-family: "Segoe UI", Arial, sans-serif; background: #fdf6e3; color: #21303f; }
-  nav { position: fixed; top: 0; left: 0; right: 0; background: #0d47a1; display: flex; gap: 4px; justify-content: center; padding: 6px; z-index: 30; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
-  nav a { color: #fff; text-decoration: none; font-weight: 800; font-size: 14px; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,.18); border: 2px solid rgba(255,255,255,.35); }
-  .slide { height: 100svh; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 54px 14px 14px; }
-  .slide > .inner { width: 100%; max-width: 1000px; max-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
-  .card-slide { background: #fff; border: 4px solid #1565c0; border-radius: 22px; box-shadow: 0 6px 0 rgba(21,101,192,.25); padding: 16px; width: 100%; }
+  nav { position: fixed; top: 0; left: 0; right: 0; height: 48px; background: #0d47a1; display: flex; gap: 4px; justify-content: flex-start; align-items: center; padding: 6px; z-index: 30; box-shadow: 0 2px 6px rgba(0,0,0,.25); overflow-x: auto; white-space: nowrap; }
+  nav a { flex: 0 0 auto; color: #fff; text-decoration: none; font-weight: 800; font-size: 14px; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,.18); border: 2px solid rgba(255,255,255,.35); }
+  .slide { height: 100vh; height: 100svh; min-height: 0; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 56px 10px 10px; }
+  .slide > .inner { width: 100%; max-width: 1000px; height: 100%; min-height: 0; max-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; justify-content: safe center; gap: 8px; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+  .card-slide { background: #fff; border: 4px solid #1565c0; border-radius: 22px; box-shadow: 0 6px 0 rgba(21,101,192,.25); padding: 12px; width: 100%; }
+  .station-slide .inner { gap: 6px; }
+  .station-slide h2 { font-size: clamp(20px, 3.4vw, 28px); line-height: 1.12; }
   h1 { font-size: clamp(24px, 4.5vw, 40px); font-weight: 900; color: #0d47a1; text-align: center; }
   h2 { font-size: clamp(22px, 4vw, 32px); font-weight: 900; color: #0d47a1; text-align: center; text-transform: uppercase; }
   .sub { font-size: clamp(14px, 2.6vw, 19px); font-weight: 700; text-align: center; color: #37474f; }
@@ -40,31 +42,31 @@
   .rb-nhiet { border-color: #e65100; background: #fff3e0; } .rb-nhiet .station { color: #bf360c; }
   .rb-can { border-color: #2e7d32; background: #e8f5e9; } .rb-can .station { color: #1b5e20; }
   .rb-dong { border-color: #1565c0; background: #e3f2fd; } .rb-dong .station { color: #0d47a1; }
-  .hint { font-size: clamp(19px, 3.6vw, 27px); font-weight: 900; text-align: center; color: #bf360c; }
-  .progress { text-align: center; font-size: 21px; font-weight: 900; }
-  .game-area { position: relative; width: 100%; }
+  .hint { font-size: clamp(17px, 3.1vw, 24px); line-height: 1.15; font-weight: 900; text-align: center; color: #bf360c; }
+  .progress { text-align: center; font-size: clamp(16px, 2.8vw, 20px); line-height: 1.15; font-weight: 900; }
+  .game-area { position: relative; width: 100%; flex: 0 1 auto; min-height: 0; }
   #lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
-  .game-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 26px; position: relative; z-index: 2; }
-  .card { background: #fff; border: 4px solid #ff8a65; border-radius: 16px; padding: 8px 4px; text-align: center; cursor: pointer; font-size: clamp(16px, 3vw, 23px); font-weight: 900; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
-  .card img { width: 100%; max-width: 150px; max-height: 17svh; object-fit: cover; border-radius: 12px; }
+  .game-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 12px; position: relative; z-index: 2; }
+  .card { min-width: 0; background: #fff; border: 4px solid #ff8a65; border-radius: 16px; padding: 5px 3px; text-align: center; cursor: pointer; font-size: clamp(14px, 2.6vw, 20px); line-height: 1.12; font-weight: 900; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
+  .card img { width: 100%; max-width: 140px; max-height: 11svh; object-fit: cover; border-radius: 12px; }
   .card.selected { border-color: #ffb300; border-width: 7px; background: #fff3cd; }
   .card.done { border-color: #2e7d32; background: #e8f5e9; cursor: default; }
   .card.shake { animation: shake .4s; }
   @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-7px)} 75%{transform:translateX(7px)} }
-  .thermo { width: 32px; height: 74px; border: 4px solid #37474f; border-radius: 16px; position: relative; background: #eceff1; overflow: hidden; }
+  .thermo { width: 28px; height: 56px; border: 4px solid #37474f; border-radius: 16px; position: relative; background: #eceff1; overflow: hidden; }
   .thermo i { position: absolute; bottom: 0; left: 0; right: 0; background: #e53935; display: block; }
-  .feedback { text-align: center; font-size: clamp(17px, 3vw, 23px); font-weight: 800; min-height: 30px; color: #2e7d32; }
-  .btn { display: inline-block; background: #2e7d32; color: #fff; font-size: 19px; font-weight: 900; padding: 12px 24px; border-radius: 999px; border: 3px solid #1b5e20; cursor: pointer; text-decoration: none; }
-  .station-banner { display: block; width: 100%; height: 18svh; object-fit: cover; object-position: center; border-radius: 16px; border: 4px solid rgba(0,0,0,.15); }
-  .station-img { display: block; max-width: 100%; max-height: 24svh; width: auto; margin: 0 auto; border-radius: 16px; border: 4px solid rgba(0,0,0,.15); }
-  .steps { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-  .steps li { background: #fff; border: 3px solid rgba(0,0,0,.2); border-radius: 999px; padding: 8px 15px; font-size: clamp(16px, 3vw, 21px); font-weight: 800; }
-  .photo-box { background: #fff; border: 4px dashed #e65100; border-radius: 18px; padding: 12px; text-align: center; width: 100%; max-width: 720px; }
-  .btn-photo { display: block; background: #e65100; color: #fff; font-size: clamp(22px, 4.5vw, 32px); font-weight: 900; padding: 16px; border-radius: 18px; text-align: center; cursor: pointer; box-shadow: 0 6px 0 #bf360c; border: 4px solid #bf360c; }
-  .btn-drive { display: block; background: #1565c0; color: #fff; font-size: clamp(19px, 3.6vw, 26px); font-weight: 900; padding: 13px; border-radius: 18px; text-align: center; text-decoration: none; margin-top: 10px; border: 4px solid #0d47a1; }
-  .photo-preview { display: none; max-width: 100%; max-height: 20svh; margin: 10px auto 0; border-radius: 14px; border: 4px solid #2e7d32; }
-  .photo-status { font-size: clamp(16px, 3vw, 21px); font-weight: 900; color: #2e7d32; margin-top: 8px; min-height: 26px; }
-  .chart { display: flex; align-items: flex-end; gap: 10px; height: 32svh; width: 100%; padding: 8px 6px 0; border-bottom: 4px solid #0d47a1; }
+  .feedback { text-align: center; font-size: clamp(15px, 2.7vw, 20px); line-height: 1.2; font-weight: 800; min-height: 24px; color: #2e7d32; }
+  .btn { display: inline-block; background: #2e7d32; color: #fff; font-size: 17px; font-weight: 900; padding: 9px 20px; border-radius: 999px; border: 3px solid #1b5e20; cursor: pointer; text-decoration: none; }
+  .station-banner { display: block; flex: 0 0 auto; width: 100%; height: clamp(54px, 10svh, 88px); object-fit: cover; object-position: center; border-radius: 16px; border: 4px solid rgba(0,0,0,.15); }
+  .station-img { display: block; flex: 0 1 auto; max-width: 100%; max-height: 15svh; width: auto; margin: 0 auto; border-radius: 16px; border: 4px solid rgba(0,0,0,.15); }
+  .steps { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .steps li { background: #fff; border: 3px solid rgba(0,0,0,.2); border-radius: 999px; padding: 5px 11px; font-size: clamp(13px, 2.5vw, 18px); line-height: 1.15; font-weight: 800; }
+  .photo-box { flex: 0 1 auto; background: #fff; border: 4px dashed #e65100; border-radius: 18px; padding: 8px; text-align: center; width: 100%; max-width: 720px; }
+  .btn-photo { display: block; background: #e65100; color: #fff; font-size: clamp(19px, 3.8vw, 26px); line-height: 1.15; font-weight: 900; padding: 10px; border-radius: 18px; text-align: center; cursor: pointer; box-shadow: 0 4px 0 #bf360c; border: 4px solid #bf360c; }
+  .btn-drive { display: block; background: #1565c0; color: #fff; font-size: clamp(16px, 3vw, 21px); line-height: 1.15; font-weight: 900; padding: 8px; border-radius: 18px; text-align: center; text-decoration: none; margin-top: 7px; border: 4px solid #0d47a1; }
+  .photo-preview { display: none; max-width: 100%; max-height: 11svh; margin: 7px auto 0; border-radius: 14px; border: 4px solid #2e7d32; }
+  .photo-status { font-size: clamp(14px, 2.6vw, 18px); line-height: 1.2; font-weight: 900; color: #2e7d32; margin-top: 5px; min-height: 20px; }
+  .chart { display: flex; align-items: flex-end; gap: 10px; height: 26svh; min-height: 150px; width: 100%; padding: 8px 6px 0; border-bottom: 4px solid #0d47a1; }
   .col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
   .col .bar2 { width: 72%; border: 3px solid rgba(0,0,0,.35); border-bottom: none; border-radius: 10px 10px 0 0; min-height: 5px; transition: height .4s; }
   .col .val { font-weight: 900; font-size: clamp(16px, 3vw, 22px); }
@@ -74,18 +76,32 @@
   .task-card .ml { font-size: clamp(20px, 3.6vw, 30px); color: #0d47a1; }
   .task-card.mine { background: #fff3cd; border-color: #e65100; }
   .group-task { text-align: center; font-size: clamp(18px, 3.2vw, 23px); font-weight: 900; background: #fff; border: 3px solid #1565c0; border-radius: 14px; padding: 8px; width: 100%; }
-  .station-results { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-  .station-results label { display: flex; align-items: center; gap: 7px; font-weight: 800; font-size: 17px; background: #fff; border: 3px solid #90caf9; border-radius: 999px; padding: 7px 13px; }
-  .station-results input, .member input { width: 26px; height: 26px; }
-  .member { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 7px 6px; border-bottom: 2px dashed #b0bec5; font-size: clamp(16px, 2.8vw, 20px); background: #fff; width: 100%; }
+  .station-results { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .station-results label { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 15px; background: #fff; border: 3px solid #90caf9; border-radius: 999px; padding: 5px 10px; }
+  .station-results input, .member input { width: 22px; height: 22px; flex: 0 0 auto; }
+  .member { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 4px 6px; border-bottom: 2px dashed #b0bec5; font-size: clamp(14px, 2.4vw, 18px); line-height: 1.15; background: #fff; width: 100%; }
   .member .name { flex: 1 1 190px; font-weight: 800; }
-  .member label { display: flex; align-items: center; gap: 5px; font-weight: 700; }
-  .group-done { text-align: center; font-size: 23px; font-weight: 900; color: #2e7d32; min-height: 30px; }
-  .bar { height: 24px; background: #eceff1; border-radius: 999px; overflow: hidden; border: 2px solid #b0bec5; }
+  .member label { display: flex; align-items: center; gap: 4px; font-weight: 700; }
+  .finish-box { width: 100%; max-width: 720px; background: rgba(255,255,255,.96); border: 4px solid #2e7d32; border-radius: 18px; padding: 8px; text-align: center; }
+  .btn-finish { width: 100%; background: #2e7d32; color: #fff; font-size: clamp(20px, 4vw, 28px); line-height: 1.15; font-weight: 900; padding: 11px 14px; border-radius: 16px; border: 4px solid #1b5e20; cursor: pointer; box-shadow: 0 5px 0 #1b5e20; }
+  .btn-finish:disabled { background: #b0bec5; border-color: #78909c; box-shadow: 0 5px 0 #78909c; cursor: not-allowed; opacity: .78; }
+  .finish-status { margin-top: 6px; font-size: clamp(14px, 2.6vw, 18px); line-height: 1.25; font-weight: 800; color: #37474f; }
+  .group-done { text-align: center; font-size: clamp(19px, 3.4vw, 25px); line-height: 1.2; font-weight: 900; color: #2e7d32; min-height: 0; }
+  .bar { height: 20px; background: #eceff1; border-radius: 999px; overflow: hidden; border: 2px solid #b0bec5; }
   .bar i { display: block; height: 100%; background: #43a047; width: 0; transition: width .3s; }
-  .result-row { display: grid; grid-template-columns: 90px 1fr 150px; gap: 10px; align-items: center; margin-bottom: 10px; font-size: 18px; font-weight: 900; width: 100%; }
+  .result-row { display: grid; grid-template-columns: 82px 1fr 150px; gap: 8px; align-items: center; margin-bottom: 6px; font-size: 16px; font-weight: 900; width: 100%; }
   .note { text-align: center; font-size: 15px; color: #546e7a; font-weight: 600; }
   .end-box { background: #fff8e1; border: 4px solid #ffb300; border-radius: 16px; padding: 22px; text-align: center; font-size: clamp(18px, 3.2vw, 24px); line-height: 1.6; }
+  @media (max-height: 620px) {
+    .station-banner { height: 48px; }
+    .station-img { max-height: 10svh; }
+    .card img { max-height: 8svh; }
+    .thermo { height: 42px; }
+    .photo-preview { max-height: 8svh; }
+    .btn-photo { padding: 7px; }
+    .btn-drive { padding: 6px; }
+    .member { padding: 3px 5px; }
+  }
 </style>
 </head>
 <body>
@@ -135,7 +151,7 @@
   </div>
 </section>
 
-<section class="slide" id="nhiet-do">
+<section class="slide station-slide" id="nhiet-do">
   <div class="inner card-slide st-nhiet">
     <img class="station-banner" src="banner-nhiet-do.png" alt="Banner Trạm Nhiệt độ">
     <h2>Trạm Nhiệt độ – Nối nhiệt kế với tranh</h2>
@@ -151,7 +167,7 @@
   </div>
 </section>
 
-<section class="slide" id="can">
+<section class="slide station-slide" id="can">
   <div class="inner card-slide st-can">
     <img class="station-banner" src="banner-can.png" alt="Banner Trạm Cân">
     <h2>Trạm Cân – Cân đủ 1 kg</h2>
@@ -172,7 +188,7 @@
   </div>
 </section>
 
-<section class="slide" id="dong">
+<section class="slide station-slide" id="dong">
   <div class="inner card-slide st-dong">
     <img class="station-banner" src="banner-dong.png" alt="Banner Trạm Đong">
     <h2>Trạm Đong – Đong đúng số mi-li-lít</h2>
@@ -200,7 +216,11 @@
     <p class="group-task" id="groupTask"></p>
     <div class="station-results" id="stationResults"></div>
     <div id="memberList" style="width:100%"></div>
-    <p class="group-done" id="groupDone"></p>
+    <div class="finish-box">
+      <button class="btn-finish" id="finishGroupBtn" type="button" disabled>🏁 HOÀN TẤT CÁC TRẠM</button>
+      <p class="finish-status" id="finishStatus"></p>
+      <p class="group-done" id="groupDone" aria-live="polite"></p>
+    </div>
   </div>
 </section>
 
@@ -248,12 +268,12 @@ function groupPayload(gi) {
     photoCount: store[`pc-${gi}`] || 0
   };
 }
-function sendResult() {
+function sendResult(gi = currentGroup) {
   if (!API_ANH) return;
   fetch(API_ANH, {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain' },
-    body: JSON.stringify(Object.assign({ action: 'result' }, groupPayload(currentGroup)))
+    body: JSON.stringify(Object.assign({ action: 'result' }, groupPayload(gi)))
   }).then(() => loadSummary()).catch(() => {});
 }
 function setupPhoto(inputId, previewId, statusId, station) {
@@ -263,6 +283,7 @@ function setupPhoto(inputId, previewId, statusId, station) {
   input.addEventListener('change', () => {
     const file = input.files && input.files[0];
     if (!file) return;
+    const photoGroup = currentGroup;
     const reader = new FileReader();
     reader.onload = () => {
       const img = new Image();
@@ -280,14 +301,17 @@ function setupPhoto(inputId, previewId, statusId, station) {
         fetch(API_ANH, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain' },
-          body: JSON.stringify({ action: 'photo', group: groups[currentGroup].n, station: station, data: dataUrl })
+          body: JSON.stringify({ action: 'photo', group: groups[photoGroup].n, station: station, data: dataUrl })
         })
           .then(r => r.json())
           .then(j => {
             if (j.ok) {
               status.textContent = 'Đã gửi lên Drive ✓';
-              store[`pc-${currentGroup}`] = (store[`pc-${currentGroup}`] || 0) + 1;
-              saveStore(); sendResult(); updateResults();
+              store[`pc-${photoGroup}`] = (store[`pc-${photoGroup}`] || 0) + 1;
+              store[`photo-${photoGroup}-${station}`] = true;
+              saveStore();
+              sendResult(photoGroup);
+              if (photoGroup === currentGroup) updateResults();
             } else status.textContent = 'Chưa gửi được — bấm nút Drive bên dưới nhé!';
           })
           .catch(() => { status.textContent = 'Chưa gửi được — bấm nút Drive bên dưới nhé!'; });
@@ -440,14 +464,56 @@ function loadSummary() {
     .then(j => { if (j.ok && j.groups) renderChart(j.groups); else renderChart(localSummary()); })
     .catch(() => renderChart(localSummary()));
 }
+function memberDoneCount(gi) {
+  let done = 0;
+  groups[gi].members.forEach((m, mi) => { if ([0,1,2].every(si => store[`mb-${gi}-${mi}-${si}`])) done++; });
+  return done;
+}
+function photoSent(gi, station) { return !!store[`photo-${gi}-${station}`]; }
+function canFinishGroup(gi) {
+  return memberDoneCount(gi) === groups[gi].members.length && photoSent(gi, 'Can') && photoSent(gi, 'Dong');
+}
+function updateFinishButton() {
+  const btn = document.getElementById('finishGroupBtn');
+  const status = document.getElementById('finishStatus');
+  const doneText = document.getElementById('groupDone');
+  if (!btn || !status || !doneText) return;
+  const done = memberDoneCount(currentGroup);
+  const canFinish = canFinishGroup(currentGroup);
+  const finishedKey = `finished-${currentGroup}`;
+  if (!canFinish && store[finishedKey]) { store[finishedKey] = false; saveStore(); }
+  const finished = canFinish && !!store[finishedKey];
+  btn.disabled = !canFinish || finished;
+  btn.textContent = finished ? '✓ ĐÃ HOÀN TẤT CÁC TRẠM' : '🏁 HOÀN TẤT CÁC TRẠM';
+  if (finished) {
+    status.textContent = 'Kết quả của nhóm đã được gửi và biểu đồ đã cập nhật.';
+    doneText.textContent = `🎉 Chúc mừng Nhóm ${groups[currentGroup].n} đã hoàn tất các trạm! 🎉`;
+    return;
+  }
+  doneText.textContent = '';
+  if (canFinish) {
+    status.textContent = 'Nhóm đã đủ điều kiện. Bấm nút để hoàn tất các trạm nhé!';
+    return;
+  }
+  const missing = [];
+  if (done < groups[currentGroup].members.length) missing.push(`còn ${groups[currentGroup].members.length - done} bạn chưa tích đủ 3 trạm`);
+  if (!photoSent(currentGroup, 'Can')) missing.push('chưa gửi ảnh trạm Cân');
+  if (!photoSent(currentGroup, 'Dong')) missing.push('chưa gửi ảnh trạm Đong');
+  status.textContent = `Chưa hoàn tất: ${missing.join(' · ')}.`;
+}
+function finishGroup() {
+  if (!canFinishGroup(currentGroup)) { updateFinishButton(); return; }
+  store[`finished-${currentGroup}`] = true;
+  saveStore();
+  updateFinishButton();
+  sendResult();
+  updateResults();
+}
+document.getElementById('finishGroupBtn').addEventListener('click', finishGroup);
 function updateResults() {
   renderChart(localSummary());
   loadSummary();
-  const g = groups[currentGroup];
-  let full = 0;
-  g.members.forEach((m, mi) => { if ([0,1,2].every(si => store[`mb-${currentGroup}-${mi}-${si}`])) full++; });
-  const stDone = [0,1,2].filter(si => store[`st-${currentGroup}-${si}`]).length;
-  document.getElementById('groupDone').textContent = (full === g.members.length && stDone === 3) ? '★ Nhóm đã hoàn tất các trạm! ★' : '';
+  updateFinishButton();
 }
 const pickEl = document.getElementById('groupPick');
 function renderPick() {
