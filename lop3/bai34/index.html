@@ -110,6 +110,20 @@
   .quiz-answers button.wrong { animation: shake .4s; }
   .quiz-answers button:disabled { cursor: default; opacity: .85; }
   .quiz-fb { text-align: center; font-size: clamp(14px, 2.6vw, 18px); line-height: 1.2; font-weight: 800; min-height: 21px; margin-top: 4px; color: #2e7d32; }
+  .cover-banner { position: relative; width: 100%; max-width: 1000px; height: 100%; min-height: 0; max-height: 100%; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(8px, 2svh, 18px); padding: clamp(12px, 3svh, 28px) 14px; text-align: center; border: 5px solid #0d47a1; border-radius: 28px; box-shadow: 0 8px 0 rgba(13,71,161,.28); background: linear-gradient(120deg, #fff3e0, #e8f5e9, #e3f2fd, #fff8e1); background-size: 300% 300%; animation: coverGradient 10s ease infinite; }
+  @keyframes coverGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+  .cover-date { flex: 0 0 auto; background: #0d47a1; color: #fff; font-size: clamp(15px, 3vw, 22px); line-height: 1.2; font-weight: 900; padding: 7px 16px; border-radius: 999px; border: 3px solid #fff; box-shadow: 0 4px 12px rgba(13,71,161,.3); }
+  .cover-title { flex: 0 0 auto; font-size: clamp(30px, 7vw, 64px); line-height: 1.08; font-weight: 900; color: #0d47a1; letter-spacing: .5px; text-shadow: 0 3px 0 #bbdefb, 0 7px 16px rgba(13,71,161,.22); animation: coverTitleFloat 3.2s ease-in-out infinite; transform-style: preserve-3d; }
+  @keyframes coverTitleFloat { 0%,100% { transform: perspective(700px) rotateX(0deg) translateY(0); } 50% { transform: perspective(700px) rotateX(4deg) translateY(-5px); } }
+  .cover-sub { flex: 0 0 auto; max-width: 860px; font-size: clamp(16px, 3.4vw, 26px); line-height: 1.25; font-weight: 900; color: #37474f; }
+  .cover-icons { flex: 0 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; gap: clamp(8px, 2vw, 20px); width: 100%; perspective: 900px; }
+  .cover-icon { flex: 0 1 auto; width: clamp(76px, 24vw, 200px); height: clamp(70px, 20svh, 170px); object-fit: cover; border-radius: 20px; border: 4px solid rgba(13,71,161,.35); box-shadow: 0 12px 22px rgba(0,0,0,.22); animation: cover3d 4s ease-in-out infinite; transform-style: preserve-3d; will-change: transform; }
+  .cover-icon:nth-child(2) { animation-delay: -1.3s; }
+  .cover-icon:nth-child(3) { animation-delay: -2.6s; }
+  @keyframes cover3d { 0%,100% { transform: rotateY(-14deg) rotateX(4deg) translateY(0); } 50% { transform: rotateY(14deg) rotateX(-4deg) translateY(-8px); } }
+  .cover-teacher { flex: 0 0 auto; font-size: clamp(16px, 3.2vw, 24px); line-height: 1.25; font-weight: 900; color: #0d47a1; background: rgba(255,255,255,.82); border: 3px solid rgba(13,71,161,.25); border-radius: 999px; padding: 7px 16px; }
+  .cover-note { flex: 0 0 auto; font-size: clamp(13px, 2.4vw, 17px); line-height: 1.2; font-weight: 800; color: #546e7a; }
+  @media (prefers-reduced-motion: reduce) { .cover-banner, .cover-title, .cover-icon { animation: none; } }
   @media (max-height: 620px) {
     .station-banner { height: 48px; }
     .station-img { max-height: 10svh; }
@@ -124,10 +138,25 @@
 </head>
 <body>
 <nav>
-  <a href="#clip">Clip</a><a href="#qr">Mã QR</a><a href="#chon-nhom">Chọn nhóm</a><a href="#di-chuyen">Di chuyển</a>
+  <a href="#bia">Bìa</a><a href="#clip">Clip</a><a href="#qr">Mã QR</a><a href="#chon-nhom">Chọn nhóm</a><a href="#di-chuyen">Di chuyển</a>
   <a href="#nhiet-do">Nhiệt độ</a><a href="#can">Cân</a><a href="#dong">Đong</a>
   <a href="#nhom">Nhóm em</a><a href="#chot-kien-thuc">Chốt kiến thức</a><a href="#ket-qua">Kết quả</a><a href="#ket-thuc">Kết thúc</a>
 </nav>
+
+<section class="slide" id="bia">
+  <div class="cover-banner">
+    <p class="cover-date">Thứ Tư, ngày 09 tháng 12 năm 2026</p>
+    <h1 class="cover-title">TOÁN 3 – BÀI 34 TIẾT 2</h1>
+    <p class="cover-sub">Thực hành và trải nghiệm với các đơn vị mi-li-mét, gam, mi-li-lít, độ C</p>
+    <div class="cover-icons" aria-hidden="true">
+      <img class="cover-icon" src="banner-nhiet-do.png" alt="">
+      <img class="cover-icon" src="can-minh-hoa.png" alt="">
+      <img class="cover-icon" src="dong-minh-hoa.png" alt="">
+    </div>
+    <p class="cover-teacher">GVCN: Phạm Doãn Thành Nam – Lớp 3/1</p>
+    <p class="cover-note">Cuộn xuống để xem clip khởi động nhé!</p>
+  </div>
+</section>
 
 <section class="slide" id="clip">
   <div class="inner">
@@ -271,7 +300,8 @@
   <div class="inner card-slide">
     <h2>Kết thúc bài</h2>
     <div class="end-box">
-      <p><b>Clip kỉ niệm của 6 nhóm sẽ hiện ở đây sau buổi học.</b></p>
+      <p id="memorialPlaceholder"><b>Cuộn tới cuối trang sau buổi học để xem clip kỉ niệm của 6 nhóm ở đây.</b></p>
+      <video id="memorialVideo" src="clip-ki-niem.mp4" controls preload="metadata" playsinline style="display:none;width:100%;border-radius:12px"></video>
       <p>Dặn dò: về nhà cùng bố mẹ tìm 3 đồ vật có ghi gam (g) hoặc mi-li-lít (ml) trên vỏ hộp, ghi vào vở nhé!</p>
     </div>
     <p class="note">Lớp học mở Toán 3 – Bài 34 Tiết 2 – Lớp 3/1 – GVCN Phạm Doãn Thành Nam</p>
@@ -285,6 +315,13 @@ overlay.addEventListener('click', () => { video.play(); });
 video.addEventListener('play', () => overlay.style.display = 'none');
 video.addEventListener('pause', () => overlay.style.display = 'flex');
 video.addEventListener('ended', () => overlay.style.display = 'flex');
+
+/* Clip kỉ niệm ở mục cuối trang: tự hiện khi file clip-ki-niem.mp4 đã được tải lên */
+const memorialVideo = document.getElementById('memorialVideo');
+memorialVideo.addEventListener('loadedmetadata', () => {
+  memorialVideo.style.display = 'block';
+  document.getElementById('memorialPlaceholder').style.display = 'none';
+});
 
 /* ---- Ảnh minh chứng: gửi thẳng lên Drive qua API (dán URL /exec sau khi deploy) ---- */
 const API_ANH = 'https://script.google.com/macros/s/AKfycbwlwUhFPolH2GGtMfI4Mo3KIktWeZawmQmimvqBZ2KcZ14Bu-7RNHcv9kgUWRGkIi7sGg/exec';
