@@ -101,6 +101,15 @@
   .result-row { display: grid; grid-template-columns: 82px 1fr 150px; gap: 8px; align-items: center; margin-bottom: 6px; font-size: 16px; font-weight: 900; width: 100%; }
   .note { text-align: center; font-size: 15px; color: #546e7a; font-weight: 600; }
   .end-box { background: #fff8e1; border: 4px solid #ffb300; border-radius: 16px; padding: 22px; text-align: center; font-size: clamp(18px, 3.2vw, 24px); line-height: 1.6; }
+  .quiz-progress { text-align: center; font-size: clamp(16px, 2.8vw, 20px); line-height: 1.15; font-weight: 900; color: #0d47a1; }
+  .quiz-q { width: 100%; background: #fff; border: 3px solid #1565c0; border-radius: 16px; padding: 7px 10px; }
+  .quiz-q h3 { font-size: clamp(16px, 2.8vw, 21px); line-height: 1.2; font-weight: 900; color: #21303f; text-align: center; }
+  .quiz-answers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
+  .quiz-answers button { font-size: clamp(15px, 2.7vw, 20px); line-height: 1.15; font-weight: 900; padding: 9px 4px; border-radius: 14px; border: 3px solid #1565c0; background: #e3f2fd; color: #0d47a1; cursor: pointer; }
+  .quiz-answers button.right { background: #e8f5e9; border-color: #2e7d32; color: #1b5e20; cursor: default; }
+  .quiz-answers button.wrong { animation: shake .4s; }
+  .quiz-answers button:disabled { cursor: default; opacity: .85; }
+  .quiz-fb { text-align: center; font-size: clamp(14px, 2.6vw, 18px); line-height: 1.2; font-weight: 800; min-height: 21px; margin-top: 4px; color: #2e7d32; }
   @media (max-height: 620px) {
     .station-banner { height: 48px; }
     .station-img { max-height: 10svh; }
@@ -117,7 +126,7 @@
 <nav>
   <a href="#clip">Clip</a><a href="#qr">Mã QR</a><a href="#chon-nhom">Chọn nhóm</a><a href="#di-chuyen">Di chuyển</a>
   <a href="#nhiet-do">Nhiệt độ</a><a href="#can">Cân</a><a href="#dong">Đong</a>
-  <a href="#nhom">Nhóm em</a><a href="#ket-qua">Kết quả</a><a href="#ket-thuc">Kết thúc</a>
+  <a href="#nhom">Nhóm em</a><a href="#chot-kien-thuc">Chốt kiến thức</a><a href="#ket-qua">Kết quả</a><a href="#ket-thuc">Kết thúc</a>
 </nav>
 
 <section class="slide" id="clip">
@@ -237,6 +246,15 @@
       <p class="finish-status" id="finishStatus"></p>
       <p class="group-done" id="groupDone" aria-live="polite"></p>
     </div>
+  </div>
+</section>
+
+<section class="slide" id="chot-kien-thuc">
+  <div class="inner card-slide">
+    <h2>Chốt kiến thức</h2>
+    <p class="quiz-progress" id="quizProgress">Đã đúng 0/3 câu</p>
+    <div id="quizList" style="width:100%;display:flex;flex-direction:column;gap:8px"></div>
+    <p class="note">Chạm đáp án đúng nhé! Chọn chưa đúng thì thử lại, không sao đâu.</p>
   </div>
 </section>
 
@@ -544,6 +562,35 @@ function renderPick() {
     document.getElementById('di-chuyen').scrollIntoView({ behavior: 'smooth' });
   }));
 }
+/* ---- Chốt kiến thức: 3 câu hỏi, mỗi câu 3 đáp án ---- */
+const quiz = [
+  { q: 'Câu 1: 38°C là thời tiết thế nào?', answers: ['Lạnh buốt', 'Mát mẻ', 'Nóng nực'], right: 2 },
+  { q: 'Câu 2: 1 kg bằng bao nhiêu gam?', answers: ['100 g', '1000 g', '10 g'], right: 1 },
+  { q: 'Câu 3: 1 lít bằng bao nhiêu mi-li-lít?', answers: ['100 ml', '1000 ml', '10 ml'], right: 1 }
+];
+let quizRight = 0;
+const quizList = document.getElementById('quizList');
+const quizProgress = document.getElementById('quizProgress');
+quizList.innerHTML = quiz.map((item, qi) =>
+  `<div class="quiz-q"><h3>${item.q}</h3><div class="quiz-answers">${item.answers.map((a, ai) =>
+    `<button type="button" data-q="${qi}" data-a="${ai}">${a}</button>`).join('')}</div><p class="quiz-fb" id="quizFb-${qi}"></p></div>`).join('');
+quizList.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+  const qi = parseInt(btn.dataset.q), ai = parseInt(btn.dataset.a);
+  const fb = document.getElementById(`quizFb-${qi}`);
+  if (ai === quiz[qi].right) {
+    btn.classList.add('right');
+    btn.textContent = `✓ ${quiz[qi].answers[ai]}`;
+    quizList.querySelectorAll(`button[data-q="${qi}"]`).forEach(b => { b.disabled = true; });
+    quizRight++;
+    quizProgress.textContent = `Đã đúng ${quizRight}/3 câu`;
+    fb.textContent = quizRight === 3 ? '✓ Đúng rồi! Giỏi quá! Nhóm đã đúng cả 3 câu!' : '✓ Đúng rồi! Giỏi quá!';
+  } else {
+    btn.classList.add('wrong');
+    setTimeout(() => btn.classList.remove('wrong'), 450);
+    fb.textContent = 'Chưa đúng, thử lại nhé!';
+  }
+}));
+
 renderPick(); renderRoute(); renderGroupPage(); renderDongTasks(); updateResults();
 </script>
 </body>
