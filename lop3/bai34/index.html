@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toán 3 – Bài 34 Tiết 2 | Lớp học mở 3/1</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Arial, sans-serif; background: #fff8e6; color: #21303f; }
+  header { background: #1565c0; color: #fff; text-align: center; padding: 22px 12px 16px; }
+  header h1 { font-size: clamp(24px, 5vw, 40px); }
+  header p { font-size: clamp(15px, 3vw, 21px); margin-top: 6px; }
+  nav { position: sticky; top: 0; background: #0d47a1; display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; padding: 8px; z-index: 10; }
+  nav a { color: #fff; text-decoration: none; font-weight: 700; font-size: 16px; padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,.15); }
+  section { max-width: 1000px; margin: 0 auto; padding: 26px 14px; }
+  h2 { font-size: clamp(24px, 4.5vw, 34px); color: #0d47a1; text-align: center; margin-bottom: 16px; }
+  .video-wrap { position: relative; aspect-ratio: 16/9; background: #000; border-radius: 16px; overflow: hidden; }
+  .video-wrap video { width: 100%; height: 100%; display: block; }
+  #playOverlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.25); cursor: pointer; border: none; }
+  #playOverlay span { width: 110px; height: 110px; border-radius: 50%; background: #ffb300; color: #fff; font-size: 52px; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+  .qr-box { text-align: center; }
+  .qr-box img { width: min(78vw, 420px); height: auto; border: 10px solid #000; border-radius: 12px; background: #fff; }
+  .qr-box p { font-size: 20px; font-weight: 700; margin-top: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: clamp(15px, 3vw, 21px); background: #fff; }
+  th, td { border: 2px solid #90caf9; padding: 10px 8px; text-align: center; }
+  th { background: #1565c0; color: #fff; }
+  .hint { font-size: clamp(20px, 4vw, 28px); font-weight: 800; text-align: center; color: #e65100; margin-bottom: 12px; }
+  .progress { text-align: center; font-size: 22px; font-weight: 800; margin-bottom: 14px; }
+  .game-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+  .card { background: #fff; border: 4px solid #90caf9; border-radius: 16px; padding: 14px 6px; text-align: center; cursor: pointer; font-size: clamp(17px, 3.5vw, 24px); font-weight: 800; min-height: 170px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+  .card.selected { border-color: #ffb300; border-width: 7px; background: #fff3cd; }
+  .card.done { border-color: #2e7d32; background: #e8f5e9; cursor: default; }
+  .card.shake { animation: shake .4s; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-7px)} 75%{transform:translateX(7px)} }
+  .thermo { width: 34px; height: 100px; border: 4px solid #37474f; border-radius: 18px; position: relative; background: #eceff1; overflow: hidden; }
+  .thermo i { position: absolute; bottom: 0; left: 0; right: 0; background: #e53935; display: block; }
+  .feedback { text-align: center; font-size: clamp(18px, 3.5vw, 24px); font-weight: 700; min-height: 34px; color: #2e7d32; }
+  .btn { display: inline-block; background: #2e7d32; color: #fff; font-size: 20px; font-weight: 800; padding: 14px 26px; border-radius: 999px; border: none; cursor: pointer; text-decoration: none; }
+  .btn-photo { display: block; background: #e65100; color: #fff; font-size: clamp(24px, 5vw, 36px); font-weight: 900; padding: 22px 16px; border-radius: 18px; text-align: center; text-decoration: none; margin-top: 18px; box-shadow: 0 6px 0 #bf360c; }
+  .steps { background: #fff; border-radius: 16px; padding: 18px; font-size: clamp(20px, 4vw, 28px); line-height: 1.7; font-weight: 600; }
+  .steps li { margin-left: 30px; }
+  .group-tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 16px; }
+  .group-tabs button { font-size: 20px; font-weight: 800; padding: 12px 20px; border-radius: 999px; border: 3px solid #1565c0; background: #fff; color: #1565c0; cursor: pointer; }
+  .group-tabs button.active { background: #1565c0; color: #fff; }
+  .group-page { display: none; background: #fff; border-radius: 16px; padding: 18px; }
+  .group-page.active { display: block; }
+  .route { font-size: 19px; font-weight: 700; text-align: center; margin-bottom: 14px; color: #0d47a1; }
+  .member { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 6px; border-bottom: 2px dashed #cfd8dc; font-size: clamp(17px, 3vw, 21px); }
+  .member .name { flex: 1 1 200px; font-weight: 700; }
+  .member label { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+  .member input { width: 30px; height: 30px; }
+  .group-done { text-align: center; font-size: 24px; font-weight: 900; color: #2e7d32; margin-top: 14px; min-height: 32px; }
+  .bar { height: 26px; background: #eceff1; border-radius: 999px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: #43a047; width: 0; transition: width .3s; }
+  .result-row { display: grid; grid-template-columns: 90px 1fr 70px; gap: 10px; align-items: center; margin-bottom: 12px; font-size: 20px; font-weight: 800; }
+  .note { text-align: center; font-size: 16px; color: #546e7a; margin-top: 10px; }
+  .end-box { background: #fff; border-radius: 16px; padding: 26px; text-align: center; font-size: clamp(19px, 3.5vw, 25px); line-height: 1.6; }
+  footer { text-align: center; padding: 20px; color: #546e7a; font-size: 15px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Toán 3 – Bài 34 Tiết 2</h1>
+  <p>Thực hành và trải nghiệm với các đơn vị mi-li-mét, gam, mi-li-lít, độ C</p>
+  <p>GVCN: Phạm Doãn Thành Nam – Lớp 3/1 – Ngày thực hiện: 09/12/2026</p>
+</header>
+<nav>
+  <a href="#clip">Clip</a><a href="#qr">Mã QR</a><a href="#xoay-tram">Xoay trạm</a>
+  <a href="#nhiet-do">Nhiệt độ</a><a href="#can">Cân</a><a href="#dong">Đong</a>
+  <a href="#nhom">Nhóm</a><a href="#ket-qua">Kết quả</a><a href="#ket-thuc">Kết thúc</a>
+</nav>
+
+<section id="clip">
+  <h2>Clip khởi động</h2>
+  <div class="video-wrap">
+    <video id="clipVideo" src="clip.mp4" controls preload="auto" playsinline></video>
+    <button id="playOverlay" aria-label="Phát clip"><span>▶</span></button>
+  </div>
+  <p class="note">Bấm nút phát lớn để xem clip trên máy của nhóm mình.</p>
+</section>
+
+<section id="qr">
+  <h2>Quét mã vào trang</h2>
+  <div class="qr-box">
+    <img src="qr.png" alt="Mã QR vào trang lớp học mở">
+    <p>thaynamne.github.io/lop3/bai34</p>
+  </div>
+</section>
+
+<section id="xoay-tram">
+  <h2>Sơ đồ xoay 3 vòng trạm</h2>
+  <table>
+    <tr><th>Vòng</th><th>Nhiệt độ</th><th>Cân</th><th>Đong</th></tr>
+    <tr><td><b>1</b></td><td>Nhóm 1, 2</td><td>Nhóm 3, 6</td><td>Nhóm 4, 5</td></tr>
+    <tr><td><b>2</b></td><td>Nhóm 4, 5</td><td>Nhóm 1, 2</td><td>Nhóm 3, 6</td></tr>
+    <tr><td><b>3</b></td><td>Nhóm 3, 6</td><td>Nhóm 4, 5</td><td>Nhóm 1, 2</td></tr>
+  </table>
+  <p class="note">Đồ dùng ở yên tại trạm. Nhóm chỉ mang theo phiếu học tập và tablet.</p>
+</section>
+
+<section id="nhiet-do">
+  <h2>Trạm Nhiệt độ – Nối nhiệt kế với tranh</h2>
+  <p class="hint">Chạm nhiệt kế → rồi chạm tranh đúng</p>
+  <p class="progress" id="gameProgress">Đã nối 0/3 cặp</p>
+  <div class="game-grid" id="thermoGrid"></div>
+  <div class="game-grid" id="picGrid"></div>
+  <p class="feedback" id="gameFeedback"></p>
+  <p style="text-align:center"><button class="btn" id="playAgain" style="display:none">Chơi lại</button></p>
+</section>
+
+<section id="can">
+  <h2>Trạm Cân – Cân đủ 1 kg</h2>
+  <ol class="steps">
+    <li>Đặt quả cân 1 kg lên một bên cân.</li>
+    <li>Thêm hoặc bớt đồ vật ở bên còn lại cho cân thăng bằng đúng 1 kg.</li>
+    <li>Kiểm tra: hai bên cân đã bằng nhau chưa?</li>
+    <li>Chụp ảnh minh chứng rồi tải lên Drive.</li>
+  </ol>
+  <a class="btn-photo" href="https://drive.google.com/drive/folders/1cAdBeORfNTGbW6J03GF1D2Sx8rv_cYu5" target="_blank" rel="noopener">📷 CHỤP ẢNH MINH CHỨNG</a>
+  <p class="note">Chụp bằng máy ảnh của tablet, bấm nút trên để mở thư mục Drive tải ảnh lên.</p>
+</section>
+
+<section id="dong">
+  <h2>Trạm Đong – Đong đúng số mi-li-lít</h2>
+  <ol class="steps">
+    <li>Xem số mi-li-lít tròn trăm thầy giao cho nhóm.</li>
+    <li>Đong nước vào bình chia vạch 1 lít đúng vạch số đó.</li>
+    <li>Kiểm tra: mực nước đã chạm đúng vạch chưa?</li>
+    <li>Chụp ảnh minh chứng rồi tải lên Drive.</li>
+  </ol>
+  <a class="btn-photo" href="https://drive.google.com/drive/folders/1cAdBeORfNTGbW6J03GF1D2Sx8rv_cYu5" target="_blank" rel="noopener">📷 CHỤP ẢNH MINH CHỨNG</a>
+  <p class="note">Chụp bằng máy ảnh của tablet, bấm nút trên để mở thư mục Drive tải ảnh lên.</p>
+</section>
+
+<section id="nhom">
+  <h2>Trang của 6 nhóm</h2>
+  <div class="group-tabs" id="groupTabs"></div>
+  <div id="groupPages"></div>
+  <p class="note">Mỗi bạn tích đủ 3 ô khi đã thực hành ở 3 trạm. Dấu tích được lưu trên máy này.</p>
+</section>
+
+<section id="ket-qua">
+  <h2>Kết quả các nhóm</h2>
+  <div id="results"></div>
+  <p class="note">Số bạn đã tích đủ 3 trạm trong mỗi nhóm (lưu trên máy này).</p>
+</section>
+
+<section id="ket-thuc">
+  <h2>Kết thúc bài</h2>
+  <div class="end-box">
+    <p><b>Clip kỉ niệm của 6 nhóm sẽ hiện ở đây sau buổi học.</b></p>
+    <p>Dặn dò: về nhà cùng bố mẹ tìm 3 đồ vật có ghi gam (g) hoặc mi-li-lít (ml) trên vỏ hộp, ghi vào vở nhé!</p>
+  </div>
+</section>
+
+<footer>Lớp học mở Toán 3 – Bài 34 Tiết 2 – Lớp 3/1 – GVCN Phạm Doãn Thành Nam</footer>
+
+<script>
+const video = document.getElementById('clipVideo');
+const overlay = document.getElementById('playOverlay');
+overlay.addEventListener('click', () => { video.play(); });
+video.addEventListener('play', () => overlay.style.display = 'none');
+video.addEventListener('pause', () => overlay.style.display = 'flex');
+video.addEventListener('ended', () => overlay.style.display = 'flex');
+
+/* ---- Trò chơi nhiệt độ ---- */
+const thermos = [
+  { id: 't2', label: '2°C', h: 12, pic: 'lua', word: 'lạnh buốt' },
+  { id: 't25', label: '25°C', h: 52, pic: 'sach', word: 'mát mẻ' },
+  { id: 't38', label: '38°C', h: 92, pic: 'quat', word: 'nóng nực' }
+];
+const pics = [
+  { id: 'quat', label: 'Quạt, đổ mồ hôi', svg: '<svg width="90" height="90" viewBox="0 0 100 100"><circle cx="50" cy="42" r="30" fill="none" stroke="#1565c0" stroke-width="5"/><path d="M50 42 L50 16 A26 26 0 0 1 72 54 Z" fill="#64b5f6"/><path d="M50 42 L72 54 A26 26 0 0 1 28 54 Z" fill="#90caf9"/><path d="M50 42 L28 54 A26 26 0 0 1 50 16 Z" fill="#bbdefb"/><rect x="44" y="72" width="12" height="18" fill="#1565c0"/></svg>' },
+  { id: 'lua', label: 'Sưởi lửa, quàng khăn', svg: '<svg width="90" height="90" viewBox="0 0 100 100"><path d="M50 8 C62 28 76 36 76 58 A26 26 0 0 1 24 58 C24 40 38 32 44 20 C46 30 50 34 54 36 C50 24 48 16 50 8 Z" fill="#fb8c00"/><path d="M50 42 C58 52 64 56 64 66 A14 14 0 0 1 36 66 C36 56 44 50 50 42 Z" fill="#fdd835"/></svg>' },
+  { id: 'sach', label: 'Đọc sách', svg: '<svg width="90" height="90" viewBox="0 0 100 100"><path d="M50 22 C40 14 24 12 12 16 L12 78 C24 74 40 76 50 84 C60 76 76 74 88 78 L88 16 C76 12 60 14 50 22 Z" fill="#43a047"/><path d="M50 22 L50 84" stroke="#fff" stroke-width="4"/></svg>' }
+];
+let selected = null, matched = 0;
+const thermoGrid = document.getElementById('thermoGrid');
+const picGrid = document.getElementById('picGrid');
+const feedback = document.getElementById('gameFeedback');
+const progress = document.getElementById('gameProgress');
+function renderGame() {
+  selected = null; matched = 0;
+  progress.textContent = 'Đã nối 0/3 cặp'; feedback.textContent = '';
+  document.getElementById('playAgain').style.display = 'none';
+  thermoGrid.innerHTML = thermos.map(t =>
+    `<div class="card" data-thermo="${t.id}"><div class="thermo"><i style="height:${t.h}%"></i></div>${t.label}<small>${t.word}</small></div>`).join('');
+  const shuffled = [...pics].sort(() => Math.random() - .5);
+  picGrid.innerHTML = shuffled.map(p =>
+    `<div class="card" data-pic="${p.id}">${p.svg}${p.label}</div>`).join('');
+  thermoGrid.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => {
+    if (c.classList.contains('done')) return;
+    thermoGrid.querySelectorAll('.card').forEach(x => x.classList.remove('selected'));
+    c.classList.add('selected'); selected = c.dataset.thermo;
+    feedback.textContent = 'Giờ chạm tranh phù hợp nhé!';
+  }));
+  picGrid.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => {
+    if (c.classList.contains('done')) return;
+    if (!selected) { feedback.textContent = 'Chạm một nhiệt kế trước nhé!'; return; }
+    const t = thermos.find(x => x.id === selected);
+    if (t.pic === c.dataset.pic) {
+      c.classList.add('done'); c.innerHTML += '<div>✓ Đúng rồi!</div>';
+      const tc = thermoGrid.querySelector(`[data-thermo="${t.id}"]`);
+      tc.classList.add('done'); tc.classList.remove('selected'); tc.innerHTML += '<div>✓</div>';
+      matched++; selected = null;
+      progress.textContent = `Đã nối ${matched}/3 cặp`;
+      feedback.textContent = matched === 3 ? 'Giỏi quá! Nhóm đã nối đúng cả 3 cặp!' : 'Đúng rồi! Tiếp tục nhé!';
+      if (matched === 3) document.getElementById('playAgain').style.display = 'inline-block';
+    } else {
+      c.classList.add('shake'); setTimeout(() => c.classList.remove('shake'), 450);
+      const picTemp = { lua: 2, sach: 25, quat: 38 }[c.dataset.pic];
+      feedback.textContent = picTemp > parseInt(t.label)
+        ? 'Cảnh này nóng hơn — cột đỏ phải cao hơn. Chọn nhiệt kế khác nhé, không sao!'
+        : 'Cảnh này mát hơn — cột đỏ phải thấp hơn. Chọn nhiệt kế khác nhé, không sao!';
+    }
+  }));
+}
+document.getElementById('playAgain').addEventListener('click', renderGame);
+renderGame();
+
+/* ---- 6 nhóm ---- */
+const groups = [
+  { n: 1, route: 'Vòng 1: Nhiệt độ → Vòng 2: Cân → Vòng 3: Đong', members: ['Dư Nguyễn Quang Huy (Nhóm trưởng)','Nguyễn Đức An','Vương Hoàng Vũ','Đoàn Đỗ Bảo Anh','Võ Huỳnh Cát Thiên Kim','Lê Ngọc Thanh Vy'] },
+  { n: 2, route: 'Vòng 1: Nhiệt độ → Vòng 2: Cân → Vòng 3: Đong', members: ['Nguyễn Hải Anh (Nhóm trưởng)','Lê Bảo Khánh','Trần Phú Thành','Hoàng Ngọc Bảo Châu','Đỗ Lan My','Nguyễn Ngọc Tiên'] },
+  { n: 3, route: 'Vòng 1: Cân → Vòng 2: Đong → Vòng 3: Nhiệt độ', members: ['Nguyễn Tuấn Anh (Nhóm trưởng)','Dương Đăng Khoa','Đặng Trần Quang Kiên','Nguyễn Ngọc Bảo Châu','Vi Nguyễn Khánh My','Đặng Anh Thư'] },
+  { n: 4, route: 'Vòng 1: Đong → Vòng 2: Nhiệt độ → Vòng 3: Cân', members: ['Nguyễn Sơn (Nhóm trưởng)','Ngụy Đức Thiên Ân','Vũ Minh Quân','Nguyễn Diệp Chi','Lê Phạm An Nhiên','Vũ Phương Thảo'] },
+  { n: 5, route: 'Vòng 1: Đong → Vòng 2: Nhiệt độ → Vòng 3: Cân', members: ['Trần Văn Quang (Nhóm trưởng)','Nguyễn Hoàng Thiên Bảo','Nguyễn Phúc Lâm','Nguyễn Hoàng Diệu Hạnh','Trương An Nhiên','Đỗ Đan Thanh'] },
+  { n: 6, route: 'Vòng 1: Cân → Vòng 2: Đong → Vòng 3: Nhiệt độ', members: ['Lưu Huỳnh Minh Quang (Nhóm trưởng)','Võ Tiến Dũng','Nguyễn Đình Đức Duy','Trịnh Đăng Nguyên','Ngô Gia Hân','Nguyễn Ngọc Gia Hân'] }
+];
+const stations = ['Nhiệt độ', 'Cân', 'Đong'];
+let checks = JSON.parse(localStorage.getItem('bai34-checks') || '{}');
+const tabsEl = document.getElementById('groupTabs');
+const pagesEl = document.getElementById('groupPages');
+tabsEl.innerHTML = groups.map((g, i) => `<button data-g="${i}" class="${i===0?'active':''}">Nhóm ${g.n}</button>`).join('');
+pagesEl.innerHTML = groups.map((g, gi) => `
+  <div class="group-page ${gi===0?'active':''}" id="page-${gi}">
+    <p class="route">Nhóm ${g.n} — ${g.route}</p>
+    ${g.members.map((m, mi) => `<div class="member"><span class="name">${m}</span>${stations.map((s, si) =>
+      `<label><input type="checkbox" data-g="${gi}" data-m="${mi}" data-s="${si}" ${checks[`${gi}-${mi}-${si}`]?'checked':''}>${s}</label>`).join('')}</div>`).join('')}
+    <p class="group-done" id="done-${gi}"></p>
+  </div>`).join('');
+tabsEl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+  tabsEl.querySelectorAll('button').forEach(x => x.classList.remove('active'));
+  pagesEl.querySelectorAll('.group-page').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  document.getElementById('page-' + b.dataset.g).classList.add('active');
+}));
+function updateResults() {
+  const res = document.getElementById('results');
+  res.innerHTML = groups.map((g, gi) => {
+    let full = 0;
+    g.members.forEach((m, mi) => { if ([0,1,2].every(si => checks[`${gi}-${mi}-${si}`])) full++; });
+    document.getElementById('done-' + gi).textContent = full === g.members.length ? '★ Nhóm đã hoàn tất các trạm! ★' : '';
+    return `<div class="result-row"><span>Nhóm ${g.n}</span><div class="bar"><i style="width:${full/g.members.length*100}%"></i></div><span>${full}/${g.members.length}</span></div>`;
+  }).join('');
+}
+pagesEl.querySelectorAll('input[type=checkbox]').forEach(cb => cb.addEventListener('change', () => {
+  checks[`${cb.dataset.g}-${cb.dataset.m}-${cb.dataset.s}`] = cb.checked;
+  localStorage.setItem('bai34-checks', JSON.stringify(checks));
+  updateResults();
+}));
+updateResults();
+</script>
+</body>
+</html>
