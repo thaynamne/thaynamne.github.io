@@ -55,7 +55,8 @@
   .thermo i { position: absolute; bottom: 0; left: 0; right: 0; background: #e53935; display: block; }
   .feedback { text-align: center; font-size: clamp(17px, 3vw, 23px); font-weight: 800; min-height: 30px; color: #2e7d32; }
   .btn { display: inline-block; background: #2e7d32; color: #fff; font-size: 19px; font-weight: 900; padding: 12px 24px; border-radius: 999px; border: 3px solid #1b5e20; cursor: pointer; text-decoration: none; }
-  .station-img { display: block; max-width: 100%; max-height: 34svh; width: auto; margin: 0 auto; border-radius: 16px; border: 4px solid rgba(0,0,0,.15); }
+  .station-banner { display: block; width: 100%; height: 18svh; object-fit: cover; object-position: center; border-radius: 16px; border: 4px solid rgba(0,0,0,.15); }
+  .station-img { display: block; max-width: 100%; max-height: 24svh; width: auto; margin: 0 auto; border-radius: 16px; border: 4px solid rgba(0,0,0,.15); }
   .steps { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
   .steps li { background: #fff; border: 3px solid rgba(0,0,0,.2); border-radius: 999px; padding: 8px 15px; font-size: clamp(16px, 3vw, 21px); font-weight: 800; }
   .photo-box { background: #fff; border: 4px dashed #e65100; border-radius: 18px; padding: 12px; text-align: center; width: 100%; max-width: 720px; }
@@ -136,6 +137,7 @@
 
 <section class="slide" id="nhiet-do">
   <div class="inner card-slide st-nhiet">
+    <img class="station-banner" src="banner-nhiet-do.png" alt="Banner Trạm Nhiệt độ">
     <h2>Trạm Nhiệt độ – Nối nhiệt kế với tranh</h2>
     <p class="hint">Chạm nhiệt kế → rồi chạm tranh đúng</p>
     <p class="progress" id="gameProgress">Đã nối 0/3 cặp</p>
@@ -151,6 +153,7 @@
 
 <section class="slide" id="can">
   <div class="inner card-slide st-can">
+    <img class="station-banner" src="banner-can.png" alt="Banner Trạm Cân">
     <h2>Trạm Cân – Cân đủ 1 kg</h2>
     <img class="station-img" src="can-minh-hoa.png" alt="Cân đĩa: một bên quả cân 1 kg, một bên combo đồ vật">
     <ul class="steps">
@@ -171,6 +174,7 @@
 
 <section class="slide" id="dong">
   <div class="inner card-slide st-dong">
+    <img class="station-banner" src="banner-dong.png" alt="Banner Trạm Đong">
     <h2>Trạm Đong – Đong đúng số mi-li-lít</h2>
     <img class="station-img" src="dong-minh-hoa.png" alt="Rót nước vào bình chia vạch">
     <div class="task-grid" id="dongTasks"></div>
