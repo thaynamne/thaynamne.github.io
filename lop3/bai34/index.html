@@ -134,6 +134,14 @@
   .quiz-answers button.wrong { animation: shake .4s; }
   .quiz-answers button:disabled { cursor: default; opacity: .85; }
   .quiz-fb { text-align: center; font-size: clamp(14px, 2.6vw, 18px); line-height: 1.2; font-weight: 800; min-height: 21px; margin-top: 4px; color: #2e7d32; }
+  .quiz-chart-wrap { width: 100%; background: #fff; border: 3px solid #1565c0; border-radius: 16px; padding: 8px 10px; }
+  .quiz-chart-wrap h3 { font-size: clamp(16px, 2.8vw, 21px); line-height: 1.2; font-weight: 900; color: #0d47a1; text-align: center; }
+  .quiz-chart { display: flex; align-items: flex-end; gap: 10px; height: 17svh; min-height: 105px; width: 100%; padding: 6px 6px 0; border-bottom: 4px solid #0d47a1; }
+  .quiz-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+  .quiz-col .qbar { width: 68%; border: 3px solid rgba(0,0,0,.35); border-bottom: none; border-radius: 10px 10px 0 0; min-height: 5px; transition: height .4s; }
+  .quiz-col .qval { font-weight: 900; font-size: clamp(15px, 2.8vw, 20px); }
+  .quiz-col .qlab { font-weight: 900; margin-top: 5px; font-size: clamp(13px, 2.4vw, 17px); }
+  .quiz-col.mine .qlab { color: #bf360c; text-decoration: underline; }
   .cover-banner { width: 100%; max-width: 1200px; height: 100%; min-height: 0; max-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
   .cover-img-wrap { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
   .cover-img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 20px; border: 4px solid #0d47a1; box-shadow: 0 10px 24px rgba(13,71,161,.3); background: #fff; }
@@ -294,7 +302,11 @@
     <h2>Chốt kiến thức</h2>
     <p class="quiz-progress" id="quizProgress">Đã đúng 0/3 câu</p>
     <div id="quizList" style="width:100%;display:flex;flex-direction:column;gap:8px"></div>
-    <p class="note">Chạm đáp án đúng nhé! Chọn chưa đúng thì thử lại, không sao đâu.</p>
+    <div class="quiz-chart-wrap">
+      <h3>Kết quả chốt kiến thức của 6 nhóm</h3>
+      <div class="quiz-chart" id="quizChart"></div>
+    </div>
+    <p class="note">Chạm đáp án đúng nhé! Chọn chưa đúng thì thử lại, không sao đâu. Mỗi cột cho thấy nhóm chọn đúng mấy câu (0–3 câu).</p>
   </div>
 </section>
 
@@ -338,6 +350,9 @@ memorialVideo.addEventListener('loadedmetadata', () => {
 /* ---- Ảnh minh chứng: gửi thẳng lên Drive qua API (dán URL /exec sau khi deploy) ---- */
 const API_ANH = 'https://script.google.com/macros/s/AKfycbwlwUhFPolH2GGtMfI4Mo3KIktWeZawmQmimvqBZ2KcZ14Bu-7RNHcv9kgUWRGkIi7sGg/exec';
 
+function quizScoreOf(gi) {
+  return [0,1,2].filter(qi => store[`quiz-${gi}-${qi}`]).length;
+}
 function memberDetail(gi, mi) {
   const stationsDone = [0,1,2].filter(si => store[`mb-${gi}-${mi}-${si}`]).length;
   const bonus = Math.min(5, Math.max(0, parseInt(store[`bonus-${gi}-${mi}`], 10) || 0));
@@ -354,6 +369,7 @@ function groupPayload(gi) {
     dongMl: dongMl[gi],
     photoCount: store[`pc-${gi}`] || 0,
     members: members,
+    quizScore: quizScoreOf(gi),
     finishedAt: store[`finished-${gi}`] ? (store[`finishedAt-${gi}`] || '') : ''
   };
 }
@@ -583,6 +599,7 @@ function normalizeGroupData(d) {
   while (members.length < 6) members.push(fallbackMembers[members.length]);
   return Object.assign({}, d, {
     group: gi + 1,
+    quizScore: Math.min(3, Math.max(0, parseInt(d && d.quizScore, 10) || 0)),
     doneMembers: members.filter(m => m.stations === 3).length,
     members: members,
     totalScore: members.reduce((sum, m) => sum + m.score, 0)
@@ -608,13 +625,25 @@ function renderChart(data) {
   document.getElementById('results').innerHTML = sorted.map((d, rank) =>
     `<div class="result-row"><span>${rank + 1}. Nhóm ${d.group}</span><div class="bar"><i style="width:${d.totalScore/MAX_GROUP_SCORE*100}%"></i></div><span>${d.doneMembers}/6 bạn · ${d.totalScore} điểm · 🌡 ${d.tempScore}/3 · ⚖ ${d.canOk?'đạt':'chưa'} · 💧 ${d.dongMl} ml · 📷 ${d.photoCount}${d.finishedAt ? ` · 🏁 ${formatFinishedAt(d.finishedAt)}` : ''}</span></div>`).join('');
 }
+function renderQuizChart(data) {
+  const byGroup = {};
+  (Array.isArray(data) ? data : []).map(normalizeGroupData).forEach(d => { byGroup[d.group] = d; });
+  document.getElementById('quizChart').innerHTML = groups.map((g, gi) => {
+    const score = byGroup[g.n] ? byGroup[g.n].quizScore : 0;
+    return `<div class="quiz-col ${gi===currentGroup?'mine':''}"><span class="qval">${score}/3</span><div class="qbar" style="height:${Math.max(3, score / 3 * 100)}%;background:${memberColors[gi]}"></div><span class="qlab">Nhóm ${g.n}</span></div>`;
+  }).join('');
+}
 function localSummary() { return groups.map((g, gi) => groupPayload(gi)); }
 function loadSummary() {
-  if (!API_ANH) { renderChart(localSummary()); return; }
+  if (!API_ANH) { renderChart(localSummary()); renderQuizChart(localSummary()); return; }
   fetch(API_ANH + '?action=summary')
     .then(r => r.json())
-    .then(j => { if (j.ok && j.groups) renderChart(j.groups); else renderChart(localSummary()); })
-    .catch(() => renderChart(localSummary()));
+    .then(j => {
+      const data = (j.ok && j.groups) ? j.groups : localSummary();
+      renderChart(data);
+      renderQuizChart(data);
+    })
+    .catch(() => { renderChart(localSummary()); renderQuizChart(localSummary()); });
 }
 function memberDoneCount(gi) {
   let done = 0;
@@ -666,6 +695,7 @@ function finishGroup() {
 document.getElementById('finishGroupBtn').addEventListener('click', finishGroup);
 function updateResults() {
   renderChart(localSummary());
+  renderQuizChart(localSummary());
   loadSummary();
   updateFinishButton();
 }
@@ -676,7 +706,7 @@ function renderPick() {
   pickEl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
     currentGroup = parseInt(b.dataset.g);
     localStorage.setItem('bai34-group', String(currentGroup));
-    renderPick(); renderRoute(); renderGroupPage(); renderDongTasks(); updateResults();
+    renderPick(); renderRoute(); renderGroupPage(); renderDongTasks(); renderQuiz(); updateResults();
     document.getElementById('di-chuyen').scrollIntoView({ behavior: 'smooth' });
   }));
 }
@@ -686,28 +716,33 @@ const quiz = [
   { q: 'Câu 2: 1 kg bằng bao nhiêu gam?', answers: ['100 g', '1000 g', '10 g'], right: 1 },
   { q: 'Câu 3: 1 lít bằng bao nhiêu mi-li-lít?', answers: ['100 ml', '1000 ml', '10 ml'], right: 1 }
 ];
-let quizRight = 0;
 const quizList = document.getElementById('quizList');
 const quizProgress = document.getElementById('quizProgress');
-quizList.innerHTML = quiz.map((item, qi) =>
-  `<div class="quiz-q"><h3>${item.q}</h3><div class="quiz-answers">${item.answers.map((a, ai) =>
-    `<button type="button" data-q="${qi}" data-a="${ai}">${a}</button>`).join('')}</div><p class="quiz-fb" id="quizFb-${qi}"></p></div>`).join('');
-quizList.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
-  const qi = parseInt(btn.dataset.q), ai = parseInt(btn.dataset.a);
-  const fb = document.getElementById(`quizFb-${qi}`);
-  if (ai === quiz[qi].right) {
-    btn.classList.add('right');
-    btn.textContent = `✓ ${quiz[qi].answers[ai]}`;
-    quizList.querySelectorAll(`button[data-q="${qi}"]`).forEach(b => { b.disabled = true; });
-    quizRight++;
-    quizProgress.textContent = `Đã đúng ${quizRight}/3 câu`;
-    fb.textContent = quizRight === 3 ? '✓ Đúng rồi! Giỏi quá! Nhóm đã đúng cả 3 câu!' : '✓ Đúng rồi! Giỏi quá!';
-  } else {
-    btn.classList.add('wrong');
-    setTimeout(() => btn.classList.remove('wrong'), 450);
-    fb.textContent = 'Chưa đúng, thử lại nhé!';
-  }
-}));
+function renderQuiz() {
+  const quizRight = quizScoreOf(currentGroup);
+  quizProgress.textContent = `Đã đúng ${quizRight}/3 câu`;
+  quizList.innerHTML = quiz.map((item, qi) => {
+    const done = !!store[`quiz-${currentGroup}-${qi}`];
+    return `<div class="quiz-q"><h3>${item.q}</h3><div class="quiz-answers">${item.answers.map((a, ai) =>
+      `<button type="button" data-q="${qi}" data-a="${ai}" class="${done && ai === item.right ? 'right' : ''}" ${done ? 'disabled' : ''}>${done && ai === item.right ? '✓ ' : ''}${a}</button>`).join('')}</div><p class="quiz-fb" id="quizFb-${qi}">${done ? (quizRight === 3 ? '✓ Đúng rồi! Giỏi quá! Nhóm đã đúng cả 3 câu!' : '✓ Đúng rồi! Giỏi quá!') : ''}</p></div>`;
+  }).join('');
+  quizList.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+    const qi = parseInt(btn.dataset.q), ai = parseInt(btn.dataset.a);
+    const fb = document.getElementById(`quizFb-${qi}`);
+    if (ai === quiz[qi].right) {
+      store[`quiz-${currentGroup}-${qi}`] = true;
+      saveStore();
+      renderQuiz();
+      updateResults();
+      sendResult();
+    } else {
+      btn.classList.add('wrong');
+      setTimeout(() => btn.classList.remove('wrong'), 450);
+      fb.textContent = 'Chưa đúng, thử lại nhé!';
+    }
+  }));
+}
+renderQuiz();
 
 renderPick(); renderRoute(); renderGroupPage(); renderDongTasks(); updateResults();
 </script>
