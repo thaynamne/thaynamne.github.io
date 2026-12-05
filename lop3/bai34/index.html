@@ -146,6 +146,9 @@
   .cover-img-wrap { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
   .cover-img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 20px; border: 4px solid #0d47a1; box-shadow: 0 10px 24px rgba(13,71,161,.3); background: #fff; }
   .cover-note { flex: 0 0 auto; font-size: clamp(13px, 2.4vw, 17px); line-height: 1.2; font-weight: 800; color: #546e7a; }
+  .btn-music { flex: 0 0 auto; background: #c62828; color: #fff; font-size: clamp(16px, 3vw, 21px); line-height: 1.15; font-weight: 900; padding: 9px 22px; border-radius: 999px; border: 4px solid #7f0000; cursor: pointer; box-shadow: 0 5px 0 #7f0000; }
+  .btn-music:active { transform: scale(.97); }
+  .music-credit { flex: 0 0 auto; font-size: 11px; line-height: 1.2; font-weight: 600; color: #90a4ae; }
   @media (max-height: 620px) {
     .station-banner { height: 150px; } #nhiet-do .station-banner { height: 120px; } #can .station-banner { height: 185px; }
     .station-img { max-height: 10svh; }
@@ -171,6 +174,9 @@
       <img class="cover-img" src="bia-bai-34.png" alt="Bìa lớp học mở Toán 3 – Bài 34 Tiết 2: Thực hành và trải nghiệm với các đơn vị mi-li-mét, gam, mi-li-lít, độ C – Thứ Tư, ngày 09 tháng 12 năm 2026 – GVCN Phạm Doãn Thành Nam, Lớp 3/1">
     </div>
     <p class="cover-note">Cuộn xuống để xem clip khởi động nhé!</p>
+    <button id="musicBtn" class="btn-music" type="button">🎵 Bật nhạc Noel</button>
+    <p class="music-credit">Nhạc: Jingle Bells – Kevin MacLeod (incompetech.com), CC BY 3.0</p>
+    <audio id="musicNoel" src="nhac-noel.mp3" loop preload="none"></audio>
   </div>
 </section>
 
@@ -339,6 +345,18 @@ overlay.addEventListener('click', () => { video.play(); });
 video.addEventListener('play', () => overlay.style.display = 'none');
 video.addEventListener('pause', () => overlay.style.display = 'flex');
 video.addEventListener('ended', () => overlay.style.display = 'flex');
+
+/* Nhạc Noel ở slide Bìa: chỉ phát khi bấm nút, lặp lại, bấm lại để tắt */
+const musicNoel = document.getElementById('musicNoel');
+const musicBtn = document.getElementById('musicBtn');
+musicBtn.addEventListener('click', () => {
+  if (musicNoel.paused) {
+    musicNoel.play().then(() => { musicBtn.textContent = '🔇 Tắt nhạc Noel'; }).catch(() => {});
+  } else {
+    musicNoel.pause();
+    musicBtn.textContent = '🎵 Bật nhạc Noel';
+  }
+});
 
 /* Clip kỉ niệm ở mục cuối trang: tự hiện khi file clip-ki-niem.mp4 đã được tải lên */
 const memorialVideo = document.getElementById('memorialVideo');
