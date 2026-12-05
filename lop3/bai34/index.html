@@ -142,9 +142,32 @@
   .quiz-col .qval { font-weight: 900; font-size: clamp(15px, 2.8vw, 20px); }
   .quiz-col .qlab { font-weight: 900; margin-top: 5px; font-size: clamp(13px, 2.4vw, 17px); }
   .quiz-col.mine .qlab { color: #bf360c; text-decoration: underline; }
-  .cover-banner { width: 100%; max-width: 1200px; height: 100%; min-height: 0; max-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
-  .cover-img-wrap { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
-  .cover-img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 20px; border: 4px solid #0d47a1; box-shadow: 0 10px 24px rgba(13,71,161,.3); background: #fff; }
+  .cover-stage { position: relative; width: 100%; max-width: 1200px; height: 100%; min-height: 0; max-height: 100%; overflow: hidden; border-radius: 22px; border: 4px solid #0d47a1; box-shadow: 0 10px 24px rgba(13,71,161,.3); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(4px, 1.2svh, 10px); text-align: center; padding: clamp(8px, 2svh, 18px) 10px; background: linear-gradient(160deg, #e3f2fd 0%, #fff8e1 45%, #e8f5e9 75%, #e3f2fd 100%); background-size: 220% 220%; animation: coverGlow 14s ease-in-out infinite alternate; }
+  @keyframes coverGlow { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+  .snow-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+  .flake { position: absolute; top: -4%; border-radius: 50%; background: #fff; box-shadow: 0 0 6px rgba(255,255,255,.95); opacity: .95; animation: snowfall linear infinite; will-change: transform; }
+  @keyframes snowfall { to { transform: translate3d(var(--drift, 20px), 112svh, 0); } }
+  .cover-date, .cover-title, .cover-sub, .cover-trio, .cover-teacher, .cover-actions, .cover-note { position: relative; z-index: 2; }
+  .cover-date { background: #0d47a1; color: #fff; font-weight: 900; font-size: clamp(14px, 2.8vw, 22px); line-height: 1.2; padding: 6px 16px; border-radius: 999px; border: 3px solid #fff; box-shadow: 0 4px 10px rgba(13,71,161,.35); }
+  .cover-title { font-size: clamp(30px, 6.4vw, 58px); line-height: 1.08; font-weight: 900; color: #0d47a1; text-shadow: 0 3px 0 rgba(255,255,255,.85); }
+  .cover-sub { font-size: clamp(15px, 3vw, 24px); line-height: 1.2; font-weight: 800; color: #37474f; max-width: 900px; }
+  .cover-trio { display: flex; gap: clamp(8px, 2.5vw, 22px); justify-content: center; align-items: stretch; width: 100%; max-width: 860px; }
+  .cover-anim { flex: 1 1 0; min-width: 0; background: rgba(255,255,255,.88); border: 3px solid rgba(13,71,161,.25); border-radius: 18px; padding: 6px 4px 4px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; }
+  .cover-anim .cap { font-size: clamp(13px, 2.6vw, 19px); line-height: 1.15; font-weight: 900; color: #0d47a1; }
+  .thermo-big { position: relative; width: clamp(26px, 5vw, 40px); height: clamp(86px, 17svh, 150px); border: 4px solid #37474f; border-bottom: none; border-radius: 20px 20px 0 0; background: #eceff1; margin-bottom: clamp(16px, 3.4svh, 30px); }
+  .thermo-big i { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(#ff7043, #e53935); animation: thermoUpDown 3.2s ease-in-out infinite alternate; }
+  @keyframes thermoUpDown { from { height: 18%; } to { height: 86%; } }
+  .thermo-bulb { position: absolute; left: 50%; bottom: clamp(-28px, -5.4svh, -18px); transform: translateX(-50%); width: clamp(38px, 7vw, 56px); height: clamp(38px, 7vw, 56px); border-radius: 50%; background: #e53935; border: 4px solid #37474f; }
+  .balance-svg { width: clamp(96px, 19vw, 170px); height: auto; max-height: 19svh; }
+  .beam { transform-origin: 100px 34px; animation: beamSwing 2.8s ease-in-out infinite alternate; }
+  @keyframes beamSwing { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+  .cup-big { position: relative; width: clamp(62px, 12vw, 96px); height: clamp(86px, 17svh, 150px); border: 4px solid #1565c0; border-top: none; border-radius: 0 0 16px 16px; background: rgba(255,255,255,.65); overflow: hidden; }
+  .cup-big i { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(#64b5f6, #1e88e5); animation: waterUpDown 3.6s ease-in-out infinite alternate; }
+  @keyframes waterUpDown { from { height: 24%; } to { height: 78%; } }
+  .cup-big i::before { content: ""; position: absolute; top: -7px; left: -10%; width: 120%; height: 14px; border-radius: 50%; background: rgba(255,255,255,.55); }
+  .cover-teacher { background: #fff; color: #0d47a1; font-weight: 900; font-size: clamp(15px, 3vw, 23px); line-height: 1.2; padding: 6px 16px; border-radius: 999px; border: 3px solid #0d47a1; }
+  .btn-music { background: #ffb300; color: #4e342e; font-size: clamp(15px, 2.8vw, 20px); line-height: 1.15; font-weight: 900; padding: 9px 18px; border-radius: 999px; border: 3px solid #e65100; cursor: pointer; box-shadow: 0 4px 0 #e65100; }
+  .btn-music:active { transform: translateY(2px); box-shadow: 0 2px 0 #e65100; }
   .cover-note { flex: 0 0 auto; font-size: clamp(13px, 2.4vw, 17px); line-height: 1.2; font-weight: 800; color: #546e7a; }
   @media (max-height: 620px) {
     .station-banner { height: 150px; } #nhiet-do .station-banner { height: 120px; } #can .station-banner { height: 185px; }
@@ -166,10 +189,42 @@
 </nav>
 
 <section class="slide" id="bia">
-  <div class="cover-banner">
-    <div class="cover-img-wrap">
-      <img class="cover-img" src="bia-bai-34.png" alt="Bìa lớp học mở Toán 3 – Bài 34 Tiết 2: Thực hành và trải nghiệm với các đơn vị mi-li-mét, gam, mi-li-lít, độ C – Thứ Tư, ngày 09 tháng 12 năm 2026 – GVCN Phạm Doãn Thành Nam, Lớp 3/1">
+  <div class="cover-stage">
+    <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+    <p class="cover-date">Thứ Tư, ngày 09 tháng 12 năm 2026</p>
+    <h1 class="cover-title">TOÁN 3 – BÀI 34 TIẾT 2</h1>
+    <p class="cover-sub">Thực hành và trải nghiệm với các đơn vị mi-li-mét, gam, mi-li-lít, độ C</p>
+    <div class="cover-trio">
+      <div class="cover-anim">
+        <div class="thermo-big"><i></i><span class="thermo-bulb"></span></div>
+        <p class="cap">Nhiệt độ °C</p>
+      </div>
+      <div class="cover-anim">
+        <svg class="balance-svg" viewBox="0 0 200 150" role="img" aria-label="Cân đĩa đong đưa">
+          <polygon points="100,34 88,132 112,132" fill="#2e7d32"></polygon>
+          <rect x="62" y="132" width="76" height="10" rx="5" fill="#1b5e20"></rect>
+          <g class="beam">
+            <rect x="18" y="30" width="164" height="8" rx="4" fill="#37474f"></rect>
+            <circle cx="100" cy="34" r="8" fill="#ffb300" stroke="#37474f" stroke-width="3"></circle>
+            <line x1="30" y1="38" x2="16" y2="76" stroke="#37474f" stroke-width="3"></line>
+            <line x1="30" y1="38" x2="44" y2="76" stroke="#37474f" stroke-width="3"></line>
+            <path d="M6 76 A24 12 0 0 0 54 76 Z" fill="#ffb300" stroke="#37474f" stroke-width="3"></path>
+            <line x1="170" y1="38" x2="156" y2="76" stroke="#37474f" stroke-width="3"></line>
+            <line x1="170" y1="38" x2="184" y2="76" stroke="#37474f" stroke-width="3"></line>
+            <path d="M146 76 A24 12 0 0 0 194 76 Z" fill="#ffb300" stroke="#37474f" stroke-width="3"></path>
+            <circle cx="30" cy="68" r="8" fill="#e53935"></circle>
+            <rect x="160" y="58" width="20" height="14" rx="3" fill="#42a5f5"></rect>
+          </g>
+        </svg>
+        <p class="cap">Cân kg – g</p>
+      </div>
+      <div class="cover-anim">
+        <div class="cup-big"><i></i></div>
+        <p class="cap">Đong ml – l</p>
+      </div>
     </div>
+    <p class="cover-teacher">GVCN: Phạm Doãn Thành Nam – Lớp 3/1</p>
+    <div class="cover-actions"><button class="btn-music" id="musicBtn" type="button">🎵 Bật nhạc nền</button></div>
     <p class="cover-note">Cuộn xuống để xem clip khởi động nhé!</p>
   </div>
 </section>
@@ -743,6 +798,53 @@ function renderQuiz() {
   }));
 }
 renderQuiz();
+
+/* ---- Bìa chuyển động: tuyết rơi + nhạc nền bật khi bấm ---- */
+(function () {
+  const layer = document.getElementById('snowLayer');
+  if (layer) {
+    for (let i = 0; i < 42; i++) {
+      const f = document.createElement('span');
+      f.className = 'flake';
+      const size = 4 + Math.random() * 8;
+      f.style.width = size + 'px';
+      f.style.height = size + 'px';
+      f.style.left = (Math.random() * 100) + '%';
+      f.style.setProperty('--drift', ((Math.random() * 70) - 35) + 'px');
+      f.style.animationDuration = (6 + Math.random() * 7) + 's';
+      f.style.animationDelay = (-Math.random() * 12) + 's';
+      layer.appendChild(f);
+    }
+  }
+  const btn = document.getElementById('musicBtn');
+  let audioCtx = null, musicTimer = null, step = 0;
+  const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 659.25, 523.25, 440.0, 523.25, 659.25, 783.99, 880.0, 783.99, 659.25, 587.33, 523.25];
+  function playNote() {
+    const t = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = melody[step % melody.length];
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(0.12, t + 0.05);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(t); osc.stop(t + 0.6);
+    step++;
+  }
+  if (btn) btn.addEventListener('click', () => {
+    if (musicTimer) {
+      clearInterval(musicTimer); musicTimer = null;
+      btn.textContent = '🎵 Bật nhạc nền';
+      return;
+    }
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    playNote();
+    musicTimer = setInterval(playNote, 520);
+    btn.textContent = '🔇 Tắt nhạc nền';
+  });
+})();
 
 renderPick(); renderRoute(); renderGroupPage(); renderDongTasks(); updateResults();
 </script>
