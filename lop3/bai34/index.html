@@ -174,9 +174,8 @@
       <img class="cover-img" src="bia-bai-34.png" alt="Bìa lớp học mở Toán 3 – Bài 34 Tiết 2: Thực hành và trải nghiệm với các đơn vị mi-li-mét, gam, mi-li-lít, độ C – Thứ Tư, ngày 09 tháng 12 năm 2026 – GVCN Phạm Doãn Thành Nam, Lớp 3/1">
     </div>
     <p class="cover-note">Cuộn xuống để xem clip khởi động nhé!</p>
-    <button id="musicBtn" class="btn-music" type="button">🎵 Bật nhạc Noel</button>
     <p class="music-credit">Nhạc: Jingle Bells – Kevin MacLeod (incompetech.com), CC BY 3.0</p>
-    <audio id="musicNoel" src="nhac-noel.mp3" loop preload="none"></audio>
+    <audio id="musicNoel" src="nhac-noel.mp3" loop preload="auto" autoplay></audio>
   </div>
 </section>
 
@@ -346,16 +345,16 @@ video.addEventListener('play', () => overlay.style.display = 'none');
 video.addEventListener('pause', () => overlay.style.display = 'flex');
 video.addEventListener('ended', () => overlay.style.display = 'flex');
 
-/* Nhạc Noel ở slide Bìa: chỉ phát khi bấm nút, lặp lại, bấm lại để tắt */
+/* Nhạc Noel: tự phát khi mở trang; nếu trình duyệt chặn thì phát ở lần chạm/cuộn đầu tiên */
 const musicNoel = document.getElementById('musicNoel');
-const musicBtn = document.getElementById('musicBtn');
-musicBtn.addEventListener('click', () => {
-  if (musicNoel.paused) {
-    musicNoel.play().then(() => { musicBtn.textContent = '🔇 Tắt nhạc Noel'; }).catch(() => {});
-  } else {
-    musicNoel.pause();
-    musicBtn.textContent = '🎵 Bật nhạc Noel';
-  }
+function startMusicNoel() {
+  if (!musicNoel.paused) return;
+  const playPromise = musicNoel.play();
+  if (playPromise) playPromise.catch(() => {});
+}
+startMusicNoel();
+['pointerdown', 'touchstart', 'click', 'keydown', 'wheel', 'scroll'].forEach(eventName => {
+  window.addEventListener(eventName, startMusicNoel, { passive: true });
 });
 
 /* Clip kỉ niệm ở mục cuối trang: tự hiện khi file clip-ki-niem.mp4 đã được tải lên */
@@ -373,7 +372,7 @@ function quizScoreOf(gi) {
 }
 function memberDetail(gi, mi) {
   const stationsDone = [0,1,2].filter(si => store[`mb-${gi}-${mi}-${si}`]).length;
-  const bonus = Math.min(5, Math.max(0, parseInt(store[`bonus-${gi}-${mi}`], 10) || 0));
+  const bonus = Math.min(3, Math.max(0, parseInt(store[`bonus-${gi}-${mi}`], 10) || 0));
   return { name: groups[gi].members[mi], stations: stationsDone, bonus: bonus, score: stationsDone + bonus };
 }
 function groupPayload(gi) {
@@ -569,9 +568,9 @@ function renderGroupPage() {
   document.getElementById('stationResults').innerHTML = stations.map((s, si) =>
     `<label><input type="checkbox" data-kind="station" data-s="${si}" ${store[`st-${currentGroup}-${si}`]?'checked':''}>${s} xong</label>`).join('');
   document.getElementById('memberList').innerHTML = g.members.map((m, mi) => {
-    const bonus = Math.min(5, Math.max(0, parseInt(store[`bonus-${currentGroup}-${mi}`], 10) || 0));
+    const bonus = Math.min(3, Math.max(0, parseInt(store[`bonus-${currentGroup}-${mi}`], 10) || 0));
     return `<div class="member"><span class="name">${m}</span>${stations.map((s, si) =>
-      `<label><input type="checkbox" data-kind="member" data-m="${mi}" data-s="${si}" ${store[`mb-${currentGroup}-${mi}-${si}`]?'checked':''}>${s}</label>`).join('')}<span class="bonus-box">Điểm thưởng <button type="button" class="bonus-btn" data-bonus="-1" data-m="${mi}" aria-label="Trừ điểm thưởng của ${m}">−</button><span class="bonus-val">${bonus}</span><button type="button" class="bonus-btn" data-bonus="1" data-m="${mi}" aria-label="Cộng điểm thưởng của ${m}">+</button></span></div>`;
+      `<label><input type="checkbox" data-kind="member" data-m="${mi}" data-s="${si}" ${store[`mb-${currentGroup}-${mi}-${si}`]?'checked':''}>${s}</label>`).join('')}<span class="bonus-box">Điểm thưởng <button type="button" class="bonus-btn" data-bonus="-1" data-m="${mi}" aria-label="Trừ điểm thưởng của ${m}">−</button><span class="bonus-val">${bonus}</span><button type="button" class="bonus-btn" data-bonus="1" data-m="${mi}" aria-label="Cộng điểm thưởng của ${m}" ${bonus >= 3 ? 'disabled' : ''}>+</button></span></div>`;
   }).join('');
   document.querySelectorAll('#nhom input[type=checkbox]').forEach(cb => cb.addEventListener('change', () => {
     if (cb.dataset.kind === 'station') store[`st-${currentGroup}-${cb.dataset.s}`] = cb.checked;
@@ -583,7 +582,7 @@ function renderGroupPage() {
   document.querySelectorAll('#nhom .bonus-btn').forEach(btn => btn.addEventListener('click', () => {
     const mi = parseInt(btn.dataset.m, 10);
     const key = `bonus-${currentGroup}-${mi}`;
-    store[key] = Math.min(5, Math.max(0, (parseInt(store[key], 10) || 0) + parseInt(btn.dataset.bonus, 10)));
+    store[key] = Math.min(3, Math.max(0, (parseInt(store[key], 10) || 0) + parseInt(btn.dataset.bonus, 10)));
     saveStore();
     renderGroupPage();
     updateResults();
@@ -591,7 +590,7 @@ function renderGroupPage() {
   }));
 }
 const memberColors = ['#e53935', '#fb8c00', '#fdd835', '#43a047', '#1e88e5', '#8e24aa'];
-const MAX_MEMBER_SCORE = 8; // 3 trạm + tối đa 5 điểm thưởng
+const MAX_MEMBER_SCORE = 6; // 3 trạm + tối đa 3 điểm thưởng
 const MAX_GROUP_SCORE = MAX_MEMBER_SCORE * 6;
 function shortName(name) { return String(name || '').replace(' (nhóm trưởng)', ''); }
 function finishedTime(d) {
@@ -611,7 +610,7 @@ function normalizeGroupData(d) {
   });
   const members = (Array.isArray(d && d.members) && d.members.length ? d.members : fallbackMembers).slice(0, 6).map((m, mi) => {
     const stationsDone = Math.min(3, Math.max(0, parseInt(m && m.stations, 10) || 0));
-    const bonus = Math.min(5, Math.max(0, parseInt(m && m.bonus, 10) || 0));
+    const bonus = Math.min(3, Math.max(0, parseInt(m && m.bonus, 10) || 0));
     return { name: (m && m.name) || groups[gi].members[mi], stations: stationsDone, bonus: bonus, score: stationsDone + bonus };
   });
   while (members.length < 6) members.push(fallbackMembers[members.length]);
