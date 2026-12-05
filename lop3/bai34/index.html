@@ -174,8 +174,7 @@
       <img class="cover-img" src="bia-bai-34.png" alt="Bìa lớp học mở Toán 3 – Bài 34 Tiết 2: Thực hành và trải nghiệm với các đơn vị mi-li-mét, gam, mi-li-lít, độ C – Thứ Tư, ngày 09 tháng 12 năm 2026 – GVCN Phạm Doãn Thành Nam, Lớp 3/1">
     </div>
     <p class="cover-note">Cuộn xuống để xem clip khởi động nhé!</p>
-    <p class="music-credit">Nhạc: Jingle Bells – Kevin MacLeod (incompetech.com), CC BY 3.0</p>
-    <audio id="musicNoel" src="nhac-noel.mp3" loop preload="auto" autoplay></audio>
+    <audio id="bgMusic" loop preload="auto"></audio>
   </div>
 </section>
 
@@ -334,6 +333,7 @@
       <p>Dặn dò: về nhà cùng bố mẹ tìm 3 đồ vật có ghi gam (g) hoặc mi-li-lít (ml) trên vỏ hộp, ghi vào vở nhé!</p>
     </div>
     <p class="note">Lớp học mở Toán 3 – Bài 34 Tiết 2 – Lớp 3/1 – GVCN Phạm Doãn Thành Nam</p>
+    <p class="music-credit">Nhạc nền không lời: Carefree, Gymnopedie No 1–3, Wallpaper, Meditation Impromptu 01–02, Floating Cities, Shores of Avalon, Heartwarming, Wholesome, Dreamy Flashback – Kevin MacLeod (incompetech.com), CC BY 3.0</p>
   </div>
 </section>
 
@@ -345,17 +345,83 @@ video.addEventListener('play', () => overlay.style.display = 'none');
 video.addEventListener('pause', () => overlay.style.display = 'flex');
 video.addEventListener('ended', () => overlay.style.display = 'flex');
 
-/* Nhạc Noel: tự phát khi mở trang; nếu trình duyệt chặn thì phát ở lần chạm/cuộn đầu tiên */
-const musicNoel = document.getElementById('musicNoel');
-function startMusicNoel() {
-  if (!musicNoel.paused) return;
-  const playPromise = musicNoel.play();
+/* Nhạc nền không lời kích thích học tập: mỗi slide một bản khác nhau,
+   tự phát khi mở trang (phát ngay ở lần chạm/cuộn đầu tiên nếu trình duyệt chặn),
+   tự chuyển nhạc khi sang slide khác, lặp trong slide.
+   Tạm dừng khi clip bài học hoặc clip kỉ niệm đang phát để không chồng tiếng. */
+const slideMusic = {
+  'bia': 'nhac-01.mp3', 'clip': 'nhac-02.mp3', 'qr': 'nhac-03.mp3',
+  'chon-nhom': 'nhac-04.mp3', 'di-chuyen': 'nhac-05.mp3', 'nhiet-do': 'nhac-06.mp3',
+  'can': 'nhac-07.mp3', 'dong': 'nhac-08.mp3', 'nhom': 'nhac-09.mp3',
+  'chot-kien-thuc': 'nhac-10.mp3', 'ket-qua': 'nhac-11.mp3', 'ket-thuc': 'nhac-12.mp3'
+};
+const bgMusic = document.getElementById('bgMusic');
+const BG_VOLUME = 0.35;
+let musicUnlocked = false;
+let currentSlideId = 'bia';
+let fadeTimer = null;
+function fadeMusicTo(target, done) {
+  clearInterval(fadeTimer);
+  fadeTimer = setInterval(() => {
+    const step = 0.05;
+    if (Math.abs(bgMusic.volume - target) <= step) {
+      bgMusic.volume = target;
+      clearInterval(fadeTimer);
+      if (done) done();
+    } else {
+      bgMusic.volume += bgMusic.volume < target ? step : -step;
+    }
+  }, 40);
+}
+function playBgMusic() {
+  if (!musicUnlocked || !bgMusic.paused) return;
+  const playPromise = bgMusic.play();
   if (playPromise) playPromise.catch(() => {});
 }
-startMusicNoel();
+function setSlideMusic(slideId) {
+  const src = slideMusic[slideId];
+  if (!src || bgMusic.dataset.src === src) return;
+  bgMusic.dataset.src = src;
+  if (bgMusic.paused) {
+    bgMusic.src = src;
+    bgMusic.volume = BG_VOLUME;
+    playBgMusic();
+  } else {
+    fadeMusicTo(0, () => {
+      bgMusic.src = src;
+      bgMusic.volume = 0;
+      const playPromise = bgMusic.play();
+      if (playPromise) playPromise.catch(() => {});
+      fadeMusicTo(BG_VOLUME);
+    });
+  }
+}
+function unlockMusic() {
+  musicUnlocked = true;
+  setSlideMusic(currentSlideId);
+  playBgMusic();
+}
+bgMusic.volume = BG_VOLUME;
+setSlideMusic('bia');
+const musicUnlockTry = bgMusic.play();
+if (musicUnlockTry) musicUnlockTry.then(() => { musicUnlocked = true; }).catch(() => {});
 ['pointerdown', 'touchstart', 'click', 'keydown', 'wheel', 'scroll'].forEach(eventName => {
-  window.addEventListener(eventName, startMusicNoel, { passive: true });
+  window.addEventListener(eventName, unlockMusic, { passive: true });
 });
+const slideObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      currentSlideId = entry.target.id;
+      setSlideMusic(currentSlideId);
+    }
+  });
+}, { threshold: 0.6 });
+document.querySelectorAll('.slide').forEach(slide => slideObserver.observe(slide));
+function pauseMusicForVideo() { if (!bgMusic.paused) bgMusic.pause(); }
+function resumeMusicAfterVideo() { playBgMusic(); }
+video.addEventListener('play', pauseMusicForVideo);
+video.addEventListener('pause', resumeMusicAfterVideo);
+video.addEventListener('ended', resumeMusicAfterVideo);
 
 /* Clip kỉ niệm ở mục cuối trang: tự hiện khi file clip-ki-niem.mp4 đã được tải lên */
 const memorialVideo = document.getElementById('memorialVideo');
@@ -363,6 +429,9 @@ memorialVideo.addEventListener('loadedmetadata', () => {
   memorialVideo.style.display = 'block';
   document.getElementById('memorialPlaceholder').style.display = 'none';
 });
+memorialVideo.addEventListener('play', pauseMusicForVideo);
+memorialVideo.addEventListener('pause', resumeMusicAfterVideo);
+memorialVideo.addEventListener('ended', resumeMusicAfterVideo);
 
 /* ---- Ảnh minh chứng: gửi thẳng lên Drive qua API (dán URL /exec sau khi deploy) ---- */
 const API_ANH = 'https://script.google.com/macros/s/AKfycbwlwUhFPolH2GGtMfI4Mo3KIktWeZawmQmimvqBZ2KcZ14Bu-7RNHcv9kgUWRGkIi7sGg/exec';
