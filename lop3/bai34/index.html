@@ -16,7 +16,7 @@
   .station-slide .inner { gap: 6px; }
   .station-slide h2 { font-size: clamp(20px, 3.4vw, 28px); line-height: 1.12; }
   #nhiet-do .inner { gap: 4px; }
-  #nhiet-do .station-banner { height: clamp(150px, 20svh, 190px); object-position: 50% 46%; }
+  #nhiet-do .station-banner { height: clamp(128px, 16svh, 160px); object-position: 50% 46%; }
   #nhiet-do .game-grid { margin-bottom: 6px; }
   #nhiet-do .card { padding: 3px 2px; gap: 2px; }
   #nhiet-do .card img { max-height: 8svh; }
@@ -30,7 +30,7 @@
   .st-nhiet { background: #fff3e0; border-color: #e65100; box-shadow: 0 6px 0 rgba(230,81,0,.3); }
   .st-nhiet h2 { color: #bf360c; }
   .st-can { background: #e8f5e9; border-color: #2e7d32; box-shadow: 0 6px 0 rgba(46,125,50,.3); }
-  .st-can h2 { color: #1b5e20; } #can .station-banner { height: clamp(220px, 28svh, 285px); object-position: 50% 0%; }
+  .st-can h2 { color: #1b5e20; } #can .station-banner { height: clamp(180px, 23svh, 240px); object-position: 50% 0%; }
   .st-dong { background: #e3f2fd; border-color: #1565c0; }
   .video-wrap { position: relative; width: min(96vw, 900px); max-height: 62svh; aspect-ratio: 16/9; background: #000; border-radius: 16px; overflow: hidden; border: 4px solid #0d47a1; }
   .video-wrap video { width: 100%; height: 100%; display: block; }
@@ -47,10 +47,12 @@
   .group-pick .g-members span { display: block; }
   .group-pick .g-members .g-leader { font-weight: 900; text-decoration: underline; }
   .route-flow { display: flex; align-items: stretch; justify-content: center; gap: 8px; width: 100%; }
-  .route-box { flex: 1; border-radius: 18px; border: 4px solid; padding: 14px 6px; text-align: center; background: #fff; }
+  .route-box { flex: 1; border-radius: 18px; border: 4px solid; padding: 14px 6px; text-align: center; background: #fff; cursor: pointer; transition: transform .15s; }
+  .route-box:active { transform: scale(.97); }
   .route-box .round { font-size: clamp(15px, 2.6vw, 20px); font-weight: 800; }
   .route-box .station { font-size: clamp(22px, 4.2vw, 34px); font-weight: 900; margin: 6px 0; }
   .route-box .where { font-size: clamp(14px, 2.4vw, 18px); font-weight: 700; }
+  .route-box .tap-hint { margin-top: 6px; font-size: clamp(13px, 2.3vw, 16px); font-weight: 900; color: #0d47a1; }
   .route-arrow { align-self: center; font-size: clamp(26px, 5vw, 44px); font-weight: 900; color: #0d47a1; }
   .rb-nhiet { border-color: #e65100; background: #fff3e0; } .rb-nhiet .station { color: #bf360c; }
   .rb-can { border-color: #2e7d32; background: #e8f5e9; } .rb-can .station { color: #1b5e20; }
@@ -70,12 +72,20 @@
   .thermo i { position: absolute; bottom: 0; left: 0; right: 0; background: #e53935; display: block; }
   .feedback { text-align: center; font-size: clamp(15px, 2.7vw, 20px); line-height: 1.2; font-weight: 800; min-height: 24px; color: #2e7d32; }
   .btn { display: inline-block; background: #2e7d32; color: #fff; font-size: 17px; font-weight: 900; padding: 9px 20px; border-radius: 999px; border: 3px solid #1b5e20; cursor: pointer; text-decoration: none; }
-  .station-banner { display: block; flex: 0 0 auto; width: 100%; height: clamp(190px, 25svh, 250px); object-fit: cover; object-position: 50% 46%; border-radius: 16px; border: 4px solid rgba(0,0,0,.15); }
+  .station-nav { display: flex; gap: 8px; justify-content: center; width: 100%; flex: 0 0 auto; }
+  .station-nav a { flex: 1; max-width: 340px; text-align: center; text-decoration: none; font-weight: 900; font-size: clamp(15px, 2.8vw, 19px); line-height: 1.15; padding: 8px 10px; border-radius: 999px; border: 3px solid; }
+  .btn-back-route { background: #fff; color: #0d47a1; border-color: #0d47a1; }
+  .btn-mark-done { background: #2e7d32; color: #fff; border-color: #1b5e20; }
+  .station-banner { display: block; flex: 0 0 auto; width: 100%; height: clamp(170px, 22svh, 225px); object-fit: cover; object-position: 50% 46%; border-radius: 16px; border: 4px solid rgba(0,0,0,.15); }
   .station-img { display: block; flex: 0 1 auto; max-width: 100%; max-height: 15svh; width: auto; margin: 0 auto; border-radius: 16px; border: 4px solid rgba(0,0,0,.15); }
   .steps { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
   .steps li { background: #fff; border: 3px solid rgba(0,0,0,.2); border-radius: 999px; padding: 5px 11px; font-size: clamp(13px, 2.5vw, 18px); line-height: 1.15; font-weight: 800; }
   .photo-box { flex: 0 1 auto; background: #fff; border: 4px dashed #e65100; border-radius: 18px; padding: 8px; text-align: center; width: 100%; max-width: 720px; }
-  .btn-photo { display: block; background: #e65100; color: #fff; font-size: clamp(19px, 3.8vw, 26px); line-height: 1.15; font-weight: 900; padding: 10px; border-radius: 18px; text-align: center; cursor: pointer; box-shadow: 0 4px 0 #bf360c; border: 4px solid #bf360c; }
+  .photo-main { display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .btn-photo { flex: 0 0 auto; width: 78px; height: 78px; border-radius: 50%; background: #e65100; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 0 #bf360c; border: 4px solid #bf360c; }
+  .btn-photo:active { transform: scale(.96); }
+  .btn-photo svg { width: 44px; height: 44px; display: block; }
+  .photo-caption { font-size: clamp(18px, 3.4vw, 24px); line-height: 1.15; font-weight: 900; color: #bf360c; text-align: left; }
   .btn-drive { display: block; background: #1565c0; color: #fff; font-size: clamp(16px, 3vw, 21px); line-height: 1.15; font-weight: 900; padding: 8px; border-radius: 18px; text-align: center; text-decoration: none; margin-top: 7px; border: 4px solid #0d47a1; }
   .photo-preview { display: none; max-width: 100%; max-height: 11svh; margin: 7px auto 0; border-radius: 14px; border: 4px solid #2e7d32; }
   .photo-status { font-size: clamp(14px, 2.6vw, 18px); line-height: 1.2; font-weight: 900; color: #2e7d32; margin-top: 5px; min-height: 20px; }
@@ -119,12 +129,12 @@
   .cover-img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 20px; border: 4px solid #0d47a1; box-shadow: 0 10px 24px rgba(13,71,161,.3); background: #fff; }
   .cover-note { flex: 0 0 auto; font-size: clamp(13px, 2.4vw, 17px); line-height: 1.2; font-weight: 800; color: #546e7a; }
   @media (max-height: 620px) {
-    .station-banner { height: 170px; } #nhiet-do .station-banner { height: 140px; } #can .station-banner { height: 210px; }
+    .station-banner { height: 150px; } #nhiet-do .station-banner { height: 120px; } #can .station-banner { height: 185px; }
     .station-img { max-height: 10svh; }
     .card img { max-height: 8svh; }
     .thermo { height: 42px; }
     .photo-preview { max-height: 8svh; }
-    .btn-photo { padding: 7px; }
+    .btn-photo { width: 64px; height: 64px; } .btn-photo svg { width: 36px; height: 36px; }
     .btn-drive { padding: 6px; }
     .member { padding: 3px 5px; }
   }
@@ -182,13 +192,14 @@
     <h2 id="routeTitle">Sơ đồ di chuyển của nhóm</h2>
     <div class="route-flow" id="routeFlow"></div>
     <p class="group-task" id="routeTask"></p>
-    <p class="note">Đồ dùng ở yên tại trạm. Nhóm chỉ mang theo phiếu học tập và tablet. Cuộn xuống để làm nhiệm vụ trạm đầu tiên.</p>
+    <p class="note">Đồ dùng ở yên tại trạm. Nhóm chỉ mang theo phiếu học tập và tablet. Chạm vào ô trạm để tới trạm đó ngay.</p>
   </div>
 </section>
 
 <section class="slide station-slide" id="nhiet-do">
   <div class="inner card-slide st-nhiet">
     <img class="station-banner" src="banner-nhiet-do.png" alt="Banner Trạm Nhiệt độ">
+    <div class="station-nav"><a class="btn-back-route" href="#di-chuyen">↩ Quay về sơ đồ</a><a class="btn-mark-done" href="#nhom">✓ Chấm hoàn thành</a></div>
     <h2>Trạm Nhiệt độ – Nối nhiệt kế với tranh</h2>
     <p class="hint">Chạm nhiệt kế → rồi chạm tranh đúng</p>
     <p class="progress" id="gameProgress">Đã nối 0/3 cặp</p>
@@ -200,7 +211,7 @@
     <p class="feedback" id="gameFeedback"></p>
     <p><button class="btn" id="playAgain" style="display:none">Chơi lại</button></p>
     <div class="photo-box">
-      <label class="btn-photo" for="photoNhietDo">📷 CHỤP ẢNH MINH CHỨNG</label>
+      <div class="photo-main"><label class="btn-photo" for="photoNhietDo" aria-label="Chụp ảnh minh chứng trạm Nhiệt độ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z" fill="#fff"/><circle cx="12" cy="13.5" r="3.6" fill="#e65100"/><circle cx="12" cy="13.5" r="1.8" fill="#fff"/></svg></label><span class="photo-caption">CHỤP ẢNH<br>MINH CHỨNG</span></div>
       <input id="photoNhietDo" type="file" accept="image/*" capture="environment" hidden>
       <img class="photo-preview" id="previewNhietDo" alt="Ảnh minh chứng trạm Nhiệt độ">
       <p class="photo-status" id="statusNhietDo"></p>
@@ -212,6 +223,7 @@
 <section class="slide station-slide" id="can">
   <div class="inner card-slide st-can">
     <img class="station-banner" src="banner-can.png" alt="Banner Trạm Cân">
+    <div class="station-nav"><a class="btn-back-route" href="#di-chuyen">↩ Quay về sơ đồ</a><a class="btn-mark-done" href="#nhom">✓ Chấm hoàn thành</a></div>
     <h2>Trạm Cân – Cân đủ 1 kg</h2>
     <img class="station-img" src="can-minh-hoa.png" alt="Cân đĩa: một bên quả cân 1 kg, một bên combo đồ vật">
     <ul class="steps">
@@ -221,7 +233,7 @@
       <li>4. Chụp ảnh minh chứng</li>
     </ul>
     <div class="photo-box">
-      <label class="btn-photo" for="photoCan">📷 CHỤP ẢNH MINH CHỨNG</label>
+      <div class="photo-main"><label class="btn-photo" for="photoCan" aria-label="Chụp ảnh minh chứng trạm Cân"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z" fill="#fff"/><circle cx="12" cy="13.5" r="3.6" fill="#e65100"/><circle cx="12" cy="13.5" r="1.8" fill="#fff"/></svg></label><span class="photo-caption">CHỤP ẢNH<br>MINH CHỨNG</span></div>
       <input id="photoCan" type="file" accept="image/*" capture="environment" hidden>
       <img class="photo-preview" id="previewCan" alt="Ảnh minh chứng trạm Cân">
       <p class="photo-status" id="statusCan"></p>
@@ -233,6 +245,7 @@
 <section class="slide station-slide" id="dong">
   <div class="inner card-slide st-dong">
     <img class="station-banner" src="banner-dong.png" alt="Banner Trạm Đong">
+    <div class="station-nav"><a class="btn-back-route" href="#di-chuyen">↩ Quay về sơ đồ</a><a class="btn-mark-done" href="#nhom">✓ Chấm hoàn thành</a></div>
     <h2>Trạm Đong – Đong đúng số mi-li-lít</h2>
     <img class="station-img" src="dong-minh-hoa.png" alt="Rót nước vào bình chia vạch">
     <div class="task-grid" id="dongTasks"></div>
@@ -243,7 +256,7 @@
       <li>4. Chụp ảnh minh chứng</li>
     </ul>
     <div class="photo-box">
-      <label class="btn-photo" for="photoDong">📷 CHỤP ẢNH MINH CHỨNG</label>
+      <div class="photo-main"><label class="btn-photo" for="photoDong" aria-label="Chụp ảnh minh chứng trạm Đong"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z" fill="#fff"/><circle cx="12" cy="13.5" r="3.6" fill="#e65100"/><circle cx="12" cy="13.5" r="1.8" fill="#fff"/></svg></label><span class="photo-caption">CHỤP ẢNH<br>MINH CHỨNG</span></div>
       <input id="photoDong" type="file" accept="image/*" capture="environment" hidden>
       <img class="photo-preview" id="previewDong" alt="Ảnh minh chứng trạm Đong">
       <p class="photo-status" id="statusDong"></p>
@@ -468,6 +481,7 @@ const dongMl = [200, 300, 400, 500, 600, 700];
 const stations = ['Nhiệt độ', 'Cân', 'Đong'];
 const stationClass = { 'Nhiệt độ': 'rb-nhiet', 'Cân': 'rb-can', 'Đong': 'rb-dong' };
 const stationIcon = { 'Nhiệt độ': '🌡', 'Cân': '⚖', 'Đong': '💧' };
+const stationTarget = { 'Nhiệt độ': 'nhiet-do', 'Cân': 'can', 'Đong': 'dong' };
 const groups = [
   { n: 1, route: ['Nhiệt độ', 'Cân', 'Đong'], members: ['Dư Nguyễn Quang Huy (nhóm trưởng)','Nguyễn Đức An','Vương Hoàng Vũ','Đoàn Đỗ Bảo Anh','Võ Huỳnh Cát Thiên Kim','Lê Ngọc Thanh Vy'] },
   { n: 2, route: ['Nhiệt độ', 'Cân', 'Đong'], members: ['Nguyễn Hải Anh (nhóm trưởng)','Lê Bảo Khánh','Trần Phú Thành','Hoàng Ngọc Bảo Châu','Đỗ Lan My','Nguyễn Ngọc Tiên'] },
@@ -489,7 +503,12 @@ function renderRoute() {
   const g = groups[currentGroup];
   document.getElementById('routeTitle').textContent = `Sơ đồ di chuyển của Nhóm ${g.n}`;
   document.getElementById('routeFlow').innerHTML = g.route.map((s, i) =>
-    `${i>0?'<span class="route-arrow">➜</span>':''}<div class="route-box ${stationClass[s]}"><div class="round">Vòng ${i+1}</div><div class="station">${stationIcon[s]} ${s}</div><div class="where">Trạm ${s}</div></div>`).join('');
+    `${i>0?'<span class="route-arrow">➜</span>':''}<div class="route-box ${stationClass[s]}" data-target="${stationTarget[s]}" role="button" tabindex="0" aria-label="Tới trạm ${s}"><div class="round">Vòng ${i+1}</div><div class="station">${stationIcon[s]} ${s}</div><div class="where">Trạm ${s}</div><div class="tap-hint">Chạm để tới trạm</div></div>`).join('');
+  document.querySelectorAll('#routeFlow .route-box').forEach(box => {
+    const goStation = () => document.getElementById(box.dataset.target).scrollIntoView({ behavior: 'smooth' });
+    box.addEventListener('click', goStation);
+    box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goStation(); } });
+  });
   document.getElementById('routeTask').textContent = `Nhiệm vụ Đong của Nhóm ${g.n}: đong đúng ${dongMl[currentGroup]} ml`;
 }
 function renderGroupPage() {
