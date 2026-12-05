@@ -92,8 +92,18 @@
   .chart { display: flex; align-items: flex-end; gap: 10px; height: 26svh; min-height: 150px; width: 100%; padding: 8px 6px 0; border-bottom: 4px solid #0d47a1; }
   .col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
   .col .bar2 { width: 72%; border: 3px solid rgba(0,0,0,.35); border-bottom: none; border-radius: 10px 10px 0 0; min-height: 5px; transition: height .4s; }
+  .stack-bar { width: 72%; display: flex; flex-direction: column-reverse; border: 3px solid rgba(0,0,0,.35); border-bottom: none; border-radius: 10px 10px 0 0; overflow: hidden; min-height: 5px; background: #eceff1; transition: height .4s; }
+  .stack-seg { width: 100%; min-height: 0; border-top: 1px solid rgba(255,255,255,.65); }
   .col .val { font-weight: 900; font-size: clamp(16px, 3vw, 22px); }
   .col .lab { font-weight: 900; margin-top: 6px; font-size: clamp(14px, 2.6vw, 18px); }
+  .chart-legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
+  .legend-group { background: #fff; border: 2px solid #b0bec5; border-radius: 12px; padding: 6px; text-align: left; }
+  .legend-group h3 { font-size: 14px; text-align: center; color: #0d47a1; margin-bottom: 4px; }
+  .legend-member { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; line-height: 1.25; }
+  .legend-chip { width: 13px; height: 13px; flex: 0 0 auto; border-radius: 3px; border: 1px solid rgba(0,0,0,.3); }
+  .bonus-box { display: inline-flex; align-items: center; gap: 4px; font-weight: 900; background: #fff8e1; border: 2px solid #ffb300; border-radius: 999px; padding: 2px 6px; }
+  .bonus-btn { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #e65100; background: #fff; color: #bf360c; font-size: 18px; font-weight: 900; line-height: 1; cursor: pointer; }
+  .bonus-val { min-width: 18px; text-align: center; color: #bf360c; }
   .task-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; width: 100%; }
   .task-card { background: #fff; border: 4px solid #1565c0; border-radius: 14px; padding: 8px 2px; text-align: center; font-weight: 900; font-size: clamp(14px, 2.4vw, 18px); }
   .task-card .ml { font-size: clamp(20px, 3.6vw, 30px); color: #0d47a1; }
@@ -292,8 +302,9 @@
   <div class="inner card-slide">
     <h2>Kết quả các nhóm</h2>
     <div class="chart" id="chart"></div>
+    <div class="chart-legend" id="chartLegend"></div>
     <div id="results" style="width:100%"></div>
-    <p class="note">Biểu đồ cột: số bạn tích đủ 3 trạm của mỗi nhóm.</p>
+    <p class="note">Mỗi cột là một nhóm, mỗi màu là một bạn: phần màu càng dày khi bạn hoàn thành nhiều trạm và có điểm thưởng. Nhóm hoàn thành trước xếp đầu.</p>
   </div>
 </section>
 
@@ -327,17 +338,23 @@ memorialVideo.addEventListener('loadedmetadata', () => {
 /* ---- Ảnh minh chứng: gửi thẳng lên Drive qua API (dán URL /exec sau khi deploy) ---- */
 const API_ANH = 'https://script.google.com/macros/s/AKfycbwlwUhFPolH2GGtMfI4Mo3KIktWeZawmQmimvqBZ2KcZ14Bu-7RNHcv9kgUWRGkIi7sGg/exec';
 
+function memberDetail(gi, mi) {
+  const stationsDone = [0,1,2].filter(si => store[`mb-${gi}-${mi}-${si}`]).length;
+  const bonus = Math.min(5, Math.max(0, parseInt(store[`bonus-${gi}-${mi}`], 10) || 0));
+  return { name: groups[gi].members[mi], stations: stationsDone, bonus: bonus, score: stationsDone + bonus };
+}
 function groupPayload(gi) {
   const g = groups[gi];
-  let done = 0;
-  g.members.forEach((m, mi) => { if ([0,1,2].every(si => store[`mb-${gi}-${mi}-${si}`])) done++; });
+  const members = g.members.map((m, mi) => memberDetail(gi, mi));
   return {
     group: g.n,
-    doneMembers: done,
+    doneMembers: members.filter(m => m.stations === 3).length,
     tempScore: store[`temp-${gi}`] || 0,
     canOk: !!store[`st-${gi}-1`],
     dongMl: dongMl[gi],
-    photoCount: store[`pc-${gi}`] || 0
+    photoCount: store[`pc-${gi}`] || 0,
+    members: members,
+    finishedAt: store[`finished-${gi}`] ? (store[`finishedAt-${gi}`] || '') : ''
   };
 }
 function sendResult(gi = currentGroup) {
@@ -517,9 +534,11 @@ function renderGroupPage() {
   document.getElementById('groupTask').textContent = `Lộ trình: ${g.route.join(' → ')} · Nhiệm vụ Đong: ${dongMl[currentGroup]} ml`;
   document.getElementById('stationResults').innerHTML = stations.map((s, si) =>
     `<label><input type="checkbox" data-kind="station" data-s="${si}" ${store[`st-${currentGroup}-${si}`]?'checked':''}>${s} xong</label>`).join('');
-  document.getElementById('memberList').innerHTML = g.members.map((m, mi) =>
-    `<div class="member"><span class="name">${m}</span>${stations.map((s, si) =>
-      `<label><input type="checkbox" data-kind="member" data-m="${mi}" data-s="${si}" ${store[`mb-${currentGroup}-${mi}-${si}`]?'checked':''}>${s}</label>`).join('')}</div>`).join('');
+  document.getElementById('memberList').innerHTML = g.members.map((m, mi) => {
+    const bonus = Math.min(5, Math.max(0, parseInt(store[`bonus-${currentGroup}-${mi}`], 10) || 0));
+    return `<div class="member"><span class="name">${m}</span>${stations.map((s, si) =>
+      `<label><input type="checkbox" data-kind="member" data-m="${mi}" data-s="${si}" ${store[`mb-${currentGroup}-${mi}-${si}`]?'checked':''}>${s}</label>`).join('')}<span class="bonus-box">Điểm thưởng <button type="button" class="bonus-btn" data-bonus="-1" data-m="${mi}" aria-label="Trừ điểm thưởng của ${m}">−</button><span class="bonus-val">${bonus}</span><button type="button" class="bonus-btn" data-bonus="1" data-m="${mi}" aria-label="Cộng điểm thưởng của ${m}">+</button></span></div>`;
+  }).join('');
   document.querySelectorAll('#nhom input[type=checkbox]').forEach(cb => cb.addEventListener('change', () => {
     if (cb.dataset.kind === 'station') store[`st-${currentGroup}-${cb.dataset.s}`] = cb.checked;
     else store[`mb-${currentGroup}-${cb.dataset.m}-${cb.dataset.s}`] = cb.checked;
@@ -527,13 +546,67 @@ function renderGroupPage() {
     updateResults();
     sendResult();
   }));
+  document.querySelectorAll('#nhom .bonus-btn').forEach(btn => btn.addEventListener('click', () => {
+    const mi = parseInt(btn.dataset.m, 10);
+    const key = `bonus-${currentGroup}-${mi}`;
+    store[key] = Math.min(5, Math.max(0, (parseInt(store[key], 10) || 0) + parseInt(btn.dataset.bonus, 10)));
+    saveStore();
+    renderGroupPage();
+    updateResults();
+    sendResult();
+  }));
 }
-const colColors = ['#ef6c00', '#43a047', '#1e88e5', '#8e24aa', '#e53935', '#00897b'];
+const memberColors = ['#e53935', '#fb8c00', '#fdd835', '#43a047', '#1e88e5', '#8e24aa'];
+const MAX_MEMBER_SCORE = 8; // 3 trạm + tối đa 5 điểm thưởng
+const MAX_GROUP_SCORE = MAX_MEMBER_SCORE * 6;
+function shortName(name) { return String(name || '').replace(' (nhóm trưởng)', ''); }
+function finishedTime(d) {
+  const t = Date.parse(d && d.finishedAt ? d.finishedAt : '');
+  return Number.isNaN(t) ? null : t;
+}
+function formatFinishedAt(value) {
+  const t = Date.parse(value || '');
+  if (Number.isNaN(t)) return value ? String(value) : '';
+  return new Date(t).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+}
+function normalizeGroupData(d) {
+  const gi = Math.min(5, Math.max(0, (parseInt(d && d.group, 10) || 1) - 1));
+  const fallbackMembers = groups[gi].members.map((name, mi) => {
+    const stationsDone = mi < (Number(d && d.doneMembers) || 0) ? 3 : 0;
+    return { name: name, stations: stationsDone, bonus: 0, score: stationsDone };
+  });
+  const members = (Array.isArray(d && d.members) && d.members.length ? d.members : fallbackMembers).slice(0, 6).map((m, mi) => {
+    const stationsDone = Math.min(3, Math.max(0, parseInt(m && m.stations, 10) || 0));
+    const bonus = Math.min(5, Math.max(0, parseInt(m && m.bonus, 10) || 0));
+    return { name: (m && m.name) || groups[gi].members[mi], stations: stationsDone, bonus: bonus, score: stationsDone + bonus };
+  });
+  while (members.length < 6) members.push(fallbackMembers[members.length]);
+  return Object.assign({}, d, {
+    group: gi + 1,
+    doneMembers: members.filter(m => m.stations === 3).length,
+    members: members,
+    totalScore: members.reduce((sum, m) => sum + m.score, 0)
+  });
+}
+function sortedGroupData(data) {
+  return (Array.isArray(data) ? data : []).map(normalizeGroupData).sort((a, b) => {
+    const ta = finishedTime(a), tb = finishedTime(b);
+    if (ta !== null && tb !== null) return ta - tb || a.group - b.group;
+    if (ta !== null) return -1;
+    if (tb !== null) return 1;
+    return a.group - b.group;
+  });
+}
 function renderChart(data) {
-  document.getElementById('chart').innerHTML = data.map((d, i) =>
-    `<div class="col"><span class="val">${d.doneMembers}</span><div class="bar2" style="height:${Math.max(3, d.doneMembers / 6 * 100)}%;background:${colColors[i]}"></div><span class="lab">Nhóm ${d.group}</span></div>`).join('');
-  document.getElementById('results').innerHTML = data.map(d =>
-    `<div class="result-row"><span>Nhóm ${d.group}</span><div class="bar"><i style="width:${d.doneMembers/6*100}%"></i></div><span>${d.doneMembers}/6 bạn · 🌡 ${d.tempScore}/3 · ⚖ ${d.canOk?'đạt':'chưa'} · 💧 ${d.dongMl} ml · 📷 ${d.photoCount}</span></div>`).join('');
+  const sorted = sortedGroupData(data);
+  document.getElementById('chart').innerHTML = sorted.map((d, rank) =>
+    `<div class="col"><span class="val">${d.totalScore} điểm</span><div class="stack-bar" style="height:${Math.max(2, d.totalScore / MAX_GROUP_SCORE * 100)}%">${d.members.map((m, mi) =>
+      `<div class="stack-seg" title="${shortName(m.name)}: ${m.stations} trạm + ${m.bonus} điểm thưởng = ${m.score} điểm" style="flex:${m.score} 1 0;background:${memberColors[mi]}"></div>`).join('')}</div><span class="lab">${rank + 1}. Nhóm ${d.group}</span></div>`).join('');
+  document.getElementById('chartLegend').innerHTML = sorted.map(d =>
+    `<div class="legend-group"><h3>Nhóm ${d.group}</h3>${d.members.map((m, mi) =>
+      `<div class="legend-member"><span class="legend-chip" style="background:${memberColors[mi]}"></span><span>${shortName(m.name)} · ${m.score} điểm</span></div>`).join('')}</div>`).join('');
+  document.getElementById('results').innerHTML = sorted.map((d, rank) =>
+    `<div class="result-row"><span>${rank + 1}. Nhóm ${d.group}</span><div class="bar"><i style="width:${d.totalScore/MAX_GROUP_SCORE*100}%"></i></div><span>${d.doneMembers}/6 bạn · ${d.totalScore} điểm · 🌡 ${d.tempScore}/3 · ⚖ ${d.canOk?'đạt':'chưa'} · 💧 ${d.dongMl} ml · 📷 ${d.photoCount}${d.finishedAt ? ` · 🏁 ${formatFinishedAt(d.finishedAt)}` : ''}</span></div>`).join('');
 }
 function localSummary() { return groups.map((g, gi) => groupPayload(gi)); }
 function loadSummary() {
@@ -560,7 +633,7 @@ function updateFinishButton() {
   const done = memberDoneCount(currentGroup);
   const canFinish = canFinishGroup(currentGroup);
   const finishedKey = `finished-${currentGroup}`;
-  if (!canFinish && store[finishedKey]) { store[finishedKey] = false; saveStore(); }
+  if (!canFinish && store[finishedKey]) { store[finishedKey] = false; store[`finishedAt-${currentGroup}`] = ''; saveStore(); }
   const finished = canFinish && !!store[finishedKey];
   btn.disabled = !canFinish || finished;
   btn.textContent = finished ? '✓ ĐÃ HOÀN TẤT CÁC TRẠM' : '🏁 HOÀN TẤT CÁC TRẠM';
@@ -584,6 +657,7 @@ function updateFinishButton() {
 function finishGroup() {
   if (!canFinishGroup(currentGroup)) { updateFinishButton(); return; }
   store[`finished-${currentGroup}`] = true;
+  if (!store[`finishedAt-${currentGroup}`]) store[`finishedAt-${currentGroup}`] = new Date().toISOString();
   saveStore();
   updateFinishButton();
   sendResult();
