@@ -39,9 +39,13 @@
   .qr-box { text-align: center; }
   .qr-box img { width: min(70vw, 380px, 52svh); height: auto; border: 10px solid #000; border-radius: 12px; background: #fff; }
   .qr-box p { font-size: 20px; font-weight: 800; margin-top: 8px; }
-  .group-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: 100%; max-width: 820px; }
-  .group-pick button { font-size: clamp(24px, 4.5vw, 36px); font-weight: 900; padding: 26px 8px; border-radius: 20px; border: 4px solid #0d47a1; background: #1565c0; color: #fff; cursor: pointer; box-shadow: 0 6px 0 #0d47a1; }
+  .group-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; max-width: 1000px; }
+  .group-pick button { font-weight: 900; padding: 12px 6px; border-radius: 20px; border: 4px solid #0d47a1; background: #1565c0; color: #fff; cursor: pointer; box-shadow: 0 6px 0 #0d47a1; }
   .group-pick button.picked { background: #ffb300; color: #4e342e; border-color: #e65100; box-shadow: 0 6px 0 #e65100; }
+  .group-pick .g-name { display: block; font-size: clamp(22px, 4vw, 34px); line-height: 1.1; margin-bottom: 6px; }
+  .group-pick .g-members { display: block; font-size: clamp(12px, 1.9vw, 16px); font-weight: 700; line-height: 1.3; }
+  .group-pick .g-members span { display: block; }
+  .group-pick .g-members .g-leader { font-weight: 900; text-decoration: underline; }
   .route-flow { display: flex; align-items: stretch; justify-content: center; gap: 8px; width: 100%; }
   .route-box { flex: 1; border-radius: 18px; border: 4px solid; padding: 14px 6px; text-align: center; background: #fff; }
   .route-box .round { font-size: clamp(15px, 2.6vw, 20px); font-weight: 800; }
@@ -465,12 +469,12 @@ const stations = ['Nhiệt độ', 'Cân', 'Đong'];
 const stationClass = { 'Nhiệt độ': 'rb-nhiet', 'Cân': 'rb-can', 'Đong': 'rb-dong' };
 const stationIcon = { 'Nhiệt độ': '🌡', 'Cân': '⚖', 'Đong': '💧' };
 const groups = [
-  { n: 1, route: ['Nhiệt độ', 'Cân', 'Đong'], members: ['Dư Nguyễn Quang Huy (Nhóm trưởng)','Nguyễn Đức An','Vương Hoàng Vũ','Đoàn Đỗ Bảo Anh','Võ Huỳnh Cát Thiên Kim','Lê Ngọc Thanh Vy'] },
-  { n: 2, route: ['Nhiệt độ', 'Cân', 'Đong'], members: ['Nguyễn Hải Anh (Nhóm trưởng)','Lê Bảo Khánh','Trần Phú Thành','Hoàng Ngọc Bảo Châu','Đỗ Lan My','Nguyễn Ngọc Tiên'] },
-  { n: 3, route: ['Cân', 'Đong', 'Nhiệt độ'], members: ['Nguyễn Tuấn Anh (Nhóm trưởng)','Dương Đăng Khoa','Đặng Trần Quang Kiên','Nguyễn Ngọc Bảo Châu','Vi Nguyễn Khánh My','Đặng Anh Thư'] },
-  { n: 4, route: ['Đong', 'Nhiệt độ', 'Cân'], members: ['Nguyễn Sơn (Nhóm trưởng)','Ngụy Đức Thiên Ân','Vũ Minh Quân','Nguyễn Diệp Chi','Lê Phạm An Nhiên','Vũ Phương Thảo'] },
-  { n: 5, route: ['Đong', 'Nhiệt độ', 'Cân'], members: ['Trần Văn Quang (Nhóm trưởng)','Nguyễn Hoàng Thiên Bảo','Nguyễn Phúc Lâm','Nguyễn Hoàng Diệu Hạnh','Trương An Nhiên','Đỗ Đan Thanh'] },
-  { n: 6, route: ['Cân', 'Đong', 'Nhiệt độ'], members: ['Lưu Huỳnh Minh Quang (Nhóm trưởng)','Võ Tiến Dũng','Nguyễn Đình Đức Duy','Trịnh Đăng Nguyên','Ngô Gia Hân','Nguyễn Ngọc Gia Hân'] }
+  { n: 1, route: ['Nhiệt độ', 'Cân', 'Đong'], members: ['Dư Nguyễn Quang Huy (nhóm trưởng)','Nguyễn Đức An','Vương Hoàng Vũ','Đoàn Đỗ Bảo Anh','Võ Huỳnh Cát Thiên Kim','Lê Ngọc Thanh Vy'] },
+  { n: 2, route: ['Nhiệt độ', 'Cân', 'Đong'], members: ['Nguyễn Hải Anh (nhóm trưởng)','Lê Bảo Khánh','Trần Phú Thành','Hoàng Ngọc Bảo Châu','Đỗ Lan My','Nguyễn Ngọc Tiên'] },
+  { n: 3, route: ['Cân', 'Đong', 'Nhiệt độ'], members: ['Nguyễn Tuấn Anh (nhóm trưởng)','Dương Đăng Khoa','Đặng Trần Quang Kiên','Nguyễn Ngọc Bảo Châu','Vi Nguyễn Khánh My','Đặng Anh Thư'] },
+  { n: 4, route: ['Đong', 'Nhiệt độ', 'Cân'], members: ['Nguyễn Sơn (nhóm trưởng)','Ngụy Đức Thiên Ân','Vũ Minh Quân','Nguyễn Diệp Chi','Lê Phạm An Nhiên','Vũ Phương Thảo'] },
+  { n: 5, route: ['Đong', 'Nhiệt độ', 'Cân'], members: ['Trần Văn Quang (nhóm trưởng)','Nguyễn Hoàng Thiên Bảo','Nguyễn Phúc Lâm','Nguyễn Hoàng Diệu Hạnh','Trương An Nhiên','Đỗ Đan Thanh'] },
+  { n: 6, route: ['Cân', 'Đong', 'Nhiệt độ'], members: ['Lưu Huỳnh Minh Quang (nhóm trưởng)','Võ Tiến Dũng','Nguyễn Đình Đức Duy','Trịnh Đăng Nguyên','Ngô Gia Hân','Nguyễn Ngọc Gia Hân'] }
 ];
 let store = JSON.parse(localStorage.getItem('bai34-v2') || '{}');
 function saveStore() { localStorage.setItem('bai34-v2', JSON.stringify(store)); }
@@ -575,7 +579,7 @@ function updateResults() {
 const pickEl = document.getElementById('groupPick');
 function renderPick() {
   pickEl.innerHTML = groups.map((g, i) =>
-    `<button data-g="${i}" class="${i===currentGroup?'picked':''}">Nhóm ${g.n}</button>`).join('');
+    `<button data-g="${i}" class="${i===currentGroup?'picked':''}"><span class="g-name">Nhóm ${g.n}</span><span class="g-members">${g.members.map((m, mi) => `<span class="${mi===0?'g-leader':''}">${m}</span>`).join('')}</span></button>`).join('');
   pickEl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
     currentGroup = parseInt(b.dataset.g);
     localStorage.setItem('bai34-group', String(currentGroup));
