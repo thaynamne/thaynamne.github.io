@@ -1,0 +1,1295 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Thầy Nam Nè — Đấu đội Anh văn lớp 4</title>
+<style>
+:root{
+  --bg:#FFF6DC; --bg2:#FFFDF4; --ink:#26264A; --ink2:#5A5A7A; --card:#FFFFFF;
+  --coral:#FF6B6B; --orange:#FF9F2E; --yellow:#FFC93C; --green:#3DBE6C; --teal:#12A5A5;
+  --blue:#3D8BFD; --purple:#8B5CF6; --pink:#F15BB5; --navy:#2B2B5B;
+  --shadow:0 6px 0 rgba(38,38,74,.14); --radius:22px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Baloo 2","Segoe UI Rounded","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,[role="button"],select,input,textarea{font-family:inherit}
+button,[role="button"],select,summary{min-height:44px}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 16px 48px}
+/* ---------- Header ---------- */
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.backlink{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:8px 16px;font-weight:800;color:var(--ink);text-decoration:none;box-shadow:0 3px 0 rgba(38,38,74,.18);min-height:44px}
+.backlink:active{transform:translateY(2px);box-shadow:none}
+.topbar .spacer{flex:1}
+.iconbtn{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;box-shadow:0 3px 0 rgba(38,38,74,.18);color:var(--ink)}
+.iconbtn:active{transform:translateY(2px);box-shadow:none}
+.hero{text-align:center;padding:10px 8px 4px}
+.pill{display:inline-block;background:#fff;color:#E8503A;font-weight:900;letter-spacing:.06em;padding:7px 18px;border-radius:999px;box-shadow:0 4px 0 rgba(232,80,58,.25);font-size:14px;text-transform:uppercase}
+.hero h1{font-size:clamp(30px,5.2vw,52px);margin:12px 0 6px;line-height:1.08;font-weight:900}
+.hero h1 .hl{color:#E8503A}
+.hero p{margin:0 auto;max-width:720px;color:var(--ink2);font-size:clamp(15px,2vw,18px);font-weight:600;line-height:1.5}
+/* ---------- Cards & sections ---------- */
+.panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-top:18px;border:3px solid #fff}
+.panel h2{margin:0 0 4px;font-size:22px;font-weight:900}
+.panel .sub{color:var(--ink2);font-weight:600;margin:0 0 14px;font-size:14.5px}
+.setgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.setcard{border:3px solid transparent;border-radius:18px;padding:16px;cursor:pointer;text-align:left;color:#fff;box-shadow:0 5px 0 rgba(38,38,74,.18);transition:transform .08s;min-height:118px;width:100%}
+.setcard:active{transform:scale(.98)}
+.setcard.sel{outline:4px solid var(--ink);outline-offset:2px}
+.setcard .tag{display:inline-block;background:rgba(255,255,255,.28);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:800;margin-bottom:8px}
+.setcard h3{margin:0 0 4px;font-size:19px;line-height:1.25}
+.setcard p{margin:0;font-size:13.5px;opacity:.92;font-weight:600}
+/* teams */
+.teamrow{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.teamdot{width:40px;height:40px;border-radius:12px;border:3px solid rgba(38,38,74,.25);cursor:pointer;flex:none;padding:0}
+.teamrow input[type=text]{flex:1;min-width:140px;font-size:17px;font-weight:700;padding:10px 14px;border:2.5px solid #E4E0CF;border-radius:14px;background:#FFFDF4;color:var(--ink)}
+.teamrow input[type=text]:focus{outline:3px solid var(--yellow);border-color:var(--yellow)}
+.smallbtn{background:#F1EEDC;border:none;border-radius:12px;padding:8px 14px;font-weight:800;cursor:pointer;color:var(--ink)}
+.smallbtn.danger{background:#FFE3E3;color:#C62828}
+.palette{display:flex;gap:6px;flex-wrap:wrap}
+.swatch{width:34px;height:34px;border-radius:10px;border:3px solid transparent;cursor:pointer;padding:0}
+.swatch.sel{border-color:var(--ink)}
+/* options */
+.optgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.optbox{background:#FFFDF4;border:2.5px solid #EFE9D2;border-radius:16px;padding:14px}
+.optbox h3{margin:0 0 8px;font-size:16px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;border:2.5px solid #E4E0CF;background:#fff;border-radius:12px;font-weight:800;cursor:pointer;padding:8px 6px;color:var(--ink);font-size:15px}
+.seg button.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
+.switchrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.switch{position:relative;width:62px;height:36px;flex:none}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer}
+.switch .tr{position:absolute;inset:0;background:#D8D2B8;border-radius:999px;transition:.15s;pointer-events:none}
+.switch .tr:after{content:"";position:absolute;left:4px;top:4px;width:28px;height:28px;background:#fff;border-radius:50%;transition:.15s;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.switch input:checked + .tr{background:var(--green)}
+.switch input:checked + .tr:after{left:30px}
+.switch input:focus-visible + .tr{outline:3px solid var(--blue)}
+/* big buttons */
+.bigactions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.btn{border:none;border-radius:16px;font-weight:900;cursor:pointer;padding:14px 26px;font-size:18px;box-shadow:0 5px 0 rgba(38,38,74,.22);color:#fff}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(38,38,74,.22)}
+.btn.play{background:#E8503A;font-size:21px;padding:16px 34px}
+.btn.blue{background:var(--blue)} .btn.teal{background:var(--teal)} .btn.purple{background:var(--purple)}
+.btn.ghost{background:#fff;color:var(--ink);border:2.5px solid var(--ink);box-shadow:0 4px 0 rgba(38,38,74,.2)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+/* ---------- Game ---------- */
+.hidden{display:none !important}
+.gamebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.gamebar .title{font-weight:900;font-size:19px}
+.scoreboard{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.score{flex:1;min-width:118px;border-radius:16px;padding:10px 12px;color:#fff;box-shadow:0 4px 0 rgba(38,38,74,.18);border:4px solid transparent;position:relative}
+.score .nm{font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.score .pt{font-size:26px;font-weight:900;line-height:1.1}
+.score .pt small{font-size:13px;font-weight:700;opacity:.85}
+.score.turn{border-color:var(--ink);transform:scale(1.03)}
+.score.turn:after{content:"▶ ĐANG CHƠI";position:absolute;top:-11px;right:10px;background:var(--ink);color:#fff;font-size:10.5px;font-weight:900;padding:2px 8px;border-radius:999px;letter-spacing:.03em}
+.score .badge{font-size:12px;font-weight:800;background:rgba(255,255,255,.3);border-radius:8px;padding:1px 7px;display:inline-block;margin-top:2px}
+.turnbanner{text-align:center;font-weight:900;font-size:clamp(18px,3vw,24px);margin:6px 0 12px}
+.turnbanner b{padding:2px 14px;border-radius:999px;color:#fff}
+.board{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.tile{aspect-ratio:1.25;border:none;border-radius:18px;font-size:clamp(22px,4vw,38px);font-weight:900;color:#fff;cursor:pointer;box-shadow:0 5px 0 rgba(38,38,74,.22);position:relative}
+.tile:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(38,38,74,.22)}
+.tile .pts{position:absolute;bottom:7px;left:0;right:0;font-size:12px;font-weight:800;opacity:.85}
+.tile.used{background:#CFC9B4 !important;color:#8B8570;cursor:default;box-shadow:none}
+.tile.used .pts{display:none}
+.tile.used:after{content:"✓";font-size:.9em}
+@media (max-width:640px){.board{grid-template-columns:repeat(4,1fr);gap:9px}}
+.board.cnt12{grid-template-columns:repeat(4,1fr)}
+.board.cnt6{grid-template-columns:repeat(3,1fr);max-width:700px;margin-left:auto;margin-right:auto}
+@media (max-width:640px){.board.cnt12{grid-template-columns:repeat(3,1fr)}.board.cnt6{grid-template-columns:repeat(2,1fr)}}
+.qemoji{font-size:clamp(64px,13vw,124px);line-height:1.15;margin:6px 0 2px}
+.qtext{white-space:pre-line}
+.score .who{font-size:12.5px;font-weight:800;opacity:.92;margin-top:3px}
+.stealpick.sel{background:var(--navy) !important;color:#fff !important;border-color:var(--navy)}
+/* ---------- Question overlay ---------- */
+.overlay{position:fixed;inset:0;background:rgba(24,24,52,.72);display:flex;align-items:center;justify-content:center;padding:14px;z-index:50}
+.qcard{background:#fff;border-radius:26px;max-width:920px;width:100%;max-height:94vh;overflow:auto;padding:clamp(18px,4vw,40px);text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.qmeta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.chip{display:inline-block;border-radius:999px;padding:5px 14px;font-weight:900;font-size:14px;background:#FFF1C9;color:#8A6D00}
+.chip.team{color:#fff}
+.timerbar{height:12px;background:#EFE9D2;border-radius:999px;overflow:hidden;margin:10px auto 4px;max-width:520px}
+.timerbar i{display:block;height:100%;background:var(--green);border-radius:999px;transition:width 1s linear}
+.timerbar.low i{background:var(--coral)}
+.timernum{font-weight:900;font-size:17px;color:var(--ink2)}
+.qtext{font-size:clamp(30px,5.6vw,54px);font-weight:900;line-height:1.25;margin:16px 0 8px;overflow-wrap:break-word}
+.qtext .eng{color:#1D4ED8}
+.atext{font-size:clamp(26px,4.6vw,44px);font-weight:900;color:#12805C;line-height:1.3;margin:12px 0 2px;overflow-wrap:break-word}
+.aipa{font-size:clamp(17px,2.6vw,24px);color:var(--ink2);font-weight:700}
+.anote{font-size:16px;color:var(--ink2);font-weight:600;margin-top:6px}
+.qactions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.btn.correct{background:var(--green);font-size:20px}
+.btn.wrong{background:#fff;color:#C62828;border:3px solid #C62828;box-shadow:0 4px 0 rgba(198,40,40,.25)}
+.btn.reveal{background:var(--navy);font-size:20px}
+.surprise-emoji{font-size:84px;line-height:1}
+.surprise-title{font-size:clamp(28px,5vw,46px);font-weight:900;margin:8px 0}
+.surprise-desc{font-size:clamp(17px,2.6vw,22px);font-weight:700;color:var(--ink2);line-height:1.5}
+.kbd-hint{margin-top:16px;font-size:13px;color:#9A96B8;font-weight:700}
+kbd{background:#F1EEDC;border:1.5px solid #D8D2B8;border-bottom-width:3px;border-radius:6px;padding:1px 7px;font-family:inherit;font-weight:800}
+/* ---------- End ---------- */
+.endcard{text-align:center}
+.trophy{font-size:92px;line-height:1.1}
+.endcard h2{font-size:clamp(28px,5vw,44px);margin:6px 0}
+.ranklist{max-width:520px;margin:16px auto;text-align:left}
+.rankrow{display:flex;align-items:center;gap:12px;background:#FFFDF4;border:2.5px solid #EFE9D2;border-radius:14px;padding:10px 16px;margin-bottom:8px;font-weight:800;font-size:18px}
+.rankrow .medal{font-size:24px}
+.rankrow .sc{margin-left:auto;font-size:22px;font-weight:900}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.confetto{position:absolute;top:-16px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){.confetto{animation-duration:.01s}}
+/* ---------- Editor / Study ---------- */
+.ed-layout{display:grid;grid-template-columns:270px 1fr;gap:16px}
+@media (max-width:760px){.ed-layout{grid-template-columns:1fr}}
+.ed-list{display:flex;flex-direction:column;gap:8px}
+.ed-item{text-align:left;border:2.5px solid #EFE9D2;background:#FFFDF4;border-radius:14px;padding:10px 14px;font-weight:800;cursor:pointer;color:var(--ink);font-size:15px}
+.ed-item.sel{border-color:var(--navy);background:#ECEAFF}
+.ed-item small{display:block;color:var(--ink2);font-weight:600}
+.qedit{border:2.5px solid #EFE9D2;border-radius:14px;padding:12px;margin-bottom:10px;background:#FFFDF4}
+.qedit .row{display:flex;gap:8px;flex-wrap:wrap}
+.qedit input,.qedit select{padding:9px 12px;border:2px solid #E4E0CF;border-radius:10px;font-size:15px;font-weight:600;background:#fff;color:var(--ink)}
+.qedit input.q{flex:2;min-width:200px}.qedit input.a{flex:2;min-width:160px}
+.qedit input.ipa{flex:1;min-width:120px}.qedit select{width:96px}
+textarea.ta{width:100%;min-height:110px;border:2px solid #E4E0CF;border-radius:12px;padding:12px;font-size:15px;font-weight:600;background:#fff;color:var(--ink);resize:vertical}
+input.titlein{width:100%;font-size:19px;font-weight:900;padding:10px 14px;border:2px solid #E4E0CF;border-radius:12px;background:#fff;color:var(--ink);margin-bottom:12px}
+.flashwrap{perspective:1200px;max-width:640px;margin:8px auto}
+.flash{position:relative;width:100%;min-height:300px;transform-style:preserve-3d;transition:transform .45s;cursor:pointer}
+.flash.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;box-shadow:var(--shadow)}
+.face.front{background:var(--navy);color:#fff}
+.face.back{background:#12805C;color:#fff;transform:rotateY(180deg)}
+.face .big{font-size:clamp(26px,4.6vw,40px);font-weight:900;line-height:1.3;overflow-wrap:break-word}
+.face .lbl{font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-bottom:10px}
+.face .tap{margin-top:14px;font-size:14px;font-weight:700;opacity:.8}
+.studynav{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:16px;flex-wrap:wrap}
+.studynav .cnt{font-weight:900;font-size:17px;min-width:90px;text-align:center}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:800;padding:12px 22px;border-radius:999px;z-index:80;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.modal-mini{background:#fff;border-radius:20px;padding:24px;max-width:440px;width:100%;text-align:center}
+.modal-mini h3{margin:0 0 8px;font-size:21px}
+.modal-mini p{color:var(--ink2);font-weight:600;line-height:1.5}
+footer{margin-top:34px;text-align:center;color:#8B85AD;font-weight:700;font-size:14px;line-height:1.7}
+footer a{color:#8B85AD}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topbar" aria-label="Điều hướng">
+    <a class="backlink" href="https://thaynamne.github.io/">← Thầy Nam Nè</a>
+    <a class="backlink" href="https://thaynamne.github.io/lop4/">Lớp 4</a>
+    <span class="spacer"></span>
+    <button class="iconbtn" id="btnSoundTop" type="button" aria-pressed="true">🔊 Âm thanh: Bật</button>
+    <button class="iconbtn" id="btnFsTop" type="button">⛶ Toàn màn hình</button>
+  </nav>
+
+  <header class="hero">
+    <span class="pill">Thầy Nam Nè · Vui học</span>
+    <h1>Đấu đội Anh văn <span class="hl">lớp 4</span> 🏆</h1>
+    <p>Trò chơi lật ô đoán từ vựng kiểu Baamboozle cho cả lớp xem chung một màn hình: các đội lần lượt chọn ô, trả lời câu hỏi tiếng Anh (Global Success – Kết nối tri thức) và ghi điểm. Có ô bất ngờ siêu vui!</p>
+  </header>
+
+  <!-- ============ SETUP ============ -->
+  <main id="viewSetup">
+    <section class="panel" aria-labelledby="hSet">
+      <h2 id="hSet">1 · Chọn bộ câu hỏi</h2>
+      <p class="sub">Các bộ theo PDF “English 4 Global Success” nằm ở trên: Units 1–8 rồi đến Units 9–20 (bộ mặc định: Trận 45 phút · Units 1–8, 24 ô). Bên dưới là bộ từ vựng mở rộng. Bấm vào một bộ để chọn, hoặc tự soạn bộ mới ở mục “Soạn bộ câu hỏi”.</p>
+      <div class="setgrid" id="setGrid"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="hTeam">
+      <h2 id="hTeam">2 · Các đội chơi</h2>
+      <p class="sub">Từ 2 đến 8 đội. Đổi tên đội và màu đội theo ý lớp mình nhé!</p>
+      <div id="teamList"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+        <button class="smallbtn" id="btnAddTeam" type="button">＋ Thêm đội</button>
+        <button class="smallbtn" id="btnRemoveTeam" type="button">－ Bớt đội</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="hOpt">
+      <h2 id="hOpt">3 · Tùy chọn trò chơi</h2>
+      <p class="sub">Lucky Cards gồm: Jackpot +30 · Oh no −10 · Point Thief cướp 15 · Magic Shield chặn lần trừ/cướp điểm · Double Trouble nhân đôi câu đúng tiếp theo · Super Singer hát lấy 20 điểm · Silent Challenge diễn tả lấy 20 điểm · Team Captain chọn bạn trả lời (+5 nếu đúng). Trả lời sai, đội khác được cướp câu hỏi với nửa số điểm!</p>
+      <div class="optgrid">
+        <div class="optbox">
+          <h3>Lucky Cards 🃏</h3>
+          <div class="switchrow">
+            <span style="font-weight:700" id="surpriseState">Đang bật Lucky Cards</span>
+            <label class="switch"><input type="checkbox" id="optSurprise" checked><span class="tr"></span></label>
+          </div>
+          <p style="margin:8px 0 0;color:var(--ink2);font-weight:600;font-size:13.5px">Khi bật Lucky Cards, một số ô câu hỏi được thay bằng thẻ Lucky: bảng 24 ô = 20 câu hỏi + 4 thẻ · bảng 12 ô = 9 câu + 3 thẻ · Round 5 (6 ô) = 4 câu + 2 thẻ. Tắt Lucky Cards đi = chế độ “Chỉ câu hỏi”, chơi đủ mọi câu hỏi, nghiêm túc ôn bài.</p>
+        </div>
+        <div class="optbox">
+          <h3>Đồng hồ mỗi câu ⏱️</h3>
+          <div class="seg" id="segTimer" role="group" aria-label="Thời gian mỗi câu">
+            <button type="button" data-t="0">Tắt</button>
+            <button type="button" data-t="15" class="sel">15 giây</button>
+            <button type="button" data-t="30">30 giây</button>
+            <button type="button" data-t="60">60 giây</button>
+          </div>
+        </div>
+        <div class="optbox">
+          <h3>Xáo trộn ô 🔀</h3>
+          <div class="switchrow">
+            <span style="font-weight:700" id="shuffleState">Đang xáo trộn thứ tự câu</span>
+            <label class="switch"><input type="checkbox" id="optShuffle" checked><span class="tr"></span></label>
+          </div>
+          <p style="margin:8px 0 0;color:var(--ink2);font-weight:600;font-size:13.5px">Mỗi ván chơi, thứ tự câu hỏi sẽ khác nhau.</p>
+        </div>
+      </div>
+      <div class="bigactions">
+        <button class="btn play" id="btnStart" type="button">▶ Bắt đầu chơi</button>
+        <button class="btn teal" id="btnStudy" type="button">🃏 Học thẻ trước</button>
+        <button class="btn purple" id="btnEditor" type="button">✏️ Soạn bộ câu hỏi</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ GAME ============ -->
+  <main id="viewGame" class="hidden">
+    <div class="gamebar">
+      <span class="title" id="gameTitle"></span>
+      <span class="spacer" style="flex:1"></span>
+      <button class="iconbtn" id="btnEndEarly" type="button">🏁 Kết thúc sớm</button>
+      <button class="iconbtn" id="btnQuit" type="button">↩ Về màn hình chính</button>
+    </div>
+    <div class="scoreboard" id="scoreboard"></div>
+    <p class="turnbanner" id="turnBanner"></p>
+    <div class="board" id="board" role="grid" aria-label="Bảng ô câu hỏi"></div>
+    <p style="text-align:center;color:var(--ink2);font-weight:600;margin-top:14px">Đội đang chơi bấm chọn một ô số để mở câu hỏi. Trả lời đúng được cộng điểm trên ô!</p>
+  </main>
+
+  <!-- ============ END ============ -->
+  <main id="viewEnd" class="hidden">
+    <section class="panel endcard">
+      <div class="trophy" aria-hidden="true">🏆</div>
+      <h2 id="winnerText">Đội thắng</h2>
+      <p class="sub" id="winnerSub"></p>
+      <div class="ranklist" id="rankList"></div>
+      <div class="bigactions" style="justify-content:center">
+        <button class="btn play" id="btnReplay" type="button">↻ Chơi lại</button>
+        <button class="btn ghost" id="btnChangeSet" type="button">Đổi bộ câu hỏi</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ STUDY ============ -->
+  <main id="viewStudy" class="hidden">
+    <section class="panel">
+      <div class="gamebar">
+        <span class="title" id="studyTitle">Học thẻ</span>
+        <span style="flex:1"></span>
+        <button class="iconbtn" id="btnStudyShuffle" type="button">🔀 Xáo thẻ</button>
+        <button class="iconbtn" id="btnStudyBack" type="button">↩ Quay lại</button>
+      </div>
+      <p class="sub">Bấm vào thẻ (hoặc phím <kbd>Space</kbd>) để lật xem đáp án. Dùng phím <kbd>←</kbd> <kbd>→</kbd> để chuyển thẻ.</p>
+      <div class="flashwrap">
+        <div class="flash" id="flashCard" tabindex="0" role="button" aria-label="Thẻ học, bấm để lật">
+          <div class="face front"><div class="lbl">Câu hỏi</div><div id="flashEmoji" style="font-size:clamp(44px,8vw,72px);line-height:1.15"></div><div class="big" id="flashQ"></div><div class="tap">👆 Bấm để lật thẻ</div></div>
+          <div class="face back"><div class="lbl">Đáp án</div><div class="big" id="flashA"></div><div class="tap" id="flashIpa"></div></div>
+        </div>
+      </div>
+      <div class="studynav">
+        <button class="btn blue" id="btnPrevCard" type="button">← Thẻ trước</button>
+        <span class="cnt" id="cardCount"></span>
+        <button class="btn blue" id="btnNextCard" type="button">Thẻ sau →</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ EDITOR ============ -->
+  <main id="viewEditor" class="hidden">
+    <section class="panel">
+      <div class="gamebar">
+        <span class="title">✏️ Soạn bộ câu hỏi</span>
+        <span style="flex:1"></span>
+        <button class="iconbtn" id="btnEditorBack" type="button">↩ Quay lại</button>
+      </div>
+      <p class="sub">Bộ câu hỏi tự soạn được lưu ngay trên máy này (trình duyệt). Dán nhanh: mỗi dòng một câu theo dạng <b>Câu hỏi | Đáp án</b>, thêm trường thứ ba <b>| emoji</b> nếu câu có hình emoji. Xuất/nhập JSON để mang sang máy khác.</p>
+      <div class="ed-layout">
+        <div>
+          <div class="ed-list" id="edSetList"></div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+            <button class="smallbtn" id="btnNewSet" type="button">＋ Tạo bộ mới</button>
+            <button class="smallbtn danger" id="btnResetSets" type="button">Khôi phục bộ mặc định</button>
+          </div>
+        </div>
+        <div>
+          <input class="titlein" id="edTitle" type="text" placeholder="Tên bộ câu hỏi" aria-label="Tên bộ câu hỏi">
+          <div id="edQuestions"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0">
+            <button class="smallbtn" id="btnAddQ" type="button">＋ Thêm câu hỏi</button>
+            <button class="smallbtn" id="btnDupSet" type="button">⧉ Nhân bản bộ này</button>
+            <button class="smallbtn danger" id="btnDelSet" type="button">🗑 Xóa bộ này</button>
+          </div>
+          <h3 style="margin:18px 0 6px">Dán nhanh nhiều câu</h3>
+          <textarea class="ta" id="pasteBox" placeholder="Ví dụ:&#10;tháng Một tiếng Anh là gì? | January&#10;playground nghĩa là gì? | sân chơi"></textarea>
+          <div style="margin-top:8px"><button class="smallbtn" id="btnPasteAdd" type="button">Thêm các câu đã dán</button></div>
+          <h3 style="margin:18px 0 6px">Xuất / nhập bộ câu hỏi (JSON)</h3>
+          <textarea class="ta" id="jsonBox" placeholder="JSON của bộ câu hỏi sẽ hiện ở đây khi bấm Xuất JSON…"></textarea>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+            <button class="smallbtn" id="btnExport" type="button">⬇ Xuất JSON (tải file)</button>
+            <button class="smallbtn" id="btnCopyJson" type="button">📋 Sao chép JSON</button>
+            <button class="smallbtn" id="btnImport" type="button">⬆ Nhập từ ô JSON</button>
+            <label class="smallbtn" style="display:inline-flex;align-items:center;cursor:pointer">📂 Nhập từ file JSON<input type="file" id="fileImport" accept=".json,application/json" class="hidden"></label>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Thầy Nam Nè · Vui học lớp 1 đến lớp 5 · Bám SGK Kết nối tri thức (Global Success)<br>
+    <a href="https://thaynamne.github.io/">thaynamne.github.io</a> · <a href="https://thaynamne.github.io/lop4/">Trang Lớp 4</a>
+  </footer>
+</div>
+
+<!-- Question / surprise overlay -->
+<div class="overlay hidden" id="overlay" role="dialog" aria-modal="true">
+  <div class="qcard" id="qcard"></div>
+</div>
+<!-- Confirm overlay -->
+<div class="overlay hidden" id="confirmOverlay" role="alertdialog" aria-modal="true">
+  <div class="modal-mini">
+    <h3 id="confirmTitle">Xác nhận</h3>
+    <p id="confirmMsg"></p>
+    <div class="qactions">
+      <button class="btn ghost" id="btnConfirmNo" type="button">Hủy</button>
+      <button class="btn play" id="btnConfirmYes" type="button" style="font-size:17px;padding:12px 24px">Đồng ý</button>
+    </div>
+  </div>
+</div>
+<div id="confetti" class="hidden"></div>
+<div class="toast hidden" id="toast" role="status"></div>
+<script>
+/* ===== Dữ liệu mặc định =====
+   Mỗi câu: [câu hỏi, đáp án, phiên âm IPA (có thể trống), điểm, emoji (có thể trống)] */
+/* --- Bộ theo PDF: English 4 Global Success — Units 1–8 (54 câu, chép nguyên văn từ PDF) --- */
+var GP="🚨 Grammar Police! Find and correct the mistake:\n";
+var R1_QS=[
+["I am from Viet Nam. Where are you from?","Ví dụ: I'm from Viet Nam.","",10,"🌏"],
+["What country is this?","Japan.","",10,"🇯🇵"],
+["Unscramble: U - A - S - T - R - A - L - I - A","Australia.","",10],
+["What time is it?","It's seven o'clock.","",10,"🕖"],
+["What is the opposite of get up?","Go to bed.","",10],
+["What day comes after Tuesday?","Wednesday.","",10],
+["What day comes before Sunday?","Saturday.","",10],
+["How many days are there in a week?","Seven.","",10],
+["What is the first month of the year?","January.","",10],
+["Christmas is in _____.","December.","",10],
+["Can you swim?","Yes, I can. / No, I can't.","",10],
+["Where can you read books at school?","In the library.","",10]];
+var R2_QS=[
+["Guess the country!","Singapore.","",15,"🇸🇬"],
+["Tell me the time!","It's six thirty.","",15,"🕡"],
+["Guess the daily activity!","Have breakfast.","",15,"🍞🥛🌅"],
+["Guess the event!","A birthday party.","",15,"🎂🎈🎁"],
+["What are these?","Fruit.","",15,"🍇🍎🍊"],
+["What can she do?","She can play the piano.","",15,"👧🎹"],
+["What can he do?","He can ride a bike.","",15,"👦🚲"],
+["Guess the school room!","Computer room.","",15,"💻🖥️"],
+["Guess the subject!","Maths.","",15,"➕➖✖️"],
+["Guess the subject!","Art.","",15,"🎨🖌️"],
+["Guess the subject!","Music.","",15,"🎵🎶"],
+["Guess the subject!","PE.","",15,"🏃⚽🏀"]];
+var R3_QS=[
+[GP+"She are from Japan.","She is from Japan.","",20],
+[GP+"Where is you from?","Where are you from?","",20],
+[GP+"I get up in six o'clock.","I get up at six o'clock.","",20],
+[GP+"What times is it?","What time is it?","",20],
+[GP+"I go to school in Monday.","I go to school on Monday.","",20],
+[GP+"My birthday is on May.","My birthday is in May.","",20],
+[GP+"He can plays football.","He can play football.","",20],
+[GP+"Can she dance? - Yes, she is.","Yes, she can.","",20],
+[GP+"There is two computer rooms.","There are two computer rooms.","",20],
+[GP+"How many library are there?","How many libraries are there?","",20],
+[GP+"What subjects do you has today?","What subjects do you have today?","",20],
+[GP+"Why do you like English? - But I want to be an English teacher.","Because I want to be an English teacher.","",20]];
+var R4_QS=[
+["Name three countries in 10 seconds!","Ví dụ: Viet Nam, Japan, Australia.","",25],
+["Say three daily activities in 10 seconds!","Get up, have breakfast, go to school.","",25],
+["I go to school at seven. I get up one hour earlier. What time do I get up?","At six o'clock.","",25],
+["Today is Friday. What day is tomorrow?","Saturday.","",25],
+["Say all seven days of the week backwards!","Sunday, Saturday, Friday, Thursday, Wednesday, Tuesday, Monday.","",25],
+["My birthday is in the month after August. When is my birthday?","It's in September.","",25],
+["Name three things you can do and one thing you can't do.","Ví dụ: I can swim, dance and sing. I can't skate.","",25],
+["There are two libraries and three computer rooms. How many rooms are there altogether?","Five rooms.","",25],
+["Make a question: many / How / are / classrooms / there / ?","How many classrooms are there?","",25],
+["I have Maths on Monday and Wednesday. Do I have Maths on Tuesday?","No, you don't.","",25],
+["I like numbers. I like counting. What's my favourite subject?","Maths.","",25],
+["What's your favourite subject? Why do you like it?","Ví dụ: My favourite subject is English because I want to be an English teacher.","",25]];
+var R5_QS=[
+["What does he do in the morning?","He brushes his teeth.","",20,"👦🪥"],
+["Name three things you can see.","A cake, balloons and juice.","",20,"🎂🎈🧃"],
+["Can she play badminton?","Yes, she can.","",20,"👧🏸"],
+["What room is this?","It's a computer room.","",20,"💻🏫"],
+["What subject are they learning?","Art.","",20,"🧒🎨"],
+["Where are the children?","They're in the playground.","",20,"🛝🏫"]];
+var PDF_SETS=[
+{id:"p45",pdf:true,title:"Trận 45 phút · Units 1–8",sub:"Bộ chính theo PDF · 24 câu chọn từ 5 vòng · 15 giây/câu · sai thì đội khác cướp nửa điểm",color:"#E8503A",qs:[
+R1_QS[1],R1_QS[3],R1_QS[5],R1_QS[8],R1_QS[10],
+R2_QS[1],R2_QS[3],R2_QS[5],R2_QS[8],R2_QS[11],
+R3_QS[0],R3_QS[2],R3_QS[4],R3_QS[6],R3_QS[9],
+R4_QS[0],R4_QS[2],R4_QS[4],R4_QS[7],R4_QS[10],
+R5_QS[0],R5_QS[2],R5_QS[3],R5_QS[5]]},
+{id:"pr1",pdf:true,title:"Round 1 · Warm-up: Easy Peasy",sub:"Units 1–8 · Round 1 theo PDF · 12 câu · 10 điểm/câu",color:"#FF9F2E",qs:R1_QS},
+{id:"pr2",pdf:true,title:"Round 2 · Emoji Detective",sub:"Units 1–8 · Round 2 theo PDF · 12 câu · 15 điểm/câu · đoán qua emoji",color:"#F15BB5",qs:R2_QS},
+{id:"pr3",pdf:true,title:"Round 3 · Grammar Police",sub:"Units 1–8 · Round 3 theo PDF · 12 câu · 20 điểm/câu · tìm và sửa lỗi sai",color:"#3D8BFD",qs:R3_QS},
+{id:"pr4",pdf:true,title:"Round 4 · Boss Battle",sub:"Units 1–8 · Round 4 theo PDF · 12 câu · 25 điểm/câu · thử thách khó",color:"#8B5CF6",qs:R4_QS},
+{id:"pr5",pdf:true,title:"Round 5 · Mystery Picture",sub:"Units 1–8 · Round 5 theo PDF · 6 câu · 20 điểm/câu · nhìn emoji đoán đáp án",color:"#12A5A5",qs:R5_QS}
+];
+/* --- Bộ theo PDF: English 4 Global Success — Units 9–20 (54 câu, soạn theo đúng mẫu PDF Units 1–8) --- */
+var U1_QS=[
+["What sports do you play on Sports Day?","Ví dụ: I play football and basketball.","",10,"🏀⚽"],
+["Where were you yesterday?","Ví dụ: I was at the beach.","",10,"🏖️"],
+["“bãi biển” nói tiếng Anh là gì?","beach","/biːtʃ/",10],
+["Where do you live?","Ví dụ: I live in a house.","",10,"🏠"],
+["What does your mother do?","Ví dụ: She's a nurse.","",10,"👩‍⚕️"],
+["What does she look like?","Ví dụ: She has long hair.","",10,"👧"],
+["What do you do in the evening?","Ví dụ: I watch TV.","",10,"📺"],
+["What's the weather like today?","Ví dụ: It's sunny.","",10,"☀️"],
+["“mưa” (thời tiết) nói tiếng Anh là gì?","rainy","/ˈreɪni/",10],
+["How much is this school bag?","Ví dụ: It's 100,000 dong.","",10,"🎒"],
+["What animal has a long neck?","A giraffe.","",10,"🦒"],
+["What do you do at summer camp?","Ví dụ: We put up a tent.","",10,"⛺"]];
+var U2_QS=[
+["Guess the sport!","Basketball.","",15,"🏀"],
+["Guess the place!","The beach.","",15,"🏖️🌊"],
+["Guess the job!","A farmer.","",15,"👨‍🌾🌾"],
+["Guess the job!","A policeman.","",15,"👮"],
+["Guess the weather!","Rainy.","",15,"🌧️"],
+["Guess the weather!","Sunny.","",15,"☀️😎"],
+["Guess the animal!","A lion.","",15,"🦁"],
+["Guess the animal!","A crocodile.","",15,"🐊"],
+["Guess the place!","A swimming pool.","",15,"🏊"],
+["Guess the shop!","A gift shop.","",15,"🎁"],
+["Guess the activity!","At summer camp.","",15,"⛺🔥"],
+["Guess the game!","Tug of war.","",15,"🪢"]];
+var U3_QS=[
+[GP+"Where was you yesterday?","Where were you yesterday?","",20],
+[GP+"I was at beach yesterday.","I was at the beach yesterday.","",20],
+[GP+"What does your father do? - He is doctor.","He is a doctor.","",20],
+[GP+"She have long hair.","She has long hair.","",20],
+[GP+"What do she look like?","What does she look like?","",20],
+[GP+"I live in a house quiet.","I live in a quiet house.","",20],
+[GP+"What's weather like?","What's the weather like?","",20],
+[GP+"It is rain today.","It's rainy today.","",20],
+[GP+"How much are this shirt?","How much is this shirt?","",20],
+[GP+"The gift shop is opposite to the food shop.","The gift shop is opposite the food shop.","",20],
+[GP+"Giraffes has long necks.","Giraffes have long necks.","",20],
+[GP+"We put up tent yesterday.","We put up a tent yesterday.","",20]];
+var U4_QS=[
+["Name three sports in 10 seconds!","Ví dụ: Football, basketball, badminton.","",25],
+["Say three jobs in 10 seconds!","Ví dụ: Doctor, nurse, farmer.","",25],
+["Yesterday I was at the zoo. Today I am at the beach. Where was I yesterday?","At the zoo.","",25],
+["My house is small and quiet. Is my house noisy?","No, it isn't.","",25],
+["Say four weather words!","Sunny, rainy, windy, cloudy.","",25],
+["I want to buy a gift for my mother. Which shop do I go to?","The gift shop.","",25],
+["Name three animals and say one thing they can do.","Ví dụ: Lions can roar. Birds can fly. Hippos can swim.","",25],
+["There are three tents and two campfires. How many things are there altogether?","Five things.","",25],
+["Make a question: much / How / is / the / skirt / ?","How much is the skirt?","",25],
+["Turn left, then go straight. The supermarket is on your right. Is the supermarket on your left?","No, it isn't.","",25],
+["I like animals. I like long necks. What's my favourite animal?","The giraffe.","",25],
+["What do you do at weekends? Why do you like it?","Ví dụ: I go to the swimming pool because I like swimming.","",25]];
+var U5_QS=[
+["What is he doing?","He's playing basketball.","",20,"👦🏀"],
+["Where are they?","They're at the beach.","",20,"🏖️👧👦"],
+["What does he do?","He's a policeman.","",20,"👮🚓"],
+["What's the weather like?","It's rainy.","",20,"🌧️☔"],
+["What animal is it?","A peacock.","",20,"🦚"],
+["What are they doing?","They're singing by the campfire.","",20,"⛺🔥🎶"]];
+var PDF2_SETS=[
+{id:"q45",pdf:true,grp:"pdf2",title:"Trận 45 phút · Units 9–20",sub:"Bộ theo PDF · 24 câu chọn từ 5 vòng · 15 giây/câu · sai thì đội khác cướp nửa điểm",color:"#E8503A",qs:[
+U1_QS[1],U1_QS[4],U1_QS[7],U1_QS[10],U1_QS[11],
+U2_QS[0],U2_QS[2],U2_QS[4],U2_QS[6],U2_QS[9],
+U3_QS[0],U3_QS[3],U3_QS[6],U3_QS[8],U3_QS[10],
+U4_QS[0],U4_QS[2],U4_QS[4],U4_QS[7],U4_QS[10],
+U5_QS[0],U5_QS[2],U5_QS[3],U5_QS[5]]},
+{id:"qr1",pdf:true,grp:"pdf2",title:"Round 1 · Warm-up: Easy Peasy (9–20)",sub:"Units 9–20 · Round 1 theo PDF · 12 câu · 10 điểm/câu",color:"#FF9F2E",qs:U1_QS},
+{id:"qr2",pdf:true,grp:"pdf2",title:"Round 2 · Emoji Detective (9–20)",sub:"Units 9–20 · Round 2 theo PDF · 12 câu · 15 điểm/câu · đoán qua emoji",color:"#F15BB5",qs:U2_QS},
+{id:"qr3",pdf:true,grp:"pdf2",title:"Round 3 · Grammar Police (9–20)",sub:"Units 9–20 · Round 3 theo PDF · 12 câu · 20 điểm/câu · tìm và sửa lỗi sai",color:"#3D8BFD",qs:U3_QS},
+{id:"qr4",pdf:true,grp:"pdf2",title:"Round 4 · Boss Battle (9–20)",sub:"Units 9–20 · Round 4 theo PDF · 12 câu · 25 điểm/câu · thử thách khó",color:"#8B5CF6",qs:U4_QS},
+{id:"qr5",pdf:true,grp:"pdf2",title:"Round 5 · Mystery Picture (9–20)",sub:"Units 9–20 · Round 5 theo PDF · 6 câu · 20 điểm/câu · nhìn emoji đoán đáp án",color:"#12A5A5",qs:U5_QS}
+];
+/* --- Bộ từ vựng mở rộng: Global Success (Kết nối tri thức) --- */
+var DEFAULT_SETS=[
+{id:"s1",title:"Bộ 1 · Unit 1–2",sub:"My friends · Time and daily routines — Quốc gia, bạn bè, giờ giấc & việc hằng ngày",color:"#FF6B6B",qs:[
+["“nước Mỹ” nói tiếng Anh là gì?","America","/əˈmerɪkə/",10],
+["“Australia” nghĩa là gì?","nước Úc","/ɒˈstreɪliə/",10],
+["Điền chữ còn thiếu: Br _ tain","Britain — nước Anh","/ˈbrɪtn/",20],
+["Chọn đáp án đúng: “Mai is from Japan. She is ___.” (Vietnamese / Japanese / British)","Japanese", "",20],
+["Tìm từ khác loại: America – Japan – Thailand – friend","friend (không phải tên nước)","",20],
+["“quốc gia” nói tiếng Anh là gì?","country","/ˈkʌntri/",10],
+["Đánh vần từ “friendly” (thân thiện)","F-R-I-E-N-D-L-Y","/ˈfrendli/",30],
+["🎤 Nói: Đặt một câu với từ “friend”","Ví dụ: My friend is friendly.","",30],
+["“thức dậy” nói tiếng Anh là gì?","get up","/ɡet ʌp/",10],
+["“đi ngủ” nói tiếng Anh là gì?","go to bed","",10],
+["“fifteen” là số mấy?","15 — mười lăm","",10],
+["Điền chữ còn thiếu: f _ rty-five","forty-five — 45","/ˌfɔːti ˈfaɪv/",20],
+["Chọn đáp án đúng: “In the morning, I ___ at 6 o'clock.” (get up / go to bed)","get up","",20],
+["“ăn sáng” nói tiếng Anh là gì?","have breakfast","",10],
+["Tìm từ khác loại: get up – go to bed – fifteen – have breakfast","fifteen (là con số)","",20],
+["“buổi tối” nói tiếng Anh là gì?","evening","/ˈiːvnɪŋ/",10],
+["“go to school” nghĩa là gì?","đi học","",10],
+["Điền chữ còn thiếu: g _ t dressed","get dressed — mặc quần áo","",20],
+["“nước Nhật Bản” nói tiếng Anh là gì?","Japan","/dʒəˈpæn/",10],
+["🎤 Nói: Trả lời câu hỏi “What time do you get up?”","Ví dụ: I get up at six o'clock.","",30],
+["“Singapore” là nước nào?","Xin-ga-po (Singapore)","/ˌsɪŋəˈpɔː/",10],
+["Điền chữ còn thiếu: M _ laysia","Malaysia","/məˈleɪʒə/",20],
+["“thân thiện” nói tiếng Anh là gì?","friendly","/ˈfrendli/",10],
+["🎤 Nói: Nói về em: “I'm from ___.”","Ví dụ: I'm from Viet Nam.","",30]]},
+{id:"s2",title:"Bộ 2 · Unit 3–4",sub:"My week · My birthday party — Các ngày trong tuần, các tháng, sinh nhật",color:"#FF9F2E",qs:[
+["“thứ Hai” nói tiếng Anh là gì?","Monday","/ˈmʌndeɪ/",10],
+["“Wednesday” là thứ mấy?","thứ Tư","/ˈwenzdeɪ/",10],
+["Điền chữ còn thiếu: S _ nday","Sunday — Chủ nhật","/ˈsʌndeɪ/",20],
+["Tìm từ khác loại: Monday – Friday – January – Sunday","January (là tháng, không phải thứ)","",20],
+["“thứ Bảy” nói tiếng Anh là gì?","Saturday","/ˈsætədeɪ/",10],
+["“Thursday” là thứ mấy?","thứ Năm","/ˈθɜːzdeɪ/",10],
+["Chọn đáp án đúng: “Today is Friday. Hôm nay là ___.” (thứ Năm / thứ Sáu / thứ Bảy)","thứ Sáu","",20],
+["🎤 Nói: Trả lời “What day is it today?”","Ví dụ: It's Monday.","",30],
+["“tháng Một” nói tiếng Anh là gì?","January","/ˈdʒænjuəri/",10],
+["“December” là tháng mấy?","tháng 12 (tháng Mười hai)","/dɪˈsembə/",10],
+["Điền chữ còn thiếu: Febr _ ary","February — tháng 2","/ˈfebruəri/",20],
+["Tìm từ khác loại: January – March – birthday – June","birthday (không phải tên tháng)","",20],
+["“sinh nhật” nói tiếng Anh là gì?","birthday","/ˈbɜːθdeɪ/",10],
+["“chips” nghĩa là gì?","khoai tây chiên","",10],
+["Chọn đáp án đúng: “I want to ___ some water.” (eat / drink)","drink","",20],
+["Đánh vần từ “March” (tháng 3)","M-A-R-C-H","/mɑːtʃ/",30],
+["“tháng Tám” nói tiếng Anh là gì?","August","/ɔːˈɡʌst/",10],
+["“October” là tháng mấy?","tháng 10 (tháng Mười)","/ɒkˈtəʊbə/",10],
+["Điền chữ còn thiếu: Sept _ mber","September — tháng 9","/sepˈtembə/",20],
+["🎤 Nói: Trả lời “When's your birthday?”","Ví dụ: It's in May.","",30],
+["“bữa tiệc” nói tiếng Anh là gì?","party","/ˈpɑːti/",10],
+["“cake” nghĩa là gì?","bánh (bánh sinh nhật)","/keɪk/",10],
+["Chọn đáp án đúng: Tháng 6 là… (June / July / January)","June","/dʒuːn/",20],
+["🎤 Nói: Đặt một câu với từ “birthday”","Ví dụ: My birthday is in April.","",30]]},
+{id:"s3",title:"Bộ 3 · Unit 5–6",sub:"Things we can do · Our school facilities — Việc em làm được, trường em",color:"#3DBE6C",qs:[
+["“bơi” nói tiếng Anh là gì?","swim","/swɪm/",10],
+["“ride a horse” nghĩa là gì?","cưỡi ngựa","",10],
+["Điền chữ còn thiếu: pl _ yground","playground — sân chơi","/ˈpleɪɡraʊnd/",20],
+["Chọn đáp án đúng: “I can ___ a bike.” (ride / swim)","ride","",20],
+["Tìm từ khác loại: swim – sing – library – dance","library (là nơi chốn, không phải hoạt động)","",20],
+["“chơi cầu lông” nói tiếng Anh là gì?","play badminton","",10],
+["🎤 Nói: Trả lời “Can you swim?”","Ví dụ: Yes, I can. / No, I can't.","",30],
+["Điền chữ còn thiếu: fl _ a kite","fly a kite — thả diều","",20],
+["“thành phố” nói tiếng Anh là gì?","city","/ˈsɪti/",10],
+["“village” nghĩa là gì?","làng quê","/ˈvɪlɪdʒ/",10],
+["Điền chữ còn thiếu: comp _ ter room","computer room — phòng máy tính","",20],
+["Chọn đáp án đúng: “We read books in the ___.” (library / garden)","library","",20],
+["Tìm từ khác loại: garden – classroom – library – mountains","mountains (không ở trong trường)","",20],
+["“thư viện” nói tiếng Anh là gì?","library","/ˈlaɪbrəri/",10],
+["“building” nghĩa là gì?","tòa nhà","/ˈbɪldɪŋ/",10],
+["Điền chữ còn thiếu: t _ wn","town — thị trấn","/taʊn/",20],
+["🎤 Nói: Đặt một câu với từ “playground”","Ví dụ: I play in the playground.","",30],
+["“nấu ăn” nói tiếng Anh là gì?","cook","/kʊk/",10],
+["“draw” nghĩa là gì?","vẽ","/drɔː/",10],
+["Chọn đáp án đúng: “He can ___ football.” (play / plays)","play","",20],
+["“vườn” nói tiếng Anh là gì?","garden","/ˈɡɑːdn/",10],
+["Điền chữ còn thiếu: classr _ _ m","classroom — phòng học","",20],
+["Đánh vần từ “swim” (bơi)","S-W-I-M","/swɪm/",20],
+["🎤 Nói: Trả lời “What can you do?”","Ví dụ: I can ride a bike.","",30]]},
+{id:"s4",title:"Bộ 4 · Unit 7–8",sub:"Our timetables · My favourite subjects — Thời khóa biểu, môn học yêu thích",color:"#3D8BFD",qs:[
+["“môn Toán” nói tiếng Anh là gì?","maths","/mæθs/",10],
+["“science” là môn gì?","môn Khoa học","/ˈsaɪəns/",10],
+["Điền chữ còn thiếu: timet _ ble","timetable — thời khóa biểu","/ˈtaɪmteɪbl/",20],
+["Chọn đáp án đúng: “___ is my favourite subject. I love numbers!” (Maths / Music)","Maths","",20],
+["Tìm từ khác loại: maths – English – timetable – art","timetable (không phải môn học)","",20],
+["“môn Mỹ thuật” nói tiếng Anh là gì?","art","/ɑːt/",10],
+["“music” là môn gì?","môn Âm nhạc","/ˈmjuːzɪk/",10],
+["🎤 Nói: Trả lời “What's your favourite subject?”","Ví dụ: My favourite subject is English.","",30],
+["“môn Thể dục” viết tắt tiếng Anh là gì?","PE","",10],
+["Điền chữ còn thiếu: Vietn _ mese","Vietnamese — tiếng Việt","/ˌvjetnəˈmiːz/",20],
+["Chọn đáp án đúng: “We learn about computers in ___.” (IT / PE)","IT","",20],
+["“giáo viên” nói tiếng Anh là gì?","teacher","/ˈtiːtʃə/",10],
+["“because” nghĩa là gì?","bởi vì","/bɪˈkɒz/",10],
+["🎤 Nói: Trả lời “Why do you like Music?”","Ví dụ: Because I want to be a singer.","",30],
+["Tìm từ khác loại: maths – music – because – English","because (không phải môn học)","",20],
+["Điền chữ còn thiếu: f _ vourite","favourite — yêu thích","/ˈfeɪvərɪt/",20],
+["“môn Tin học” viết tắt tiếng Anh là gì?","IT","",10],
+["“learn” nghĩa là gì?","học","/lɜːn/",10],
+["Chọn đáp án đúng: “___ do you have English? — On Tuesdays.” (When / What)","When","",20],
+["Đánh vần từ “English”","E-N-G-L-I-S-H","/ˈɪŋɡlɪʃ/",30],
+["“môn Khoa học” nói tiếng Anh là gì?","science","/ˈsaɪəns/",10],
+["Điền chữ còn thiếu: s _ bject","subject — môn học","/ˈsʌbdʒɪkt/",20],
+["🎤 Nói: Đặt một câu với từ “timetable”","Ví dụ: This is my timetable.","",30],
+["“timetable” nghĩa là gì?","thời khóa biểu","/ˈtaɪmteɪbl/",10]]},
+{id:"s5",title:"Bộ 5 · Unit 9–10",sub:"Our sports day · Our summer holidays — Ngày hội thể thao, kỳ nghỉ hè",color:"#8B5CF6",qs:[
+["“ngày hội thể thao” nói tiếng Anh là gì?","Sports Day","",10],
+["“beach” nghĩa là gì?","bãi biển","/biːtʃ/",10],
+["Điền chữ còn thiếu: b _ sketball","basketball — bóng rổ","/ˈbɑːskɪtbɔːl/",20],
+["Chọn đáp án đúng: “Our Sports Day is in ___.” (May / Monday)","May","",20],
+["Tìm từ khác loại: basketball – table tennis – beach – football","beach (không phải môn thể thao)","",20],
+["“bóng bàn” nói tiếng Anh là gì?","table tennis","",10],
+["🎤 Nói: Nói nơi em muốn đi nghỉ hè: “I want to go to the ___.”","Ví dụ: I want to go to the beach.","",30],
+["“sở thú” nói tiếng Anh là gì?","zoo","/zuː/",10],
+["“countryside” nghĩa là gì?","vùng quê / miền quê","/ˈkʌntrisaɪd/",10],
+["Điền chữ còn thiếu: c _ mpsite","campsite — nơi cắm trại","/ˈkæmpsaɪt/",20],
+["Chọn đáp án đúng: “I want to go to the ___ to see animals.” (zoo / beach)","zoo","",20],
+["“kỳ nghỉ hè” nói tiếng Anh là gì?","summer holidays","",10],
+["Tìm từ khác loại: January – May – beach – March","beach (không phải tên tháng)","",20],
+["“theatre” nghĩa là gì?","nhà hát / rạp hát","/ˈθɪətə/",10],
+["Điền chữ còn thiếu: th _ _ tre","theatre — nhà hát","/ˈθɪətə/",20],
+["🎤 Nói: Đặt một câu với từ “beach”","Ví dụ: The beach is beautiful.","",30],
+["“chạy” (môn thi đấu) nói tiếng Anh là gì?","running","/ˈrʌnɪŋ/",10],
+["Chọn đáp án đúng: “On Sports Day, we play ___.” (football / homework)","football","",20],
+["Đánh vần từ “beach” (bãi biển)","B-E-A-C-H","/biːtʃ/",20],
+["“bên bờ biển” nói tiếng Anh là gì?","by the sea","",10],
+["“summer” nghĩa là gì?","mùa hè","/ˈsʌmə/",10],
+["Điền chữ còn thiếu: h _ liday","holiday — kỳ nghỉ","/ˈhɒlədeɪ/",20],
+["🎤 Nói: Trả lời “What do you do on Sports Day?”","Ví dụ: I play football.","",30],
+["Điền chữ còn thiếu: s _ mmer","summer — mùa hè","/ˈsʌmə/",20]]},
+{id:"s6",title:"Bộ 6 · Ôn tập Học kì 1",sub:"Ôn tập tổng hợp Unit 1–10 — Sẵn sàng cho bài kiểm tra học kì 1",color:"#E8503A",qs:[
+["“nước Úc” nói tiếng Anh là gì?","Australia","/ɒˈstreɪliə/",10],
+["“Wednesday” là thứ mấy?","thứ Tư","/ˈwenzdeɪ/",10],
+["Điền chữ còn thiếu: pl _ yground","playground — sân chơi","/ˈpleɪɡraʊnd/",20],
+["“bơi” nói tiếng Anh là gì?","swim","/swɪm/",10],
+["“January” là tháng mấy?","tháng 1 (tháng Một)","/ˈdʒænjuəri/",10],
+["Tìm từ khác loại: Japan – Malaysia – Monday – Thailand","Monday (không phải tên nước)","",20],
+["“môn Toán” nói tiếng Anh là gì?","maths","/mæθs/",10],
+["“beach” nghĩa là gì?","bãi biển","/biːtʃ/",10],
+["Điền chữ còn thiếu: libr _ ry","library — thư viện","/ˈlaɪbrəri/",20],
+["🎤 Nói: Trả lời “Can you play badminton?”","Ví dụ: Yes, I can.","",30],
+["“thức dậy” nói tiếng Anh là gì?","get up","",10],
+["“birthday” nghĩa là gì?","sinh nhật","/ˈbɜːθdeɪ/",10],
+["Điền chữ còn thiếu: f _ vourite","favourite — yêu thích","/ˈfeɪvərɪt/",20],
+["“thành phố” nói tiếng Anh là gì?","city","/ˈsɪti/",10],
+["Chọn đáp án đúng: “Our Sports Day is in ___.” (May / Friday)","May","",20],
+["Tìm từ khác loại: swim – ride – beach – sing","beach (không phải hoạt động)","",20],
+["“forty-five” là số mấy?","45","/ˌfɔːti ˈfaɪv/",10],
+["Đánh vần từ “school” (trường học)","S-C-H-O-O-L","/skuːl/",20],
+["“sở thú” nói tiếng Anh là gì?","zoo","/zuː/",10],
+["🎤 Nói: Trả lời “When's your birthday?”","Ví dụ: It's in June.","",30],
+["“village” nghĩa là gì?","làng quê","/ˈvɪlɪdʒ/",10],
+["Chọn đáp án đúng: “I want to ___ some water.” (drink / eat)","drink","",20],
+["“Sunday” là ngày nào?","Chủ nhật","/ˈsʌndeɪ/",10],
+["🎤 Nói: Đặt một câu với “can” nói việc em làm được","Ví dụ: I can swim.","",30]]},
+{id:"s7",title:"Bộ 7 · Unit 11–16",sub:"My home · Jobs · Appearance · Daily activities · Weekends · Weather",color:"#12A5A5",qs:[
+["“bác sĩ” nói tiếng Anh là gì?","doctor","/ˈdɒktə/",10],
+["“nurse” nghĩa là gì?","y tá","/nɜːs/",10],
+["Điền chữ còn thiếu: beh _ nd","behind — phía sau","/bɪˈhaɪnd/",20],
+["Chọn đáp án đúng: “My house is ___ the school.” (next to / yesterday)","next to — bên cạnh","",20],
+["Tìm từ khác loại: doctor – nurse – tall – farmer","tall (chỉ ngoại hình, không phải nghề)","",20],
+["“nông dân” nói tiếng Anh là gì?","farmer","/ˈfɑːmə/",10],
+["“slim” nghĩa là gì?","mảnh mai / thon thả","/slɪm/",10],
+["Điền chữ còn thiếu: w _ sh the dishes","wash the dishes — rửa bát","",20],
+["🎤 Nói: Trả lời “What does your father do?”","Ví dụ: He's a doctor.","",30],
+["“thời tiết” nói tiếng Anh là gì?","weather","/ˈweðə/",10],
+["“sunny” nghĩa là gì?","có nắng","/ˈsʌni/",10],
+["Điền chữ còn thiếu: r _ iny","rainy — có mưa","/ˈreɪni/",20],
+["Chọn đáp án đúng: “Trời có gió” là… (windy / rainy)","windy","/ˈwɪndi/",20],
+["Tìm từ khác loại: sunny – rainy – weekend – windy","weekend (không phải thời tiết)","",20],
+["“đi dạo” nói tiếng Anh là gì?","go for a walk","",10],
+["“at the weekend” nghĩa là gì?","vào cuối tuần","",10],
+["Điền chữ còn thiếu: grandp _ rents","grandparents — ông bà","/ˈɡrænpeərənts/",20],
+["🎤 Nói: Trả lời “What's the weather like today?”","Ví dụ: It's sunny.","",30],
+["“bệnh viện” nói tiếng Anh là gì?","hospital","/ˈhɒspɪtl/",10],
+["“tall” nghĩa là gì?","cao","/tɔːl/",10],
+["Điền cụm từ còn thiếu: in fr _ nt of","in front of — ở phía trước","",20],
+["Chọn đáp án đúng: “She ___ TV in the evening.” (watch / watches)","watches","",20],
+["Đánh vần từ “doctor” (bác sĩ)","D-O-C-T-O-R","/ˈdɒktə/",20],
+["🎤 Nói: Trả lời “What do you do at the weekend?”","Ví dụ: I go shopping with my family.","",30]]},
+{id:"s8",title:"Bộ 8 · Unit 17–20",sub:"In the city · At the shopping centre · The animal world · At summer camp",color:"#F15BB5",qs:[
+["“rẽ trái” nói tiếng Anh là gì?","turn left","",10],
+["“bookshop” nghĩa là gì?","hiệu sách","/ˈbʊkʃɒp/",10],
+["Điền chữ còn thiếu: gir _ ffe","giraffe — hươu cao cổ","/dʒɪˈrɑːf/",20],
+["Chọn đáp án đúng: “___ and turn right.” (Go straight / Go bed)","Go straight — đi thẳng","",20],
+["Tìm từ khác loại: elephant – zebra – bakery – hippo","bakery (không phải con vật)","",20],
+["“cá sấu” nói tiếng Anh là gì?","crocodile","/ˈkrɒkədaɪl/",10],
+["“peacock” là con gì?","con công","/ˈpiːkɒk/",10],
+["Điền chữ còn thiếu: c _ mpfire","campfire — lửa trại","/ˈkæmpfaɪə/",20],
+["🎤 Nói: Hỏi giá một món đồ bằng tiếng Anh và trả lời mẫu","Ví dụ: How much is it? — It's 30,000 dong.","",30],
+["“siêu thị” nói tiếng Anh là gì?","supermarket","/ˈsuːpəmɑːkɪt/",10],
+["“buy” nghĩa là gì?","mua","/baɪ/",10],
+["Điền chữ còn thiếu: sh _ pping centre","shopping centre — trung tâm mua sắm","",20],
+["Chọn đáp án đúng: “I want to buy a present ___ my mother.” (for / of)","for","",20],
+["Tìm từ khác loại: tell stories – sing songs – giraffe – play games","giraffe (không phải hoạt động ở trại hè)","",20],
+["“kể chuyện” nói tiếng Anh là gì?","tell stories","",10],
+["“take photos” nghĩa là gì?","chụp ảnh","",10],
+["Điền chữ còn thiếu: opp _ site","opposite — đối diện","/ˈɒpəzɪt/",20],
+["🎤 Nói: Đặt một câu với từ “elephant”","Ví dụ: The elephant is big.","",30],
+["“hiệu thuốc” nói tiếng Anh là gì?","pharmacy","/ˈfɑːməsi/",10],
+["“fast” nghĩa là gì?","nhanh","/fɑːst/",10],
+["Điền chữ còn thiếu: z _ bra","zebra — ngựa vằn","/ˈzebrə/",20],
+["Chọn đáp án đúng: “The bookshop is ___ the bakery and the pharmacy.” (between / behind)","between — ở giữa","",20],
+["Đánh vần từ “camp” (trại)","C-A-M-P","/kæmp/",20],
+["🎤 Nói: Trả lời “What do you do at summer camp?”","Ví dụ: I sing songs and play games.","",30]]}
+];
+var ALL_SETS=PDF_SETS.concat(PDF2_SETS,DEFAULT_SETS);
+</script>
+<script>
+/* ================== TIỆN ÍCH ================== */
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function shuffleArr(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+var TILE_COLORS=["#FF6B6B","#FF9F2E","#3DBE6C","#3D8BFD","#8B5CF6","#F15BB5","#12A5A5","#E8503A"];
+var TEAM_COLORS=["#FF6B6B","#3D8BFD","#3DBE6C","#FF9F2E","#8B5CF6","#F15BB5","#12A5A5","#E8503A"];
+var TEAM_NAMES=["Đội Đỏ","Đội Xanh Dương","Đội Xanh Lá","Đội Cam","Đội Tím","Đội Hồng","Đội Ngọc","Đội Dâu"];
+var toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.add("hidden")},2600)}
+var confirmCb=null;
+function askConfirm(title,msg,cb){$("confirmTitle").textContent=title;$("confirmMsg").textContent=msg;$("confirmOverlay").classList.remove("hidden");confirmCb=cb;$("btnConfirmYes").focus()}
+$("btnConfirmNo").addEventListener("click",function(){$("confirmOverlay").classList.add("hidden");confirmCb=null});
+$("btnConfirmYes").addEventListener("click",function(){$("confirmOverlay").classList.add("hidden");var cb=confirmCb;confirmCb=null;if(cb)cb()});
+
+/* ================== ÂM THANH (WebAudio) ================== */
+var soundOn=true, audioCtx=null;
+function beep(freq,dur,type,delay,vol){
+  if(!soundOn)return;
+  try{
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    var t=audioCtx.currentTime+(delay||0);
+    var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type=type||"sine";o.frequency.value=freq;
+    g.gain.setValueAtTime(vol||0.16,t);g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+    o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+dur+0.05);
+  }catch(e){}
+}
+function sndClick(){beep(620,0.08,"triangle",0,0.1)}
+function sndCorrect(){beep(660,0.14,"sine",0);beep(880,0.14,"sine",0.12);beep(1320,0.22,"sine",0.24)}
+function sndWrong(){beep(200,0.25,"sawtooth",0,0.08);beep(150,0.3,"sawtooth",0.15,0.08)}
+function sndSurprise(){beep(523,0.1,"square",0,0.07);beep(659,0.1,"square",0.09,0.07);beep(784,0.1,"square",0.18,0.07);beep(1047,0.2,"square",0.27,0.07)}
+function sndWin(){[523,659,784,1047,784,1047,1319].forEach(function(f,i){beep(f,0.22,"triangle",i*0.16,0.14)})}
+function updateSoundBtn(){$("btnSoundTop").textContent=soundOn?"🔊 Âm thanh: Bật":"🔇 Âm thanh: Tắt";$("btnSoundTop").setAttribute("aria-pressed",soundOn?"true":"false")}
+$("btnSoundTop").addEventListener("click",function(){soundOn=!soundOn;updateSoundBtn();if(soundOn)sndClick()});
+function toggleFs(){try{if(document.fullscreenElement){document.exitFullscreen()}else if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen()}}catch(e){}}
+$("btnFsTop").addEventListener("click",toggleFs);
+
+/* ================== BỘ CÂU HỎI (lưu localStorage) ================== */
+var LS_KEY="baamboozle_lop4_sets_v1";
+function normalizeSets(raw){
+  if(!Array.isArray(raw))return null;
+  var out=[];
+  raw.forEach(function(s,i){
+    if(!s||typeof s.title!=="string"||!Array.isArray(s.qs))return;
+    var qs=[];
+    s.qs.forEach(function(q){
+      if(Array.isArray(q)&&q.length>=2)qs.push([String(q[0]),String(q[1]),String(q[2]||""),[10,15,20,25,30].indexOf(+q[3])>=0?+q[3]:10,String(q[4]||"")]);
+      else if(q&&typeof q==="object"&&q.q)qs.push([String(q.q),String(q.a||""),String(q.ipa||""),[10,15,20,25,30].indexOf(+q.pts)>=0?+q.pts:10,String(q.emoji||"")]);
+    });
+    if(qs.length)out.push({id:String(s.id||("c"+Date.now()+"_"+i)),title:s.title,sub:String(s.sub||"Bộ câu hỏi tự soạn"),color:String(s.color||TILE_COLORS[i%8]),pdf:!!s.pdf,grp:String(s.grp||""),qs:qs});
+  });
+  return out.length?out:null;
+}
+function loadSets(){
+  try{var raw=localStorage.getItem(LS_KEY);if(raw){var n=normalizeSets(JSON.parse(raw));if(n){
+    var hasPdf=false;n.forEach(function(s){if(s.id==="p45")hasPdf=true});
+    if(!hasPdf)return clone(PDF_SETS).concat(clone(PDF2_SETS),n);
+    /* Di trú: máy đã lưu bản cũ thì tự chèn 6 bộ Units 9–20 (theo id) ngay sau nhóm PDF Units 1–8, giữ nguyên bộ tự soạn và các chỉnh sửa của thầy */
+    var ids={};n.forEach(function(s){ids[s.id]=1});
+    var missing=PDF2_SETS.filter(function(s){return !ids[s.id]});
+    if(missing.length){
+      var idx=-1;n.forEach(function(s,i){if(s.pdf&&s.grp!=="pdf2")idx=i});
+      var add=clone(missing);
+      if(idx<0)n=add.concat(n);else n.splice.apply(n,[idx+1,0].concat(add));
+      try{localStorage.setItem(LS_KEY,JSON.stringify(n))}catch(e){}
+    }
+    return n;
+  }}}catch(e){}
+  return clone(ALL_SETS);
+}
+var sets=loadSets();
+function saveSets(){try{localStorage.setItem(LS_KEY,JSON.stringify(sets))}catch(e){toast("Không lưu được trên trình duyệt này.")}}
+function getSet(id){for(var i=0;i<sets.length;i++)if(sets[i].id===id)return sets[i];return sets[0]}
+
+/* ================== TRẠNG THÁI ================== */
+var selectedSetId=sets[0].id;
+var teams=[{name:"Đội Đỏ",color:TEAM_COLORS[0]},{name:"Đội Xanh Dương",color:TEAM_COLORS[1]},{name:"Đội Xanh Lá",color:TEAM_COLORS[2]},{name:"Đội Cam",color:TEAM_COLORS[3]}];
+var optTimer=15;
+var game=null; /* {setId,tiles:[{type:'q',q,a,ipa,pts,used}|{type:'s',surprise,used}],scores:[],turn,doubleNext:[],skipNext:[],remaining} */
+var LUCKY_CARDS=[
+ {key:"jackpot",emoji:"💰",title:"JACKPOT! +30 ĐIỂM",desc:"Thẻ may mắn nhất trong bộ Lucky Cards! Đội của bạn được cộng ngay 30 điểm."},
+ {key:"ohno",emoji:"😱",title:"OH NO! −10 ĐIỂM",desc:"Ôi không! Đội của bạn bị trừ 10 điểm. (Magic Shield sẽ chặn được lần trừ này.)"},
+ {key:"thief",emoji:"🦹",title:"POINT THIEF! Cướp 15 điểm",desc:"Đội của bạn cướp 15 điểm từ đội đang dẫn đầu. Nếu đội bạn đang dẫn đầu, sẽ cướp từ đội xếp thứ hai."},
+ {key:"shield",emoji:"🛡️",title:"MAGIC SHIELD!",desc:"Lá chắn ma thuật! Đội bạn được bảo vệ: lần bị trừ điểm hoặc bị cướp điểm tiếp theo sẽ bị chặn lại."},
+ {key:"double",emoji:"✖️2",title:"DOUBLE TROUBLE!",desc:"Câu trả lời ĐÚNG tiếp theo của đội bạn được nhân đôi điểm!"},
+ {key:"singer",emoji:"🎤",title:"SUPER SINGER!",desc:"Cả đội cùng hát một bài hát hoặc bài chant tiếng Anh. Thầy chấm “Làm được” thì +20 điểm!",challenge:20},
+ {key:"silent",emoji:"🤫",title:"SILENT CHALLENGE!",desc:"Một bạn trong đội diễn tả một hoạt động bằng hành động, không nói. Cả lớp đoán đúng thì đội được +20 điểm — thầy bấm “Làm được” nhé!",challenge:20},
+ {key:"captain",emoji:"🧢",title:"TEAM CAPTAIN!",desc:"Đội trưởng chọn một bạn trong đội để trả lời câu tiếp theo của đội. Câu đó trả lời đúng được cộng thêm +5 điểm thưởng!"}
+];
+
+/* ================== MÀN HÌNH SETUP ================== */
+function showView(name){
+  ["viewSetup","viewGame","viewEnd","viewStudy","viewEditor"].forEach(function(v){$(v).classList.toggle("hidden",v!==name)});
+  window.scrollTo(0,0);
+}
+function renderSetGrid(){
+  var g=$("setGrid");g.innerHTML="";
+  var lastGroup=null;
+  sets.forEach(function(s){
+    var grp=s.grp||(s.pdf?"pdf":"vocab");
+    if(grp!==lastGroup){
+      lastGroup=grp;
+      var h=document.createElement("div");
+      h.style.cssText="grid-column:1/-1;font-weight:900;font-size:17px;"+(grp!=="pdf"?"margin-top:10px":"");
+      h.textContent=grp==="pdf"?"📄 Bộ câu hỏi theo PDF — Units 1–8":(grp==="pdf2"?"📄 Bộ câu hỏi theo PDF — Units 9–20":"📚 Bộ từ vựng mở rộng");
+      g.appendChild(h);
+    }
+    var b=document.createElement("button");b.type="button";
+    b.className="setcard"+(s.id===selectedSetId?" sel":"");
+    b.style.background=s.color;
+    b.setAttribute("aria-pressed",s.id===selectedSetId?"true":"false");
+    b.innerHTML='<span class="tag">'+s.qs.length+' câu hỏi</span><h3>'+esc(s.title)+'</h3><p>'+esc(s.sub)+'</p>';
+    b.addEventListener("click",function(){selectedSetId=s.id;if(s.pdf)setTimer(15);sndClick();renderSetGrid()});
+    g.appendChild(b);
+  });
+}
+function renderTeamList(){
+  var w=$("teamList");w.innerHTML="";
+  teams.forEach(function(t,i){
+    var row=document.createElement("div");row.className="teamrow";
+    var dot=document.createElement("span");dot.className="teamdot";dot.style.background=t.color;dot.title="Màu đội";
+    var inp=document.createElement("input");inp.type="text";inp.value=t.name;inp.maxLength=24;inp.setAttribute("aria-label","Tên đội "+(i+1));
+    inp.addEventListener("input",function(){teams[i].name=inp.value});
+    var pal=document.createElement("div");pal.className="palette";
+    TEAM_COLORS.forEach(function(c){
+      var sw=document.createElement("button");sw.type="button";sw.className="swatch"+(c===t.color?" sel":"");sw.style.background=c;sw.setAttribute("aria-label","Chọn màu");
+      sw.addEventListener("click",function(){teams[i].color=c;sndClick();renderTeamList()});
+      pal.appendChild(sw);
+    });
+    var lbl=document.createElement("b");lbl.textContent="Đội "+(i+1);lbl.style.minWidth="52px";
+    row.appendChild(lbl);row.appendChild(dot);row.appendChild(inp);row.appendChild(pal);
+    w.appendChild(row);
+  });
+  $("btnAddTeam").disabled=teams.length>=8;
+  $("btnRemoveTeam").disabled=teams.length<=2;
+}
+$("btnAddTeam").addEventListener("click",function(){if(teams.length<8){var i=teams.length;teams.push({name:TEAM_NAMES[i],color:TEAM_COLORS[i]});renderTeamList();sndClick()}});
+$("btnRemoveTeam").addEventListener("click",function(){if(teams.length>2){teams.pop();renderTeamList();sndClick()}});
+$("optSurprise").addEventListener("change",function(){$("surpriseState").textContent=this.checked?"Đang bật Lucky Cards":"Chỉ câu hỏi (không có Lucky Cards)"});
+$("optShuffle").addEventListener("change",function(){$("shuffleState").textContent=this.checked?"Đang xáo trộn thứ tự câu":"Giữ nguyên thứ tự câu"});
+function setTimer(v){
+  optTimer=v;
+  $("segTimer").querySelectorAll("button").forEach(function(x){x.classList.toggle("sel",+x.getAttribute("data-t")===v)});
+}
+$("segTimer").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  setTimer(+b.getAttribute("data-t"));
+  sndClick();
+});
+
+/* ================== TRÒ CHƠI ================== */
+function startGame(){
+  var set=getSet(selectedSetId);
+  var qs=clone(set.qs);
+  if($("optShuffle").checked)shuffleArr(qs);
+  var tiles=qs.map(function(q){return{type:"q",q:q[0],a:q[1],ipa:q[2],pts:q[3],emoji:q[4]||"",used:false}});
+  if($("optSurprise").checked&&tiles.length>=4){
+    var nLucky=tiles.length>=20?4:(tiles.length>=10?3:2);
+    var idx=shuffleArr(tiles.map(function(_,i){return i})).slice(0,nLucky);
+    var sur=shuffleArr(clone(LUCKY_CARDS)).slice(0,nLucky);
+    idx.forEach(function(ti,i){tiles[ti]={type:"s",surprise:sur[i],used:false,applied:false}});
+  }
+  game={setId:set.id,setTitle:set.title,tiles:tiles,
+    teams:teams.map(function(t){return{name:t.name.trim()||"Đội chưa đặt tên",color:t.color}}),
+    scores:teams.map(function(){return 0}),
+    doubleNext:teams.map(function(){return false}),
+    skipNext:teams.map(function(){return false}),
+    shield:teams.map(function(){return false}),
+    captain:teams.map(function(){return false}),
+    answerNo:teams.map(function(){return 1}),
+    turn:0,remaining:tiles.length};
+  $("board").className="board"+(tiles.length===12?" cnt12":(tiles.length<=8?" cnt6":""));
+  showView("viewGame");
+  $("gameTitle").textContent="🎮 "+set.title;
+  renderGame();
+  toast("Đội “"+game.teams[0].name+"” chơi trước. Chọn một ô số nhé!");
+}
+function renderGame(){
+  var sb=$("scoreboard");sb.innerHTML="";
+  game.teams.forEach(function(t,i){
+    var d=document.createElement("div");d.className="score"+(i===game.turn?" turn":"");d.style.background=t.color;
+    var badge="";
+    if(game.doubleNext[i])badge+='<span class="badge">✖️2 câu sau</span> ';
+    if(game.shield&&game.shield[i])badge+='<span class="badge">🛡️ Magic Shield</span> ';
+    if(game.captain&&game.captain[i])badge+='<span class="badge">🧢 Đội trưởng chọn người</span>';
+    d.innerHTML='<div class="nm">'+esc(t.name)+'</div><div class="pt">'+game.scores[i]+' <small>điểm</small></div>'+badge+'<div class="who">👤 Người trả lời: bạn số '+(game.answerNo?game.answerNo[i]:1)+'</div>';
+    sb.appendChild(d);
+  });
+  var t=game.teams[game.turn];
+  $("turnBanner").innerHTML='Lượt của: <b style="background:'+t.color+'">'+esc(t.name)+'</b> &nbsp;·&nbsp; 👤 Bạn số '+(game.answerNo?game.answerNo[game.turn]:1)+' của đội trả lời nhé! &nbsp;·&nbsp; Còn '+game.remaining+' ô';
+  var bd=$("board");bd.innerHTML="";
+  game.tiles.forEach(function(tile,i){
+    var b=document.createElement("button");b.type="button";
+    if(tile.used){b.className="tile used";b.disabled=true;b.textContent="";b.setAttribute("aria-label","Ô "+(i+1)+" đã mở");}
+    else{
+      b.className="tile";b.style.background=TILE_COLORS[i%8];
+      b.innerHTML=(i+1)+(tile.type==="q"?'<span class="pts">'+tile.pts+' điểm</span>':'<span class="pts">? điểm</span>');
+      b.setAttribute("aria-label","Ô số "+(i+1));
+      b.addEventListener("click",function(){openTile(i)});
+    }
+    bd.appendChild(b);
+  });
+}
+var timerInt=null,timerLeft=0,currentTile=-1,revealed=false;
+function stopTimer(){if(timerInt){clearInterval(timerInt);timerInt=null}}
+function openTile(i){
+  var tile=game.tiles[i];if(!tile||tile.used)return;
+  currentTile=i;revealed=false;sndClick();
+  var team=game.teams[game.turn];
+  if(tile.type==="s"){renderSurprise(tile,team);$("overlay").classList.remove("hidden");return}
+  var html='<div class="qmeta"><span class="chip team" style="background:'+team.color+'">'+esc(team.name)+'</span>'
+    +'<span class="chip">Ô số '+(i+1)+' · '+tile.pts+' điểm'+(game.doubleNext[game.turn]?' · ✖️2 đang chờ!':'')+(game.captain[game.turn]?' · 🧢 đúng +5 điểm':'')+'</span></div>';
+  if(tile.emoji)html+='<div class="qemoji" aria-hidden="true">'+esc(tile.emoji)+'</div>';
+  if(optTimer>0)html+='<div class="timerbar" id="tbar"><i style="width:100%"></i></div><div class="timernum" id="tnum">'+optTimer+' giây</div>';
+  html+='<div class="qtext">'+esc(tile.q)+'</div>'
+    +'<div id="answerZone"></div>'
+    +'<div class="qactions" id="qActions"><button class="btn reveal" id="btnReveal" type="button">👀 Hiện đáp án</button>'
+    +'<button class="btn ghost" id="btnCloseQ" type="button">Đóng (chưa tính)</button></div>'
+    +'<p class="kbd-hint">Phím tắt: <kbd>Space</kbd> hiện đáp án · <kbd>1</kbd> Đúng · <kbd>2</kbd> Sai · <kbd>Esc</kbd> đóng</p>';
+  $("qcard").innerHTML=html;
+  $("overlay").classList.remove("hidden");
+  $("btnReveal").focus();
+  $("btnReveal").addEventListener("click",revealAnswer);
+  $("btnCloseQ").addEventListener("click",closeOverlay);
+  if(optTimer>0)startTimer(tile);
+}
+function startTimer(tile){
+  stopTimer();timerLeft=optTimer;
+  timerInt=setInterval(function(){
+    timerLeft--;
+    var bar=$("tbar"),num=$("tnum");
+    if(!bar){stopTimer();return}
+    bar.querySelector("i").style.width=Math.max(0,timerLeft/optTimer*100)+"%";
+    bar.classList.toggle("low",timerLeft<=5);
+    num.textContent=Math.max(0,timerLeft)+" giây";
+    if(timerLeft===5)beep(880,0.1,"sine",0,0.1);
+    if(timerLeft<=0){stopTimer();beep(440,0.35,"square",0,0.1);if(!revealed)revealAnswer()}
+  },1000);
+}
+function revealAnswer(){
+  if(revealed)return;revealed=true;stopTimer();
+  var tile=game.tiles[currentTile];
+  var zone=$("answerZone");if(!zone)return;
+  zone.innerHTML='<div class="atext">'+esc(tile.a)+'</div>'+(tile.ipa?'<div class="aipa">'+esc(tile.ipa)+'</div>':"");
+  var act=$("qActions");
+  act.innerHTML='<button class="btn correct" id="btnRight" type="button">✓ Đúng (+'+(tile.pts*(game.doubleNext[game.turn]?2:1))+' điểm)</button>'
+    +'<button class="btn wrong" id="btnWrong" type="button">✗ Sai</button>';
+  $("btnRight").focus();
+  $("btnRight").addEventListener("click",function(){judge(true)});
+  $("btnWrong").addEventListener("click",function(){judge(false)});
+  beep(740,0.1,"triangle",0,0.1);
+}
+function judge(right){
+  var tile=game.tiles[currentTile];
+  var me=game.turn;
+  var wasCaptain=game.captain[me];game.captain[me]=false;
+  game.answerNo[me]++;
+  if(right){
+    tile.used=true;game.remaining--;
+    var gain=tile.pts*(game.doubleNext[me]?2:1)+(wasCaptain?5:0);
+    game.scores[me]+=gain;
+    if(game.doubleNext[me])game.doubleNext[me]=false;
+    sndCorrect();toast("🎉 Đúng rồi! "+game.teams[me].name+" +"+gain+" điểm");
+    closeOverlay();nextTurn();afterMove();
+  }else{
+    sndWrong();
+    showStealPanel(tile,me);
+  }
+}
+var stealTeam=-1;
+function showStealPanel(tile,me){
+  var half=Math.floor(tile.pts/2);
+  stealTeam=(me+1)%game.teams.length;
+  var act=$("qActions");if(!act){finishWrong(tile);return}
+  var picks="";
+  game.teams.forEach(function(t,i){
+    if(i===me)return;
+    picks+='<button type="button" class="btn ghost stealpick" data-i="'+i+'">'+esc(t.name)+'</button>';
+  });
+  act.innerHTML='<div style="width:100%">'
+    +'<p style="font-weight:900;font-size:19px;margin:4px 0 10px">⚡ Trả lời sai! Đội khác có muốn CƯỚP câu này với nửa điểm ('+half+' điểm) không?</p>'
+    +'<div class="qactions" style="margin-top:0">'+picks+'</div>'
+    +'<div class="qactions"><button class="btn correct" id="btnStealOk" type="button">✓ Cướp đúng (+'+half+' điểm)</button>'
+    +'<button class="btn wrong" id="btnStealNo" type="button">✗ Không cướp được</button></div></div>';
+  function paint(){
+    act.querySelectorAll(".stealpick").forEach(function(b){b.classList.toggle("sel",+b.getAttribute("data-i")===stealTeam)});
+  }
+  act.querySelectorAll(".stealpick").forEach(function(b){
+    b.addEventListener("click",function(){stealTeam=+b.getAttribute("data-i");sndClick();paint()});
+  });
+  paint();
+  $("btnStealOk").addEventListener("click",function(){
+    game.scores[stealTeam]+=half;game.answerNo[stealTeam]++;
+    sndCorrect();toast("⚡ "+game.teams[stealTeam].name+" cướp thành công +"+half+" điểm!");
+    finishWrong(tile);
+  });
+  $("btnStealNo").addEventListener("click",function(){sndWrong();toast("Không đội nào cướp được câu này.");finishWrong(tile)});
+}
+function finishWrong(tile){
+  tile.used=true;game.remaining--;
+  closeOverlay();nextTurn();afterMove();
+}
+function renderSurprise(tile,team){
+  sndSurprise();
+  var s=tile.surprise;
+  var actionsHtml;
+  if(tile.applied){
+    /* Ô Lucky này đã áp dụng hiệu ứng rồi (ví dụ thầy bấm Esc đóng thẻ rồi mở lại):
+       chỉ hiện lại kết quả cũ, TUYỆT ĐỐI không áp dụng điểm/lượt lần hai. */
+    actionsHtml='<div id="surpriseResult" style="font-weight:900;font-size:19px;margin-top:8px">'+esc(tile.resultText||"")+'</div>'
+      +'<p style="font-weight:700;color:var(--ink2);margin:6px 0 0">✔️ Thẻ này đã được tính rồi — mở lại chỉ để xem, điểm không cộng/trừ thêm lần nữa.</p>'
+      +'<div class="qactions"><button class="btn reveal" id="btnSurpriseOk" type="button">Tiếp tục →</button></div>'
+      +'<p class="kbd-hint">Phím tắt: <kbd>Enter</kbd> tiếp tục</p>';
+  }else if(s.challenge){
+    actionsHtml='<div class="qactions"><button class="btn correct" id="btnLuckOk" type="button">✓ Làm được (+'+s.challenge+' điểm)</button>'
+      +'<button class="btn wrong" id="btnLuckNo" type="button">✗ Chưa làm được</button></div>';
+  }else{
+    actionsHtml='<div id="surpriseResult" style="font-weight:900;font-size:19px;margin-top:8px"></div>'
+      +'<div class="qactions"><button class="btn reveal" id="btnSurpriseOk" type="button">Tiếp tục →</button></div>'
+      +'<p class="kbd-hint">Phím tắt: <kbd>Enter</kbd> tiếp tục</p>';
+  }
+  $("qcard").innerHTML='<div class="qmeta"><span class="chip team" style="background:'+team.color+'">'+esc(team.name)+'</span><span class="chip">🃏 LUCKY CARD!</span></div>'
+    +'<div class="surprise-emoji" aria-hidden="true">'+s.emoji+'</div>'
+    +'<div class="surprise-title">'+s.title+'</div>'
+    +'<p class="surprise-desc">'+s.desc+'</p>'
+    +actionsHtml;
+  function done(){
+    if(tile.used)return; /* chống bấm đúp / mở lại: ô chỉ được chốt một lần */
+    tile.used=true;game.remaining--;closeOverlay();nextTurn();afterMove();
+  }
+  if(tile.applied){
+    $("btnSurpriseOk").focus();
+    $("btnSurpriseOk").addEventListener("click",done);
+  }else if(s.challenge){
+    $("btnLuckOk").focus();
+    $("btnLuckOk").addEventListener("click",function(){
+      if(tile.applied)return;tile.applied=true; /* khóa ngay: không cộng điểm thử thách hai lần */
+      game.scores[game.turn]+=s.challenge;sndCorrect();
+      toast("🎉 "+game.teams[game.turn].name+" +"+s.challenge+" điểm từ Lucky Card!");
+      done();
+    });
+    $("btnLuckNo").addEventListener("click",function(){
+      if(tile.applied)return;tile.applied=true;
+      sndWrong();toast("Chưa làm được — không sao, cố lên ở lượt sau nhé!");done();
+    });
+  }else{
+    $("btnSurpriseOk").focus();
+    $("btnSurpriseOk").addEventListener("click",done);
+    applySurprise(tile);
+  }
+}
+function applySurprise(tile){
+  if(tile.applied)return; /* KHÓA: hiệu ứng của một ô Lucky chỉ áp dụng đúng một lần */
+  tile.applied=true;
+  var s=tile.surprise;
+  var me=game.turn,res="";
+  if(s.key==="jackpot"){game.scores[me]+=30;res="✅ "+game.teams[me].name+": "+game.scores[me]+" điểm"}
+  else if(s.key==="ohno"){
+    if(game.shield[me]){game.shield[me]=false;res="🛡️ Magic Shield đã chặn lần trừ điểm này! "+game.teams[me].name+" giữ nguyên "+game.scores[me]+" điểm."}
+    else{game.scores[me]=Math.max(0,game.scores[me]-10);res="📉 "+game.teams[me].name+": "+game.scores[me]+" điểm"}
+  }
+  else if(s.key==="shield"){game.shield[me]=true;res="🛡️ "+game.teams[me].name+" có Magic Shield — xem biểu tượng 🛡️ trên thẻ đội!"}
+  else if(s.key==="double"){game.doubleNext[me]=true;res="⚡ Câu đúng tiếp theo của "+game.teams[me].name+" được ×2 điểm!"}
+  else if(s.key==="captain"){game.captain[me]=true;res="🧢 Đội trưởng của "+game.teams[me].name+" hãy chọn một bạn trả lời câu tiếp theo — đúng được +5 điểm!"}
+  else if(s.key==="thief"){
+    var order=game.teams.map(function(_,i){return i}).sort(function(a,b){return game.scores[b]-game.scores[a]});
+    var ti=-1;
+    for(var k=0;k<order.length;k++){if(order[k]!==me){ti=order[k];break}}
+    if(ti<0||game.scores[ti]<=0){game.scores[me]+=10;res="Chưa có đội nào để cướp — thưởng thay thế: +10 điểm! 🎉"}
+    else if(game.shield[ti]){game.shield[ti]=false;res="🛡️ "+game.teams[ti].name+" có Magic Shield — vụ cướp bị chặn lại!"}
+    else{var amt=Math.min(15,game.scores[ti]);game.scores[ti]-=amt;game.scores[me]+=amt;res="🦹 Đã cướp "+amt+" điểm từ "+game.teams[ti].name+"!"}
+  }
+  tile.resultText=res; /* lưu lại để khi mở lại ô chỉ hiện kết quả cũ, không tính lại */
+  var z=$("surpriseResult");if(z)z.textContent=res;
+  renderGame();
+}
+function nextTurn(){
+  var n=game.teams.length,guard=0;
+  do{game.turn=(game.turn+1)%n;guard++;
+    if(game.skipNext[game.turn]){game.skipNext[game.turn]=false;toast("⏸️ "+game.teams[game.turn].name+" mất lượt này!");game.turn=(game.turn+1)%n}
+  }while(false);
+}
+function afterMove(){
+  renderGame();
+  if(game.remaining<=0)setTimeout(endGame,650);
+}
+function closeOverlay(){stopTimer();$("overlay").classList.add("hidden")}
+function endGame(){
+  showView("viewEnd");
+  var order=game.teams.map(function(t,i){return{name:t.name,color:t.color,score:game.scores[i]}}).sort(function(a,b){return b.score-a.score});
+  var top=order[0],tied=order.filter(function(o){return o.score===top.score});
+  if(tied.length>1){
+    $("winnerText").textContent="Hòa rồi! 🎉";
+    $("winnerSub").textContent="Các đội đồng hạng nhất: "+tied.map(function(o){return o.name}).join(", ")+" — cùng "+top.score+" điểm. Cả lớp giỏi quá!";
+  }else{
+    $("winnerText").textContent="🏆 "+top.name+" thắng!";
+    $("winnerSub").textContent=top.name+" về nhất với "+top.score+" điểm. Chúc mừng cả đội!";
+  }
+  var medals=["🥇","🥈","🥉","4️⃣","5️⃣","6️⃣","7️⃣","8️⃣"];
+  $("rankList").innerHTML=order.map(function(o,i){
+    return '<div class="rankrow"><span class="medal">'+medals[i]+'</span><span style="width:16px;height:16px;border-radius:5px;background:'+o.color+';display:inline-block"></span>'+esc(o.name)+'<span class="sc">'+o.score+' điểm</span></div>';
+  }).join("");
+  sndWin();confetti();
+}
+function confetti(){
+  var box=$("confetti");box.innerHTML="";box.classList.remove("hidden");
+  var colors=TILE_COLORS;
+  for(var i=0;i<90;i++){
+    var d=document.createElement("div");d.className="confetto";
+    var sz=6+Math.random()*8;
+    d.style.cssText="left:"+Math.random()*100+"%;width:"+sz+"px;height:"+(sz*0.6)+"px;background:"+colors[i%colors.length]+";animation-duration:"+(2.2+Math.random()*2.2)+"s;animation-delay:"+(Math.random()*0.7)+"s";
+    box.appendChild(d);
+  }
+  setTimeout(function(){box.classList.add("hidden");box.innerHTML=""},5600);
+}
+$("btnStart").addEventListener("click",function(){sndClick();startGame()});
+$("btnQuit").addEventListener("click",function(){askConfirm("Thoát ván chơi?","Ván đang chơi sẽ bị hủy và điểm số sẽ mất.",function(){game=null;showView("viewSetup")})});
+$("btnEndEarly").addEventListener("click",function(){if(game)endGame()});
+$("btnReplay").addEventListener("click",function(){sndClick();startGame()});
+$("btnChangeSet").addEventListener("click",function(){showView("viewSetup")});
+
+/* ================== HỌC THẺ ================== */
+var study={list:[],idx:0};
+function openStudy(){
+  var set=getSet(selectedSetId);
+  study.list=clone(set.qs);study.idx=0;
+  $("studyTitle").textContent="🃏 Học thẻ · "+set.title;
+  showView("viewStudy");renderCard();
+}
+function renderCard(){
+  var c=study.list[study.idx];if(!c)return;
+  $("flashCard").classList.remove("flip");
+  $("flashEmoji").textContent=c[4]||"";
+  $("flashEmoji").style.display=c[4]?"":"none";
+  $("flashQ").textContent=c[0];
+  $("flashA").textContent=c[1];
+  $("flashIpa").textContent=c[2]||"👆 Bấm để quay lại câu hỏi";
+  $("cardCount").textContent="Thẻ "+(study.idx+1)+" / "+study.list.length;
+}
+$("flashCard").addEventListener("click",function(){this.classList.toggle("flip");sndClick()});
+$("flashCard").addEventListener("keydown",function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();this.classList.toggle("flip")}});
+$("btnPrevCard").addEventListener("click",function(){study.idx=(study.idx-1+study.list.length)%study.list.length;renderCard()});
+$("btnNextCard").addEventListener("click",function(){study.idx=(study.idx+1)%study.list.length;renderCard()});
+$("btnStudyShuffle").addEventListener("click",function(){shuffleArr(study.list);study.idx=0;renderCard();toast("Đã xáo thẻ!")});
+$("btnStudyBack").addEventListener("click",function(){showView("viewSetup")});
+$("btnStudy").addEventListener("click",function(){sndClick();openStudy()});
+
+/* ================== SOẠN BỘ CÂU HỎI ================== */
+var edId=null;
+function openEditor(){edId=selectedSetId;showView("viewEditor");renderEditor()}
+function renderEditor(){
+  var list=$("edSetList");list.innerHTML="";
+  sets.forEach(function(s){
+    var b=document.createElement("button");b.type="button";b.className="ed-item"+(s.id===edId?" sel":"");
+    b.innerHTML=esc(s.title)+"<small>"+s.qs.length+" câu hỏi</small>";
+    b.addEventListener("click",function(){edId=s.id;renderEditor()});
+    list.appendChild(b);
+  });
+  var set=getSet(edId);if(!set)return;
+  $("edTitle").value=set.title;
+  var w=$("edQuestions");w.innerHTML="";
+  set.qs.forEach(function(q,i){w.appendChild(qEditRow(set,i,q))});
+}
+function qEditRow(set,i,q){
+  var div=document.createElement("div");div.className="qedit";
+  div.innerHTML='<div class="row"><b style="align-self:center;min-width:30px">Câu '+(i+1)+'</b>'
+    +'<input class="q" type="text" value="'+esc(q[0])+'" placeholder="Câu hỏi" aria-label="Câu hỏi '+(i+1)+'">'
+    +'<input class="a" type="text" value="'+esc(q[1])+'" placeholder="Đáp án" aria-label="Đáp án '+(i+1)+'">'
+    +'<input class="ipa" type="text" value="'+esc(q[2])+'" placeholder="IPA (không bắt buộc)" aria-label="Phiên âm '+(i+1)+'">'
+    +'<input class="emoji" type="text" value="'+esc(q[4]||"")+'" placeholder="Emoji (không bắt buộc)" aria-label="Emoji câu '+(i+1)+'" style="flex:0 0 130px">'
+    +'<select aria-label="Điểm câu '+(i+1)+'"><option value="10"'+(q[3]===10?" selected":"")+'>10 điểm</option><option value="15"'+(q[3]===15?" selected":"")+'>15 điểm</option><option value="20"'+(q[3]===20?" selected":"")+'>20 điểm</option><option value="25"'+(q[3]===25?" selected":"")+'>25 điểm</option><option value="30"'+(q[3]===30?" selected":"")+'>30 điểm</option></select>'
+    +'<button class="smallbtn danger" type="button">Xóa</button></div>';
+  var ins=div.querySelectorAll("input"),sel=div.querySelector("select");
+  function upd(){set.qs[i]=[ins[0].value,ins[1].value,ins[2].value,+sel.value,ins[3].value];saveSets();renderSetGrid()}
+  ins.forEach(function(x){x.addEventListener("change",upd)});
+  sel.addEventListener("change",upd);
+  div.querySelector("button").addEventListener("click",function(){
+    if(set.qs.length<=1){toast("Bộ cần ít nhất 1 câu hỏi.");return}
+    set.qs.splice(i,1);saveSets();renderEditor();renderSetGrid();
+  });
+  return div;
+}
+$("edTitle").addEventListener("change",function(){var s=getSet(edId);s.title=this.value.trim()||s.title;saveSets();renderEditor();renderSetGrid()});
+$("btnEditor").addEventListener("click",function(){sndClick();openEditor()});
+$("btnEditorBack").addEventListener("click",function(){selectedSetId=edId;renderSetGrid();showView("viewSetup")});
+$("btnAddQ").addEventListener("click",function(){var s=getSet(edId);s.qs.push(["Câu hỏi mới?","Đáp án","",10,""]);saveSets();renderEditor();renderSetGrid()});
+$("btnNewSet").addEventListener("click",function(){
+  var s={id:"c"+Date.now(),title:"Bộ mới của tôi",sub:"Bộ câu hỏi tự soạn",color:TILE_COLORS[sets.length%8],qs:[["Câu hỏi mẫu?","Đáp án mẫu","",10]]};
+  sets.push(s);edId=s.id;saveSets();renderEditor();renderSetGrid();toast("Đã tạo bộ mới!");
+});
+$("btnDupSet").addEventListener("click",function(){
+  var s=clone(getSet(edId));s.id="c"+Date.now();s.title=s.title+" (bản sao)";
+  sets.push(s);edId=s.id;saveSets();renderEditor();renderSetGrid();toast("Đã nhân bản bộ câu hỏi!");
+});
+$("btnDelSet").addEventListener("click",function(){
+  if(sets.length<=1){toast("Phải giữ lại ít nhất 1 bộ câu hỏi.");return}
+  askConfirm("Xóa bộ câu hỏi?","Bộ “"+getSet(edId).title+"” sẽ bị xóa khỏi máy này.",function(){
+    sets=sets.filter(function(x){return x.id!==edId});edId=sets[0].id;
+    if(selectedSetId&&!getSet(selectedSetId))selectedSetId=sets[0].id;
+    selectedSetId=sets[0].id;saveSets();renderEditor();renderSetGrid();toast("Đã xóa bộ câu hỏi.");
+  });
+});
+$("btnResetSets").addEventListener("click",function(){
+  askConfirm("Khôi phục bộ mặc định?","Tất cả bộ tự soạn trên máy này sẽ bị thay bằng 20 bộ mặc định ban đầu (12 bộ theo PDF + 8 bộ từ vựng mở rộng).",function(){
+    sets=clone(ALL_SETS);edId=sets[0].id;selectedSetId=sets[0].id;saveSets();renderEditor();renderSetGrid();toast("Đã khôi phục 20 bộ mặc định.");
+  });
+});
+$("btnPasteAdd").addEventListener("click",function(){
+  var lines=$("pasteBox").value.split(/\n/),s=getSet(edId),added=0;
+  lines.forEach(function(ln){
+    var p=ln.split("|");if(p.length>=2&&p[0].trim()&&p[1].trim()){s.qs.push([p[0].trim(),p[1].trim(),"",10,(p[2]||"").trim()]);added++}
+  });
+  if(added){saveSets();renderEditor();renderSetGrid();$("pasteBox").value="";toast("Đã thêm "+added+" câu hỏi!")}
+  else toast("Chưa thấy dòng nào đúng dạng “Câu hỏi | Đáp án”.");
+});
+$("btnExport").addEventListener("click",function(){
+  var s=getSet(edId),json=JSON.stringify(s,null,2);
+  $("jsonBox").value=json;
+  try{
+    var blob=new Blob([json],{type:"application/json"});
+    var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+    a.download=s.title.replace(/[^\wÀ-ỹ-]+/g,"_")+".json";document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  }catch(e){}
+  toast("Đã xuất JSON — kiểm tra thư mục tải về nhé!");
+});
+$("btnCopyJson").addEventListener("click",function(){
+  var s=getSet(edId);$("jsonBox").value=JSON.stringify(s,null,2);$("jsonBox").select();
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText($("jsonBox").value).then(function(){toast("Đã sao chép JSON!")},function(){toast("Hãy bấm Ctrl+C để sao chép.")})}
+  else toast("Hãy bấm Ctrl+C để sao chép.");
+});
+function importJsonText(txt){
+  try{
+    var parsed=JSON.parse(txt);
+    var n=normalizeSets([parsed]);if(!n)throw new Error("bad");
+    var s=n[0];s.id="c"+Date.now();
+    sets.push(s);edId=s.id;saveSets();renderEditor();renderSetGrid();
+    toast("Đã nhập bộ “"+s.title+"” ("+s.qs.length+" câu)!");
+  }catch(e){toast("File/nội dung JSON chưa đúng định dạng bộ câu hỏi.")}
+}
+$("btnImport").addEventListener("click",function(){if($("jsonBox").value.trim())importJsonText($("jsonBox").value);else toast("Hãy dán JSON vào ô trước đã nhé.")});
+$("fileImport").addEventListener("change",function(){
+  var f=this.files[0];if(!f)return;
+  var r=new FileReader();r.onload=function(){importJsonText(String(r.result))};r.readAsText(f);this.value="";
+});
+
+/* ================== BÀN PHÍM ================== */
+document.addEventListener("keydown",function(e){
+  var overlayOpen=!$("overlay").classList.contains("hidden");
+  var confirmOpen=!$("confirmOverlay").classList.contains("hidden");
+  if(confirmOpen){if(e.key==="Escape"){$("confirmOverlay").classList.add("hidden");confirmCb=null}return}
+  if(overlayOpen){
+    if(e.key==="Escape"){closeOverlay();renderGame()}
+    else if((e.key===" "||e.key==="Enter")&&!revealed&&$("btnReveal")){e.preventDefault();revealAnswer()}
+    else if(e.key==="Enter"&&$("btnSurpriseOk")){$("btnSurpriseOk").click()}
+    else if(revealed&&e.key==="1"&&$("btnRight")){$("btnRight").click()}
+    else if(revealed&&e.key==="2"&&$("btnWrong")){$("btnWrong").click()}
+    return;
+  }
+  if(!$("viewStudy").classList.contains("hidden")){
+    if(e.key==="ArrowRight"){$("btnNextCard").click()}
+    else if(e.key==="ArrowLeft"){$("btnPrevCard").click()}
+    else if(e.key===" "&&document.activeElement!==$("flashCard")){e.preventDefault();$("flashCard").classList.toggle("flip")}
+  }
+  if(e.key==="f"||e.key==="F"){if(document.activeElement.tagName!=="INPUT"&&document.activeElement.tagName==="BODY")toggleFs()}
+});
+$("overlay").addEventListener("click",function(e){if(e.target===this){/* không đóng khi bấm nền để tránh lỡ tay khi đang chơi */}});
+
+/* ================== KHỞI TẠO ================== */
+renderSetGrid();renderTeamList();updateSoundBtn();
+</script>
+</body>
+</html>
