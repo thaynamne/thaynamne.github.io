@@ -144,8 +144,10 @@
   .quiz-col.mine .qlab { color: #bf360c; text-decoration: underline; }
   #bia { padding: 48px 0 0; }
   .cover-banner { position: relative; width: 100%; height: 100%; min-height: 0; }
-  .cover-img-wrap { position: absolute; inset: 0; }
+  .cover-img-wrap { position: absolute; inset: 0; overflow: hidden; }
   .cover-img, .cover-video { display: block; width: 100%; height: 100%; object-fit: cover; background: #fff; }
+  .cover-img { animation: coverZoom 14s ease-in-out infinite alternate; }
+  @keyframes coverZoom { from { transform: scale(1); } to { transform: scale(1.05); } }
   .cover-note { position: absolute; right: 14px; bottom: 12px; z-index: 2; font-size: clamp(12px, 2vw, 15px); line-height: 1.2; font-weight: 800; color: #0d47a1; background: rgba(255,255,255,.88); padding: 6px 14px; border-radius: 999px; white-space: nowrap; }
   .btn-music { flex: 0 0 auto; background: #c62828; color: #fff; font-size: clamp(16px, 3vw, 21px); line-height: 1.15; font-weight: 900; padding: 9px 22px; border-radius: 999px; border: 4px solid #7f0000; cursor: pointer; box-shadow: 0 5px 0 #7f0000; }
   .btn-music:active { transform: scale(.97); }
@@ -172,7 +174,7 @@
 <section class="slide" id="bia">
   <div class="cover-banner">
     <div class="cover-img-wrap">
-      <video class="cover-video" src="bia-bai-34.mp4" poster="bia-bai-34.png" autoplay muted loop playsinline preload="auto" aria-label="Bìa lớp học mở Toán: Bài 34 tiết 2 – Thực hành và trải nghiệm với các đơn vị mi-li-mét, gam, mi-li-lít, độ C – Thứ Tư, ngày 09 tháng 12 năm 2026 – GVCN Phạm Doãn Thành Nam, Lớp 3/1"></video>
+      <img class="cover-img" src="bia-bai-34.png" alt="Bìa lớp học mở Toán: Bài 34 tiết 2 – Thực hành và trải nghiệm với các đơn vị mi-li-mét, gam, mi-li-lít, độ C – Thứ Tư, ngày 09 tháng 12 năm 2026 – GVCN Phạm Doãn Thành Nam, Lớp 3/1">
     </div>
     <p class="cover-note">Cuộn xuống để xem clip khởi động nhé!</p>
     <audio id="bgMusic" loop preload="auto"></audio>
