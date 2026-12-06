@@ -78,6 +78,7 @@
   .btn-mark-done { background: #2e7d32; color: #fff; border-color: #1b5e20; }
   .station-banner { display: block; flex: 0 0 auto; width: 100%; height: clamp(170px, 22svh, 225px); object-fit: cover; object-position: 50% 46%; border-radius: 16px; border: 4px solid rgba(0,0,0,.15); }
   .station-img { display: block; flex: 0 1 auto; max-width: 100%; max-height: 15svh; width: auto; margin: 0 auto; border-radius: 16px; border: 4px solid rgba(0,0,0,.15); }
+  .station-video { display: block; flex: 0 0 auto; width: 100%; max-height: 30svh; aspect-ratio: 16/9; background: #000; border-radius: 16px; border: 4px solid rgba(0,0,0,.15); }
   .steps { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
   .steps li { background: #fff; border: 3px solid rgba(0,0,0,.2); border-radius: 999px; padding: 5px 11px; font-size: clamp(13px, 2.5vw, 18px); line-height: 1.15; font-weight: 800; }
   .photo-box { flex: 0 1 auto; background: #fff; border: 4px dashed #e65100; border-radius: 18px; padding: 8px; text-align: center; width: 100%; max-width: 720px; }
@@ -225,6 +226,7 @@
   <div class="inner card-slide st-nhiet">
     <img class="station-banner" src="banner-nhiet-do.png" alt="Banner Trạm Nhiệt độ">
     <div class="station-nav"><a class="btn-back-route" href="#di-chuyen">↩ Quay về sơ đồ</a><a class="btn-mark-done" href="#nhom">✓ Chấm hoàn thành</a></div>
+    <video class="station-video" src="clip-tram-nhiet-do.mp4" controls playsinline preload="metadata" aria-label="Clip hướng dẫn Trạm Nhiệt độ"></video>
     <h2>Trạm Nhiệt độ – Nối nhiệt kế với tranh</h2>
     <p class="hint">Chạm nhiệt kế → rồi chạm tranh đúng</p>
     <p class="progress" id="gameProgress">Đã nối 0/3 cặp</p>
@@ -249,6 +251,7 @@
   <div class="inner card-slide st-can">
     <img class="station-banner" src="banner-can.png" alt="Banner Trạm Cân">
     <div class="station-nav"><a class="btn-back-route" href="#di-chuyen">↩ Quay về sơ đồ</a><a class="btn-mark-done" href="#nhom">✓ Chấm hoàn thành</a></div>
+    <video class="station-video" src="clip-tram-can.mp4" controls playsinline preload="metadata" aria-label="Clip hướng dẫn Trạm Cân"></video>
     <h2>Trạm Cân – Cân đủ 1 kg</h2>
     <img class="station-img" src="can-minh-hoa.png" alt="Cân đĩa: một bên quả cân 1 kg, một bên combo đồ vật">
     <ul class="steps">
@@ -271,6 +274,7 @@
   <div class="inner card-slide st-dong">
     <img class="station-banner" src="banner-dong.png" alt="Banner Trạm Đong">
     <div class="station-nav"><a class="btn-back-route" href="#di-chuyen">↩ Quay về sơ đồ</a><a class="btn-mark-done" href="#nhom">✓ Chấm hoàn thành</a></div>
+    <video class="station-video" src="clip-tram-dong.mp4" controls playsinline preload="metadata" aria-label="Clip hướng dẫn Trạm Đong"></video>
     <h2>Trạm Đong – Đong đúng số mi-li-lít</h2>
     <img class="station-img" src="dong-minh-hoa.png" alt="Rót nước vào bình chia vạch">
     <div class="task-grid" id="dongTasks"></div>
