@@ -312,6 +312,7 @@
   <div class="inner card-slide">
     <h2>Chốt kiến thức</h2>
     <p class="quiz-progress" id="quizProgress">Đã đúng 0/3 câu</p>
+    <p><button class="btn" id="quizReset" type="button">↺ Làm lại</button></p>
     <div id="quizList" style="width:100%;display:flex;flex-direction:column;gap:8px"></div>
     <div class="quiz-chart-wrap">
       <h3>Kết quả chốt kiến thức của 6 nhóm</h3>
@@ -335,6 +336,7 @@
   <div class="inner card-slide">
     <h2>Kết thúc bài</h2>
     <div class="end-box">
+      <video src="clip-cuoi.mp4" controls preload="metadata" playsinline style="width:100%;border-radius:12px" aria-label="Clip cuối bài"></video>
       <p id="memorialPlaceholder"><b>Cuộn tới cuối trang sau buổi học để xem clip kỉ niệm của 6 nhóm ở đây.</b></p>
       <video id="memorialVideo" src="clip-ki-niem.mp4" controls preload="metadata" playsinline style="display:none;width:100%;border-radius:12px"></video>
       <p>Dặn dò: về nhà cùng bố mẹ tìm 3 đồ vật có ghi gam (g) hoặc mi-li-lít (ml) trên vỏ hộp, ghi vào vở nhé!</p>
@@ -803,17 +805,45 @@ function renderPick() {
     document.getElementById('di-chuyen').scrollIntoView({ behavior: 'smooth' });
   }));
 }
-/* ---- Chốt kiến thức: 3 câu hỏi, mỗi câu 3 đáp án ---- */
-const quiz = [
-  { q: 'Câu 1: 38°C là thời tiết thế nào?', answers: ['Lạnh buốt', 'Mát mẻ', 'Nóng nực'], right: 2 },
-  { q: 'Câu 2: 1 kg bằng bao nhiêu gam?', answers: ['100 g', '1000 g', '10 g'], right: 1 },
-  { q: 'Câu 3: 1 lít bằng bao nhiêu mi-li-lít?', answers: ['100 ml', '1000 ml', '10 ml'], right: 1 }
+/* ---- Chốt kiến thức: mỗi nhóm một bộ 3 câu hỏi, mỗi câu 3 đáp án ---- */
+const quizSets = [
+  [
+    { q: 'Câu 1: Nhiệt kế chỉ 5°C, trời thế nào?', answers: ['Lạnh', 'Nóng', 'Rất nóng'], right: 0 },
+    { q: 'Câu 2: 2 kg bằng bao nhiêu gam?', answers: ['200 g', '2000 g', '20 g'], right: 1 },
+    { q: 'Câu 3: Ca A có 300 ml, ca B có 200 ml. Cả hai ca có bao nhiêu mi-li-lít?', answers: ['400 ml', '500 ml', '600 ml'], right: 1 }
+  ],
+  [
+    { q: 'Câu 1: Nhiệt kế chỉ 32°C, trời thế nào?', answers: ['Lạnh', 'Mát lạnh', 'Nóng'], right: 2 },
+    { q: 'Câu 2: 4000 g bằng bao nhiêu ki-lô-gam?', answers: ['4 kg', '40 kg', '400 kg'], right: 0 },
+    { q: 'Câu 3: Bình có 1 lít nước, rót ra 300 ml. Bình còn bao nhiêu mi-li-lít?', answers: ['600 ml', '700 ml', '800 ml'], right: 1 }
+  ],
+  [
+    { q: 'Câu 1: Nhiệt kế chỉ 18°C, trời thế nào?', answers: ['Rất nóng', 'Mát', 'Tuyết rơi'], right: 1 },
+    { q: 'Câu 2: 1 kg 500 g bằng bao nhiêu gam?', answers: ['1050 g', '1500 g', '15000 g'], right: 1 },
+    { q: 'Câu 3: 250 ml cộng 250 ml bằng bao nhiêu mi-li-lít?', answers: ['400 ml', '450 ml', '500 ml'], right: 2 }
+  ],
+  [
+    { q: 'Câu 1: Nhiệt kế chỉ 0°C, nước có thể thế nào?', answers: ['Đóng băng', 'Sôi', 'Rất nóng'], right: 0 },
+    { q: 'Câu 2: 600 g cộng 400 g bằng bao nhiêu?', answers: ['100 g', '1 kg', '10 kg'], right: 1 },
+    { q: 'Câu 3: Ca có 800 ml nước, bớt đi 300 ml. Ca còn bao nhiêu mi-li-lít?', answers: ['500 ml', '400 ml', '1100 ml'], right: 0 }
+  ],
+  [
+    { q: 'Câu 1: Nhiệt kế chỉ 40°C, trời thế nào?', answers: ['Lạnh', 'Mát', 'Rất nóng'], right: 2 },
+    { q: 'Câu 2: 5 kg bằng bao nhiêu gam?', answers: ['500 g', '5000 g', '50 g'], right: 1 },
+    { q: 'Câu 3: Ba ca, mỗi ca có 200 ml nước. Cả ba ca có bao nhiêu mi-li-lít?', answers: ['400 ml', '500 ml', '600 ml'], right: 2 }
+  ],
+  [
+    { q: 'Câu 1: Nhiệt kế chỉ 25°C, trời thế nào?', answers: ['Ấm áp', 'Đóng băng', 'Tuyết rơi'], right: 0 },
+    { q: 'Câu 2: 2000 g bằng bao nhiêu ki-lô-gam?', answers: ['2 kg', '20 kg', '200 kg'], right: 0 },
+    { q: 'Câu 3: 1 lít bằng bao nhiêu mi-li-lít?', answers: ['100 ml', '1000 ml', '10 ml'], right: 1 }
+  ]
 ];
 const quizList = document.getElementById('quizList');
 const quizProgress = document.getElementById('quizProgress');
 function renderQuiz() {
+  const quiz = quizSets[currentGroup] || quizSets[0];
   const quizRight = quizScoreOf(currentGroup);
-  quizProgress.textContent = `Đã đúng ${quizRight}/3 câu`;
+  quizProgress.textContent = `Nhóm ${groups[currentGroup].n} – Đã đúng ${quizRight}/3 câu`;
   quizList.innerHTML = quiz.map((item, qi) => {
     const done = !!store[`quiz-${currentGroup}-${qi}`];
     return `<div class="quiz-q"><h3>${item.q}</h3><div class="quiz-answers">${item.answers.map((a, ai) =>
@@ -836,6 +866,13 @@ function renderQuiz() {
   }));
 }
 renderQuiz();
+document.getElementById('quizReset').addEventListener('click', () => {
+  [0,1,2].forEach(qi => { delete store[`quiz-${currentGroup}-${qi}`]; });
+  saveStore();
+  renderQuiz();
+  updateResults();
+  sendResult();
+});
 
 renderPick(); renderRoute(); renderGroupPage(); renderDongTasks(); updateResults();
 </script>
