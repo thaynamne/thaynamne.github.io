@@ -23,7 +23,7 @@
   #nhiet-do .thermo { width: 24px; height: 46px; }
   #nhiet-do .feedback { min-height: 20px; }
   #nhiet-do .photo-box { padding: 0; }
-  #nhiet-do .station-video { max-height: 17svh; }
+  #nhiet-do .station-video { height: 17svh; }
   #nhiet-do .photo-preview { max-height: 7svh; }
   h1 { font-size: clamp(24px, 4.5vw, 40px); font-weight: 900; color: #0d47a1; text-align: center; }
   h2 { font-size: clamp(22px, 4vw, 32px); font-weight: 900; color: #0d47a1; text-align: center; text-transform: uppercase; }
@@ -77,9 +77,9 @@
   .station-nav a { flex: 1; max-width: 340px; text-align: center; text-decoration: none; font-weight: 900; font-size: clamp(15px, 2.8vw, 19px); line-height: 1.15; padding: 8px 10px; border-radius: 999px; border: 3px solid; }
   .btn-back-route { background: #fff; color: #0d47a1; border-color: #0d47a1; }
   .btn-mark-done { background: #2e7d32; color: #fff; border-color: #1b5e20; }
-  .station-banner { display: block; flex: 0 0 auto; width: 100%; height: clamp(110px, 15svh, 160px); object-fit: cover; object-position: 50% 46%; border-radius: 16px; border: 4px solid rgba(0,0,0,.15); }
+  .station-banner { display: block; flex: 0 0 auto; width: 100%; height: clamp(110px, 15svh, 160px); object-fit: contain; border-radius: 16px; border: 4px solid rgba(0,0,0,.15); }
   .station-img { display: block; flex: 0 1 auto; max-width: 100%; max-height: 11svh; width: auto; margin: 0 auto; border-radius: 16px; border: 4px solid rgba(0,0,0,.15); }
-  .station-video { display: block; flex: 0 0 auto; width: 100%; max-height: 19svh; aspect-ratio: 16/9; background: #000; border-radius: 16px; border: 4px solid rgba(0,0,0,.15); }
+  .station-video { display: block; flex: 0 0 auto; width: auto; max-width: 100%; height: 22svh; max-height: 240px; aspect-ratio: 16/9; object-fit: contain; margin: 0 auto; background: #000; border-radius: 16px; border: 4px solid rgba(0,0,0,.15); }
   .steps { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
   .steps li { background: #fff; border: 3px solid rgba(0,0,0,.2); border-radius: 999px; padding: 5px 11px; font-size: clamp(13px, 2.5vw, 18px); line-height: 1.15; font-weight: 800; }
   .photo-box { position: absolute; right: 12px; bottom: 12px; z-index: 20; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; background: transparent; border: none; padding: 0; width: auto; }
@@ -91,17 +91,17 @@
   .btn-drive { flex: 0 0 auto; width: 54px; height: 54px; border-radius: 50%; background: #1565c0; display: flex; align-items: center; justify-content: center; text-decoration: none; border: 4px solid #0d47a1; box-shadow: 0 4px 0 #0d47a1; } .btn-drive svg { width: 28px; height: 28px; display: block; }
   .photo-preview { display: none; max-width: 110px; max-height: 64px; margin: 0; border-radius: 10px; border: 3px solid #2e7d32; }
   .photo-status { font-size: 12px; line-height: 1.2; font-weight: 900; color: #2e7d32; background: rgba(255,255,255,.92); border-radius: 999px; padding: 2px 8px; margin: 0; min-height: 0; } .photo-status:empty { display: none; }
-  .chart { display: flex; align-items: flex-end; gap: 10px; height: 26svh; min-height: 150px; width: 100%; padding: 8px 6px 0; border-bottom: 4px solid #0d47a1; }
+  .chart { display: flex; align-items: flex-end; gap: 10px; height: 14svh; min-height: 90px; width: 100%; padding: 8px 6px 0; border-bottom: 4px solid #0d47a1; }
   .col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
   .col .bar2 { width: 72%; border: 3px solid rgba(0,0,0,.35); border-bottom: none; border-radius: 10px 10px 0 0; min-height: 5px; transition: height .4s; }
   .stack-bar { width: 72%; display: flex; flex-direction: column-reverse; border: 3px solid rgba(0,0,0,.35); border-bottom: none; border-radius: 10px 10px 0 0; overflow: hidden; min-height: 5px; background: #eceff1; transition: height .4s; }
   .stack-seg { width: 100%; min-height: 0; border-top: 1px solid rgba(255,255,255,.65); }
-  .col .val { font-weight: 900; font-size: clamp(16px, 3vw, 22px); }
-  .col .lab { font-weight: 900; margin-top: 6px; font-size: clamp(14px, 2.6vw, 18px); }
-  .chart-legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
-  .legend-group { background: #fff; border: 2px solid #b0bec5; border-radius: 12px; padding: 6px; text-align: left; }
-  .legend-group h3 { font-size: 14px; text-align: center; color: #0d47a1; margin-bottom: 4px; }
-  .legend-member { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; line-height: 1.25; }
+  .col .val { font-weight: 900; font-size: clamp(14px, 2.6vw, 19px); }
+  .col .lab { font-weight: 900; margin-top: 3px; font-size: clamp(12px, 2.2vw, 16px); }
+  .chart-legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
+  .legend-group { background: #fff; border: 2px solid #b0bec5; border-radius: 12px; padding: 3px 6px; text-align: left; }
+  .legend-group h3 { font-size: 13px; text-align: center; color: #0d47a1; margin-bottom: 3px; }
+  .legend-member { display: flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; line-height: 1.15; }
   .legend-chip { width: 13px; height: 13px; flex: 0 0 auto; border-radius: 3px; border: 1px solid rgba(0,0,0,.3); }
   .bonus-box { display: inline-flex; align-items: center; gap: 4px; font-weight: 900; background: #fff8e1; border: 2px solid #ffb300; border-radius: 999px; padding: 2px 6px; }
   .bonus-btn { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #e65100; background: #fff; color: #bf360c; font-size: 18px; font-weight: 900; line-height: 1; cursor: pointer; }
@@ -124,7 +124,10 @@
   .group-done { text-align: center; font-size: clamp(19px, 3.4vw, 25px); line-height: 1.2; font-weight: 900; color: #2e7d32; min-height: 0; }
   .bar { height: 20px; background: #eceff1; border-radius: 999px; overflow: hidden; border: 2px solid #b0bec5; }
   .bar i { display: block; height: 100%; background: #43a047; width: 0; transition: width .3s; }
-  .result-row { display: grid; grid-template-columns: 82px 1fr 150px; gap: 8px; align-items: center; margin-bottom: 6px; font-size: 16px; font-weight: 900; width: 100%; }
+  .result-row { display: grid; grid-template-columns: 64px 1fr 190px; gap: 6px; align-items: center; margin-bottom: 2px; font-size: 12.5px; font-weight: 900; width: 100%; }
+  #ket-qua h2 { font-size: clamp(20px, 3.4vw, 26px); }
+  #ket-qua .inner { gap: 5px; }
+  #ket-qua .card-slide { padding: 10px; }
   .note { text-align: center; font-size: 15px; color: #546e7a; font-weight: 600; }
   .end-box { background: #fff8e1; border: 4px solid #ffb300; border-radius: 16px; padding: 22px; text-align: center; font-size: clamp(18px, 3.2vw, 24px); line-height: 1.6; }
   .quiz-progress { text-align: center; font-size: clamp(16px, 2.8vw, 20px); line-height: 1.15; font-weight: 900; color: #0d47a1; }
@@ -148,8 +151,11 @@
   .cover-banner { position: relative; width: 100%; height: 100%; min-height: 0; }
   .cover-img-wrap { position: absolute; inset: 0; overflow: hidden; }
   .cover-img, .cover-video { display: block; width: 100%; height: 100%; object-fit: cover; background: #fff; }
-  .cover-img { object-position: 50% 82%; animation: coverZoom 14s ease-in-out infinite alternate; }
-  @keyframes coverZoom { from { transform: scale(1); } to { transform: scale(1.02); } }
+  .cover-img { object-fit: contain; object-position: 50% 50%; background: linear-gradient(100deg, #1d6fe0 0%, #7b5fd6 45%, #e87bb0 75%, #f6c453 100%); animation: coverZoom 16s ease-in-out infinite alternate; }
+  @keyframes coverZoom { from { transform: scale(1); } to { transform: scale(1.01); } }
+  .snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 3; }
+  .snow i { position: absolute; top: -14px; display: block; background: #fff; border-radius: 50%; opacity: .95; box-shadow: 0 0 6px rgba(255,255,255,.9); animation: snowFall linear infinite; }
+  @keyframes snowFall { to { transform: translateY(112svh) translateX(-24px); } }
   .cover-note { position: absolute; right: 14px; bottom: 12px; z-index: 2; font-size: clamp(12px, 2vw, 15px); line-height: 1.2; font-weight: 800; color: #0d47a1; background: rgba(255,255,255,.88); padding: 6px 14px; border-radius: 999px; white-space: nowrap; }
   .btn-music { flex: 0 0 auto; background: #c62828; color: #fff; font-size: clamp(16px, 3vw, 21px); line-height: 1.15; font-weight: 900; padding: 9px 22px; border-radius: 999px; border: 4px solid #7f0000; cursor: pointer; box-shadow: 0 5px 0 #7f0000; }
   .btn-music:active { transform: scale(.97); }
@@ -178,6 +184,7 @@
     <div class="cover-img-wrap">
       <img class="cover-img" src="bia-bai-34.png" alt="Bìa lớp học mở Toán: Bài 34 tiết 2 – Thực hành và trải nghiệm với các đơn vị mi-li-mét, gam, mi-li-lít, độ C – Thứ Tư, ngày 09 tháng 12 năm 2026 – GVCN Phạm Doãn Thành Nam, Lớp 3/1">
     </div>
+    <div class="snow" id="snow" aria-hidden="true"></div>
     <p class="cover-note">Cuộn xuống để xem clip khởi động nhé!</p>
     <audio id="bgMusic" loop preload="auto"></audio>
   </div>
@@ -348,6 +355,23 @@
 </section>
 
 <script>
+/* Hiệu ứng tuyết rơi trên bìa */
+(function () {
+  var snow = document.getElementById('snow');
+  if (!snow) return;
+  for (var i = 0; i < 36; i++) {
+    var f = document.createElement('i');
+    var size = 4 + Math.random() * 7;
+    f.style.left = (Math.random() * 100) + '%';
+    f.style.width = size + 'px';
+    f.style.height = size + 'px';
+    f.style.opacity = (0.55 + Math.random() * 0.45).toFixed(2);
+    f.style.animationDuration = (7 + Math.random() * 8) + 's';
+    f.style.animationDelay = (-Math.random() * 12) + 's';
+    snow.appendChild(f);
+  }
+})();
+
 const video = document.getElementById('clipVideo');
 const overlay = document.getElementById('playOverlay');
 overlay.addEventListener('click', () => { video.play(); });
