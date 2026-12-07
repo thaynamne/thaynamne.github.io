@@ -152,6 +152,7 @@
   .cover-img-wrap { position: absolute; inset: 0; overflow: hidden; }
   .cover-img, .cover-video { display: block; width: 100%; height: 100%; object-fit: cover; background: #fff; }
   .cover-img { object-fit: contain; object-position: 50% 50%; background: linear-gradient(100deg, #1d6fe0 0%, #7b5fd6 45%, #e87bb0 75%, #f6c453 100%); animation: coverZoom 16s ease-in-out infinite alternate; }
+  .cover-video { object-fit: contain; object-position: 50% 50%; background: linear-gradient(100deg, #1d6fe0 0%, #7b5fd6 45%, #e87bb0 75%, #f6c453 100%); }
   @keyframes coverZoom { from { transform: scale(1); } to { transform: scale(1.01); } }
   .snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 3; }
   .snow i { position: absolute; top: -14px; display: block; background: #fff; border-radius: 50%; opacity: .95; box-shadow: 0 0 6px rgba(255,255,255,.9); animation: snowFall linear infinite; }
@@ -182,7 +183,7 @@
 <section class="slide" id="bia">
   <div class="cover-banner">
     <div class="cover-img-wrap">
-      <img class="cover-img" src="bia-bai-34.png" alt="Bìa lớp học mở Toán: Bài 34 tiết 2 – Thực hành và trải nghiệm với các đơn vị mi-li-mét, gam, mi-li-lít, độ C – Thứ Tư, ngày 09 tháng 12 năm 2026 – GVCN Phạm Doãn Thành Nam, Lớp 3/1">
+      <video class="cover-video" src="bia-dong.mp4" poster="bia-bai-34.png" autoplay muted loop playsinline preload="auto" aria-label="Bìa động lớp học mở Toán: Bài 34 tiết 2 – Thực hành và trải nghiệm với các đơn vị mi-li-mét, gam, mi-li-lít, độ C – Thứ Tư, ngày 09 tháng 12 năm 2026 – GVCN Phạm Doãn Thành Nam, Lớp 3/1"></video>
     </div>
     <div class="snow" id="snow" aria-hidden="true"></div>
     <p class="cover-note">Cuộn xuống để xem clip khởi động nhé!</p>
