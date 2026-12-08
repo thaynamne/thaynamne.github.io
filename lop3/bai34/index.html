@@ -514,6 +514,7 @@ function groupPayload(gi) {
     photoCount: store[`pc-${gi}`] || 0,
     members: members,
     quizScore: quizScoreOf(gi),
+    quizFinishedAt: quizScoreOf(gi) === 3 ? (store[`quizFinishedAt-${gi}`] || '') : '',
     finishedAt: store[`finished-${gi}`] ? (store[`finishedAt-${gi}`] || '') : ''
   };
 }
@@ -769,13 +770,33 @@ function renderChart(data) {
   document.getElementById('results').innerHTML = sorted.map((d, rank) =>
     `<div class="result-row"><span>${rank + 1}. Nhóm ${d.group}</span><div class="bar"><i style="width:${d.totalScore/MAX_GROUP_SCORE*100}%"></i></div><span>${d.doneMembers}/5 bạn · ${d.totalScore} điểm · 🌡 ${d.tempScore}/3 · ⚖ ${d.canOk?'đạt':'chưa'} · 💧 ${d.dongMl} ml · 📷 ${d.photoCount}${d.finishedAt ? ` · 🏁 ${formatFinishedAt(d.finishedAt)}` : ''}</span></div>`).join('');
 }
+function parseUpdatedAt(text) {
+  const m = String(text || '').match(/(\d{2})\/(\d{2})\/(\d{4}) (\d{2}):(\d{2}):(\d{2})/);
+  if (!m) return null;
+  const t = new Date(+m[3], +m[2] - 1, +m[1], +m[4], +m[5], +m[6]).getTime();
+  return isNaN(t) ? null : t;
+}
 function renderQuizChart(data) {
   const byGroup = {};
   (Array.isArray(data) ? data : []).map(normalizeGroupData).forEach(d => { byGroup[d.group] = d; });
-  document.getElementById('quizChart').innerHTML = groups.map((g, gi) => {
-    const score = byGroup[g.n] ? byGroup[g.n].quizScore : 0;
-    return `<div class="quiz-col ${gi===currentGroup?'mine':''}"><span class="qval">${score}/3</span><div class="qbar" style="height:${Math.max(3, score / 3 * 100)}%;background:${memberColors[gi]}"></div><span class="qlab">Nhóm ${g.n}</span></div>`;
-  }).join('');
+  const rows = groups.map((g, gi) => {
+    const d = byGroup[g.n];
+    const score = d ? d.quizScore : 0;
+    let doneTime = null;
+    if (score === 3 && d) {
+      const t = d.quizFinishedAt ? Date.parse(d.quizFinishedAt) : NaN;
+      doneTime = isNaN(t) ? parseUpdatedAt(d.updatedAt) : t;
+    }
+    return { gi: gi, n: g.n, score: score, doneTime: doneTime };
+  }).sort((a, b) => {
+    if (a.doneTime !== null && b.doneTime !== null) return a.doneTime - b.doneTime || a.n - b.n;
+    if (a.doneTime !== null) return -1;
+    if (b.doneTime !== null) return 1;
+    return b.score - a.score || a.n - b.n;
+  });
+  document.getElementById('quizChart').innerHTML = rows.map((r, rank) =>
+    `<div class="quiz-col ${r.gi===currentGroup?'mine':''}"><span class="qval">${r.score}/3</span><div class="qbar" style="height:${Math.max(3, r.score / 3 * 100)}%;background:${memberColors[r.gi]}"></div><span class="qlab">${rank + 1}. Nhóm ${r.n}</span></div>`
+  ).join('');
 }
 function localSummary() { return groups.map((g, gi) => groupPayload(gi)); }
 function loadSummary() {
@@ -903,6 +924,9 @@ function renderQuiz() {
     const fb = document.getElementById(`quizFb-${qi}`);
     if (ai === quiz[qi].right) {
       store[`quiz-${currentGroup}-${qi}`] = true;
+      if (quizScoreOf(currentGroup) === 3 && !store[`quizFinishedAt-${currentGroup}`]) {
+        store[`quizFinishedAt-${currentGroup}`] = new Date().toISOString();
+      }
       saveStore();
       renderQuiz();
       updateResults();
@@ -917,6 +941,7 @@ function renderQuiz() {
 renderQuiz();
 document.getElementById('quizReset').addEventListener('click', () => {
   [0,1,2].forEach(qi => { delete store[`quiz-${currentGroup}-${qi}`]; });
+  delete store[`quizFinishedAt-${currentGroup}`];
   saveStore();
   renderQuiz();
   updateResults();
