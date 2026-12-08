@@ -160,6 +160,9 @@
   .cover-note { position: absolute; right: 14px; bottom: 12px; z-index: 2; font-size: clamp(12px, 2vw, 15px); line-height: 1.2; font-weight: 800; color: #0d47a1; background: rgba(255,255,255,.88); padding: 6px 14px; border-radius: 999px; white-space: nowrap; }
   .btn-music { flex: 0 0 auto; background: #c62828; color: #fff; font-size: clamp(16px, 3vw, 21px); line-height: 1.15; font-weight: 900; padding: 9px 22px; border-radius: 999px; border: 4px solid #7f0000; cursor: pointer; box-shadow: 0 5px 0 #7f0000; }
   .btn-music:active { transform: scale(.97); }
+  .btn-music-toggle { position: fixed; left: 12px; bottom: 12px; z-index: 50; background: rgba(255,255,255,.95); color: #0d47a1; border: 3px solid #0d47a1; border-radius: 999px; font-size: clamp(16px, 3vw, 20px); line-height: 1.2; font-weight: 900; padding: 10px 18px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,.3); }
+  .btn-music-toggle:active { transform: scale(.96); }
+  .btn-music-toggle.off { background: #eceff1; color: #546e7a; border-color: #546e7a; }
   .music-credit { flex: 0 0 auto; font-size: 11px; line-height: 1.2; font-weight: 600; color: #90a4ae; }
   @media (max-height: 620px) {
     .station-banner { height: 150px; } #nhiet-do .station-banner { height: 120px; } #can .station-banner { height: 185px; }
@@ -179,6 +182,7 @@
   <a href="#nhiet-do">Nhiệt độ</a><a href="#can">Cân</a><a href="#dong">Đong</a>
   <a href="#nhom">Nhóm em</a><a href="#chot-kien-thuc">Chốt kiến thức</a><a href="#ket-qua">Kết quả</a><a href="#ket-thuc">Kết thúc</a>
 </nav>
+<button id="btnMusic" class="btn-music-toggle" type="button" aria-pressed="false" aria-label="Tắt nhạc nền">🔊 Tắt nhạc</button>
 
 <section class="slide" id="bia">
   <div class="cover-banner">
@@ -393,6 +397,24 @@ const slideMusic = {
 const bgMusic = document.getElementById('bgMusic');
 const BG_VOLUME = 0.35;
 let musicUnlocked = false;
+let musicMuted = false;
+const btnMusic = document.getElementById('btnMusic');
+function updateMusicBtn() {
+  btnMusic.textContent = musicMuted ? '🔇 Bật nhạc' : '🔊 Tắt nhạc';
+  btnMusic.setAttribute('aria-pressed', String(musicMuted));
+  btnMusic.setAttribute('aria-label', musicMuted ? 'Bật nhạc nền' : 'Tắt nhạc nền');
+  btnMusic.classList.toggle('off', musicMuted);
+}
+btnMusic.addEventListener('click', () => {
+  musicMuted = !musicMuted;
+  if (musicMuted) {
+    if (!bgMusic.paused) bgMusic.pause();
+  } else {
+    musicUnlocked = true;
+    playBgMusic();
+  }
+  updateMusicBtn();
+});
 let currentSlideId = 'bia';
 let fadeTimer = null;
 function fadeMusicTo(target, done) {
@@ -409,7 +431,7 @@ function fadeMusicTo(target, done) {
   }, 40);
 }
 function playBgMusic() {
-  if (!musicUnlocked || !bgMusic.paused) return;
+  if (!musicUnlocked || musicMuted || !bgMusic.paused) return;
   const playPromise = bgMusic.play();
   if (playPromise) playPromise.catch(() => {});
 }
