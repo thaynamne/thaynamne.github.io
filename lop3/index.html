@@ -38,6 +38,12 @@ rc.style.background='linear-gradient(135deg,#7c4dbd,#2f7de4)';
 rc.innerHTML='<div class="gb">📖 TIẾNG VIỆT 3 · ĐỌC THÀNH TIẾNG</div><h2>Ôn tập đọc thành tiếng</h2><p>10 bài · Mở sách đọc, tự kiểm tra, trả lời câu hỏi, lưu tiến độ trên máy →</p>';
 hero.after(rc);
 var last=rc;
+  var onThi=document.createElement('a');
+  onThi.className='game-card';
+  onThi.href='on-thi/';
+  onThi.innerHTML='<div class="gb">🏆 ÔN THI · LỚP 3</div><h2>Ôn thi</h2><p>Khu ôn thi riêng, tách khỏi bài học 35 tuần →</p>';
+  last.after(onThi);
+  last=onThi;
   cards.forEach(function(c){
     var a=document.createElement('a');
     a.className='game-card art';
