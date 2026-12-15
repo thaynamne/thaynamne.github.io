@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nối bài toán với biểu thức — Ôn thi lớp 3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#fff6e5;color:#263238}
+main{max-width:760px;margin:0 auto;padding:16px 14px 36px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.back{font-weight:800;text-decoration:none;color:#263238;background:#fff;border:2px solid #e5d3ae;border-radius:999px;padding:9px 14px}
+#progressText{font-weight:900;font-size:18px}.bar{height:14px;background:#eadfc8;border-radius:999px;overflow:hidden;margin:12px 0 18px}
+#barFill{height:100%;background:#43a047;width:0;transition:width .25s}
+h1{font-size:26px;margin:4px 0 14px;line-height:1.25}
+button{font:inherit;cursor:pointer}
+.problem{width:100%;text-align:left;background:#fff;border:3px solid #90caf9;border-radius:22px;padding:20px;font-size:21px;line-height:1.55;font-weight:700;min-height:112px}
+.problem.selected{border-color:#1565c0;background:#e3f2fd;box-shadow:0 0 0 4px #bbdefb}
+.ask{font-size:19px;font-weight:850;margin:20px 0 10px;line-height:1.4}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{min-height:72px;background:#fff;border:3px solid #d7c39a;border-radius:18px;padding:12px 8px;font-size:22px;font-weight:850}
+.opt:active{transform:translateY(2px)}.opt.wrong{border-color:#c62828;background:#ffebee;color:#8e0000}
+.opt.right{border-color:#2e7d32;background:#e8f5e9}.opt:disabled{opacity:.75;cursor:default}
+#feedback{min-height:58px;font-size:19px;font-weight:800;line-height:1.45;margin:16px 2px 8px}
+#feedback.ok{color:#1b5e20}#feedback.no{color:#b71c1c}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.secondary,.primary{min-height:58px;border-radius:16px;padding:12px 20px;font-size:19px;font-weight:900}
+.secondary{background:#fff;border:3px solid #f2b705}.primary{background:#1565c0;color:#fff;border:3px solid #1565c0}
+[hidden]{display:none!important}.calc{font-size:24px;font-weight:900;background:#fff;border-radius:18px;padding:18px;line-height:1.6;border:3px solid #a5d6a7}
+.summary{background:#fff;border-radius:24px;padding:24px;font-size:20px;line-height:1.7;font-weight:700}
+@media(max-width:430px){main{padding-top:10px}.grid{grid-template-columns:1fr;gap:9px}.opt{min-height:58px;padding:8px}.problem{font-size:19px;padding:15px;min-height:0;line-height:1.45}h1{font-size:23px;margin-bottom:10px}.ask{margin:14px 0 8px;font-size:18px}.bar{margin:9px 0 12px}#feedback{font-size:18px;margin-top:12px}}
+</style></head><body><main>
+<div class="top"><a class="back" href="../">← Ôn thi</a><div id="progressText"></div></div>
+<div class="bar"><div id="barFill"></div></div>
+<div id="app"></div>
+</main><script>
+const DATA=[
+{"t": "Bạn An có 18 viên kẹo, An đã cho em gái 6 viên kẹo. Số kẹo còn lại được chia đều vào 3 túi nhỏ. Mỗi túi có bao nhiêu viên kẹo?", "a": 18, "b": 6, "c": 3, "u": "viên"},
+{"t": "Bạn Vy có 20 quyển vở, Vy đã tặng các bạn 8 quyển. Số vở còn lại được xếp đều vào 4 ngăn tủ. Mỗi ngăn có bao nhiêu quyển vở?", "a": 20, "b": 8, "c": 4, "u": "quyển"},
+{"t": "Bạn Kim có 25 bông hoa, Kim đã tặng mẹ 10 bông hoa. Số hoa còn lại được cắm đều vào 5 lọ hoa. Mỗi lọ có bao nhiêu bông hoa?", "a": 25, "b": 10, "c": 5, "u": "bông"},
+{"t": "Bạn Huy có 24 viên bi, Huy đã cho các bạn 9 viên bi. Số bi còn lại được chia đều vào 3 hộp nhỏ. Mỗi hộp có bao nhiêu viên bi?", "a": 24, "b": 9, "c": 3, "u": "viên"},
+{"t": "Bạn Khánh có 36 chiếc bút chì, Khánh đã lấy ra dùng 16 chiếc. Số bút còn lại được chia đều vào 5 hộp nhỏ. Mỗi hộp có bao nhiêu chiếc bút?", "a": 36, "b": 16, "c": 5, "u": "chiếc"},
+{"t": "Cửa hàng gần nhà bạn Châu có 78 kg gạo, buổi sáng đã bán 18 kg. Số gạo còn lại được chia đều vào 3 bao. Mỗi bao có bao nhiêu ki-lô-gam gạo?", "a": 78, "b": 18, "c": 3, "u": "kg"},
+{"t": "Bạn Tiên thấy một cửa hàng có 96 kg đường, buổi sáng đã bán 36 kg. Số đường còn lại được chia đều vào 4 bao. Mỗi bao có bao nhiêu ki-lô-gam đường?", "a": 96, "b": 36, "c": 4, "u": "kg"},
+{"t": "Trang trại bạn Kiên tham quan thu hoạch được 72 kg cam, đã bán 24 kg. Số cam còn lại được xếp đều vào 3 thùng. Mỗi thùng có bao nhiêu ki-lô-gam cam?", "a": 72, "b": 24, "c": 3, "u": "kg"},
+{"t": "Cửa hàng gần nhà bạn Thư có 90 kg khoai tây, buổi sáng đã bán 30 kg. Số khoai tây còn lại được chia đều vào 5 bao. Mỗi bao có bao nhiêu ki-lô-gam khoai tây?", "a": 90, "b": 30, "c": 5, "u": "kg"},
+{"t": "Bạn Sơn thấy một cửa hàng có 64 lít dầu ăn, đã bán được 16 lít. Số dầu còn lại được rót đều vào 4 can. Mỗi can có bao nhiêu lít dầu ăn?", "a": 64, "b": 16, "c": 4, "u": "lít"},
+{"t": "Thư viện bạn Quân hay đến có 100 quyển truyện, đã cho học sinh mượn 40 quyển. Số truyện còn lại được xếp đều vào 5 ngăn tủ. Mỗi ngăn có bao nhiêu quyển truyện?", "a": 100, "b": 40, "c": 5, "u": "quyển"},
+{"t": "Cửa hàng gần nhà bạn Chi có 87 kg táo, đã bán được 27 kg. Số táo còn lại được chia đều vào 3 thùng. Mỗi thùng có bao nhiêu ki-lô-gam táo?", "a": 87, "b": 27, "c": 3, "u": "kg"},
+{"t": "Bạn Thảo thấy một cửa hàng có 84 kg ngô, đã bán được 24 kg. Số ngô còn lại được chia đều vào 6 bao. Mỗi bao có bao nhiêu ki-lô-gam ngô?", "a": 84, "b": 24, "c": 6, "u": "kg"},
+{"t": "Cửa hàng gần nhà bạn Lâm có 75 kg đậu xanh, đã bán được 15 kg. Số đậu xanh còn lại được chia đều vào 3 túi. Mỗi túi có bao nhiêu ki-lô-gam đậu xanh?", "a": 75, "b": 15, "c": 3, "u": "kg"},
+{"t": "Bạn Hạnh thấy một cửa hàng có 92 kg bột mì, buổi sáng đã bán 32 kg. Số bột mì còn lại được chia đều vào 4 bao. Mỗi bao có bao nhiêu ki-lô-gam bột mì?", "a": 92, "b": 32, "c": 4, "u": "kg"},
+{"t": "Cửa hàng gần nhà bạn Hào có 95 m vải, buổi sáng đã bán 35 m. Số vải còn lại được cắt đều thành 4 tấm bằng nhau. Mỗi tấm có bao nhiêu mét vải?", "a": 95, "b": 35, "c": 4, "u": "m"},
+{"t": "Tiệm bánh bạn Bảo hay ghé làm được 91 cái bánh, buổi sáng đã bán 21 cái. Số bánh còn lại được xếp đều vào 7 hộp. Mỗi hộp có bao nhiêu cái bánh?", "a": 91, "b": 21, "c": 7, "u": "cái"},
+{"t": "Trang trại bạn Thanh tham quan thu được 86 quả trứng, đã bán đi 14 quả. Số trứng còn lại được xếp đều vào 8 khay. Mỗi khay có bao nhiêu quả trứng?", "a": 86, "b": 14, "c": 8, "u": "quả"}];
+const KEY="on-thi-noi-bieu-thuc-v2-18-bai";
+let s;
+try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!s||typeof s.i!=="number"||s.i<0||s.i>DATA.length) s={i:0,phase:"expr",mistakes:0,hints:0,hintLevel:0,selected:false,wrong:[],feedback:""};
+const app=document.getElementById("app");
+function save(){localStorage.setItem(KEY,JSON.stringify(s))}
+function expr(q){return `(${q.a} – ${q.b}) : ${q.c}`}
+function placed(correct,wrongs,pos){const r=wrongs.slice();r.splice(pos,0,correct);return r}
+function exprOptions(q,i){return placed(expr(q),[`${q.a} – ${q.b} : ${q.c}`,`(${q.a} – ${q.b}) × ${q.c}`,`(${q.a} + ${q.b}) : ${q.c}`],[1,3,0,2,2,0,3,1][i%8])}
+function valueOptions(q,i){const v=(q.a-q.b)/q.c;const w=[q.a-q.b,v+4,v+2,v+6].filter((x,j,a)=>x!==v&&a.indexOf(x)===j).slice(0,2).map(String);return placed(String(v),w,[1,2,0,1,0,2][i%6])}
+function esc(x){return x.replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]))}
+function render(){
+ save();
+ const done=Math.min(s.i,DATA.length);
+ document.getElementById("progressText").textContent=s.i>=DATA.length?`${DATA.length}/${DATA.length}`:`Bài ${s.i+1}/${DATA.length}`;
+ document.getElementById("barFill").style.width=(done/DATA.length*100)+"%";
+ if(s.i>=DATA.length){
+  app.innerHTML=`<h1>🎉 Em đã làm xong!</h1><div class="summary">Em đã nối và tính đúng <b>${DATA.length}/${DATA.length} bài toán</b>.<br>Số lần chọn chưa đúng: <b>${s.mistakes}</b><br>Số lần dùng gợi ý: <b>${s.hints}</b></div>
+  <div class="actions"><button class="primary" id="again">Làm lại từ đầu</button><a class="back" href="../">Về mục Ôn thi</a></div>`;
+  document.getElementById("again").onclick=()=>{s={i:0,phase:"expr",mistakes:0,hints:0,hintLevel:0,selected:false,wrong:[],feedback:""};render()};
+  return;
+ }
+ const q=DATA[s.i], v=(q.a-q.b)/q.c;
+ let body="";
+ if(s.phase==="expr"){
+  body=`<p class="ask">1. Chạm vào bài toán, rồi chạm biểu thức đúng để nối.</p><div class="grid">`+
+   exprOptions(q,s.i).map(o=>`<button class="opt ${s.wrong.includes(o)?"wrong":""}" data-opt="${esc(o)}" ${s.wrong.includes(o)?"disabled":""}>${esc(o)}</button>`).join("")+`</div>`;
+ }else if(s.phase==="value"){
+  body=`<div class="calc">${expr(q)} = ?</div><p class="ask">2. Giá trị của biểu thức là bao nhiêu?</p><div class="grid">`+
+   valueOptions(q,s.i).map(o=>`<button class="opt ${s.wrong.includes(o)?"wrong":""}" data-opt="${o}" ${s.wrong.includes(o)?"disabled":""}>${o} ${q.u}</button>`).join("")+`</div>`;
+ }else{
+  body=`<div class="calc">${expr(q)}<br>= ${q.a-q.b} : ${q.c}<br>= ${v} ${q.u}</div>`;
+ }
+ app.innerHTML=`<h1>Nối bài toán với biểu thức</h1>
+ <button class="problem ${s.selected?"selected":""}" id="problem" aria-pressed="${s.selected}">${esc(q.t)}</button>
+ ${body}<div id="feedback" class="${s.feedbackKind||""}" role="status">${esc(s.feedback||"")}</div>
+ <div class="actions">${s.phase!=="done"?'<button class="secondary" id="hint">💡 Gợi ý</button>':""}
+ ${s.phase==="done"?`<button class="primary" id="next">${s.i===DATA.length-1?"Xem kết quả":"Bài tiếp theo"} →</button>`:""}</div>`;
+ document.getElementById("problem").onclick=()=>{s.selected=true;if(s.phase==="expr"){s.feedback="Đã chọn bài toán. Em chạm biểu thức đúng nhé!";s.feedbackKind="";}render()};
+ document.querySelectorAll("[data-opt]").forEach(btn=>btn.onclick=()=>choose(btn.dataset.opt));
+ const h=document.getElementById("hint"); if(h)h.onclick=hint;
+ const n=document.getElementById("next"); if(n)n.onclick=()=>{s.i++;s.phase="expr";s.hintLevel=0;s.selected=false;s.wrong=[];s.feedback="";s.feedbackKind="";render()};
+}
+function choose(o){
+ const q=DATA[s.i];
+ if(s.phase==="expr"&&!s.selected){s.feedback="Em chạm vào thẻ bài toán trước, rồi mới chọn biểu thức nhé!";s.feedbackKind="no";render();return}
+ const correct=s.phase==="expr"?expr(q):String((q.a-q.b)/q.c);
+ if(o!==correct){
+  if(!s.wrong.includes(o)){s.wrong.push(o);s.mistakes++}
+  s.feedback=s.phase==="expr"?"Chưa đúng rồi. Em nghĩ xem: mình phải tìm số còn lại trước hay chia trước?":"Chưa đúng rồi. Em tính trong ngoặc trước, rồi mới chia nhé!";
+  s.feedbackKind="no";render();return;
+ }
+ s.wrong=[];s.hintLevel=0;
+ if(s.phase==="expr"){s.phase="value";s.feedback="Đúng rồi! Bây giờ em tính giá trị của biểu thức."}
+ else{s.phase="done";s.feedback="Đúng rồi! Em xem lại cách tính, rồi bấm tiếp khi đã sẵn sàng."}
+ s.feedbackKind="ok";render();
+}
+function hint(){
+ const q=DATA[s.i]; s.hintLevel=Math.min(2,s.hintLevel+1); s.hints++;
+ if(s.phase==="expr") s.feedback=s.hintLevel===1?"Gợi ý: Trước hết phải tìm số còn lại, sau đó mới chia đều.":`Gợi ý: Số còn lại là ${q.a} – ${q.b}. Phần này cần đặt trong dấu ngoặc, rồi chia cho ${q.c}.`;
+ else s.feedback=s.hintLevel===1?"Gợi ý: Em tính phép trừ trong dấu ngoặc trước.":`Gợi ý: ${q.a} – ${q.b} = ${q.a-q.b}. Bây giờ em lấy ${q.a-q.b} chia cho ${q.c}.`;
+ s.feedbackKind="";render();
+}
+render();
+</script></body></html>
