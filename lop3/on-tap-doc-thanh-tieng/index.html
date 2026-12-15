@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFF6E5">
+<title>Ôn tập đọc thành tiếng lớp 3 — Thầy Nam Nè!</title>
+<style>
+:root{--cr:#FFF6E5;--tx:#2d2a4a;--ink:#1c1840;--paper:#fffef9;--blue:#2f7de4;--purple:#7c4dbd;--green:#2f9e4f;--orange:#e0674a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--cr);color:var(--tx);font-family:'Nunito','Be Vietnam Pro',system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+main{max-width:700px;margin:0 auto;padding:10px 12px calc(24px + env(safe-area-inset-bottom,0px))}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a{background:#fff;color:#246bd1;font-weight:900;text-decoration:none;padding:10px 14px;border-radius:999px;box-shadow:0 3px 0 rgba(80,60,120,.10);font-size:15px}
+h1{font-size:clamp(24px,6vw,36px);text-align:center;margin:14px 0 3px;line-height:1.2}
+.sub{text-align:center;font-weight:800;color:#6b5d8f;margin:0 0 10px;font-size:15px;line-height:1.45}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center;margin:8px 0}
+button{font:inherit;cursor:pointer}
+.ctl{font-size:16px;font-weight:900;padding:11px 15px;border-radius:16px;border:none;background:#fff;color:var(--tx);box-shadow:0 4px 0 rgba(80,60,120,.14);min-height:50px}
+.ctl:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(80,60,120,.14)}
+.ctl:disabled{opacity:.45;cursor:default}
+select{font:inherit;font-size:16px;font-weight:900;padding:10px 12px;border-radius:16px;border:2px solid #e3d8ff;background:#fff;color:var(--tx);min-height:50px;max-width:100%}
+#progress{text-align:center;font-weight:900;font-size:16px;margin-top:8px}
+.barwrap{height:12px;background:#eadfff;border-radius:999px;max-width:520px;margin:6px auto 12px;overflow:hidden}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#6BCB77,#4D96FF);border-radius:999px;transition:width .25s}
+.card{background:var(--paper);border-radius:28px;padding:18px;box-shadow:0 10px 0 rgba(80,60,120,.08),0 0 0 3px #fff;margin:12px auto;max-width:620px}
+.badge{display:inline-block;background:#efe7ff;color:#5c3696;font-weight:900;border-radius:999px;padding:6px 12px;font-size:14px}
+h2{font-size:clamp(25px,6vw,34px);margin:10px 0 2px;line-height:1.2;color:var(--ink)}
+.author{font-weight:900;color:#6b5d8f;margin:0 0 12px}
+.pointer{background:#eef5ff;border:2px solid #cfe2ff;border-radius:18px;padding:13px 15px;font-size:18px;line-height:1.55;font-weight:700}
+h3{font-size:19px;margin:20px 0 8px}
+p{line-height:1.55}
+#timer{font-size:42px;font-weight:900;text-align:center;letter-spacing:1px;margin:4px 0;color:var(--ink);font-variant-numeric:tabular-nums}
+.note{text-align:center;color:#6b5d8f;font-weight:800;font-size:14px;margin:4px 0}
+.check{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid #ece5ff;border-radius:16px;padding:13px 14px;margin:8px 0;font-size:17px;font-weight:800;line-height:1.4;cursor:pointer}
+.check input{width:26px;height:26px;flex:0 0 auto;accent-color:var(--green);margin-top:1px}
+#question{font-size:20px;font-weight:900;line-height:1.5;background:#fff7df;border:2px solid #ffe29a;border-radius:18px;padding:14px 16px}
+#answer{display:none;background:#eaf8ee;border:2px solid #bde8c8;border-radius:18px;padding:14px 16px;font-size:18px;line-height:1.6;font-weight:700;margin-top:10px}
+#answer.show{display:block}
+.big{width:100%;font-size:18px;margin-top:10px}
+.blue{background:var(--blue);color:#fff}.purple{background:var(--purple);color:#fff}
+.green{background:#c9f0d1;color:#135c2a}.warm{background:#ffe3d3;color:#7a3418}
+.ctl.picked{outline:4px solid #f5c518}
+.statusline{text-align:center;font-weight:900;min-height:24px;margin:8px 0 0}
+.navrow{display:grid;grid-template-columns:1fr 1.35fr;gap:9px;margin-top:12px}
+.markrow{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.small{font-size:14px;color:#6b5d8f;text-align:center;font-weight:800;line-height:1.5}
+#summary{display:none}
+#summary.show{display:block}
+.counts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:14px 0}
+.count{background:#fff;border-radius:18px;padding:14px 6px;text-align:center;border:2px solid #ece5ff}
+.count b{display:block;font-size:34px}.count span{font-weight:900;font-size:14px}
+@media(max-width:430px){.card{padding:15px 13px;border-radius:24px}.markrow{grid-template-columns:1fr}.counts{grid-template-columns:1fr 1fr 1fr;gap:6px}.count b{font-size:28px}select{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../">← Trang lớp 3</a></nav>
+<h1>📖 Ôn tập đọc thành tiếng</h1>
+<p class="sub">10 bài lớp 3 · Mở sách Tiếng Việt 3, tập một,<br>Chân trời sáng tạo rồi luyện từng bài nhé!</p>
+
+<div class="row">
+  <select id="picker" aria-label="Chọn bài"></select>
+  <button class="ctl" id="random">🎲 Bốc bài</button>
+  <button class="ctl" id="toSummary">Tổng kết</button>
+</div>
+<div id="progress"></div>
+<div class="barwrap"><div id="bar"></div></div>
+
+<section class="card" id="lesson">
+  <span class="badge" id="badge"></span>
+  <h2 id="title"></h2>
+  <p class="author" id="author"></p>
+  <div class="pointer" id="pointer"></div>
+
+  <h3>1. Đọc thành tiếng</h3>
+  <p>Em tìm đúng bài trong sách, ngồi ngay ngắn rồi đọc thành tiếng đoạn được chỉ ở trên. Đồng hồ chỉ để em tự xem thời gian, không chấm tốc độ đâu nhé.</p>
+  <div id="timer">00:00</div>
+  <div class="row">
+    <button class="ctl blue" id="startStop">▶ Bắt đầu</button>
+    <button class="ctl" id="resetTimer">Đặt lại</button>
+  </div>
+
+  <h3>2. Em tự kiểm tra</h3>
+  <div id="checks"></div>
+
+  <h3>3. Trả lời câu hỏi</h3>
+  <div id="question"></div>
+  <p class="note">Em tự nói câu trả lời trước, xong mới bấm xem gợi ý nhé.</p>
+  <button class="ctl purple big" id="showAnswer">Em đã tự trả lời — xem đáp án gợi ý</button>
+  <div id="answer"></div>
+
+  <h3>4. Bài này thế nào?</h3>
+  <div class="markrow">
+    <button class="ctl green" id="markDone">✓ Đã luyện</button>
+    <button class="ctl warm" id="markAgain">↻ Cần luyện lại</button>
+  </div>
+  <div class="statusline" id="statusLine"></div>
+  <div class="navrow">
+    <button class="ctl" id="prev">← Bài trước</button>
+    <button class="ctl blue" id="next">Bài tiếp theo →</button>
+  </div>
+</section>
+
+<section class="card" id="summary">
+  <span class="badge">Tổng kết lượt luyện</span>
+  <h2>Em đã đi được tới đâu?</h2>
+  <div class="counts">
+    <div class="count"><b id="nDone">0</b><span>Đã luyện</span></div>
+    <div class="count"><b id="nAgain">0</b><span>Cần luyện lại</span></div>
+    <div class="count"><b id="nTodo">10</b><span>Chưa đánh dấu</span></div>
+  </div>
+  <p id="summaryText"></p>
+  <button class="ctl purple big" id="retryAgain">↻ Luyện lại các bài cần luyện</button>
+  <button class="ctl big" id="backLesson">Quay lại bài đang làm</button>
+</section>
+
+<p class="small">Tiến độ chỉ lưu trên máy này, không gửi đi đâu.<br>Trang không có đoạn văn — em cần mở sách Tiếng Việt 3, tập một để đọc.</p>
+<div class="row"><button class="ctl" id="clear">Xóa tiến độ</button></div>
+<p class="small">Thầy Nam Nè! · Vui học</p>
+</main>
+<script>
+const LESSONS=[
+{t:"Cậu học sinh mới",a:"Theo Đức Hoài",p:"Đoạn kể về quãng đường từ nhà đến trường và những chỗ Lu-i cùng các bạn thường vui chơi.",q:"Lu-i và các bạn chơi trò gì? Ở đâu?",d:"Các bạn chơi bi dưới gốc cây to ven đường và đá bóng ở bãi gần đường vào thị trấn; Lu-i còn thường rủ Véc-xen câu cá dưới chân cầu."},
+{t:"Hoa cỏ sân trường",a:"Theo Võ Diệu Thanh",p:"Đoạn tả sân trường giữa hai dãy lớp học và thế giới cây cỏ sát hàng rào.",q:"Sân trường của bạn nhỏ có gì đặc biệt?",d:"Sát hàng rào có cây đuôi lươn lá dài mềm, bụi cỏ may nở hoa li ti và những bụi cỏ kết hạt nhỏ."},
+{t:"Gió sông Hương",a:"Theo Trần Bảo Nguyên",p:"Đoạn Uyên chuyển trường theo ba mẹ, nhớ Huế và gặp các bạn ở trường mới.",q:"Đến nơi ở mới, Uyên nhớ những gì ở Huế?",d:"Uyên nhớ ngôi nhà nhỏ bên Cồn Hến, con đường Lê Lợi nhiều bóng cây và gió sông Hương mỗi sáng đến lớp."},
+{t:"Lớp học cuối đông",a:"Theo Lục Mạnh Cường",p:"Đoạn các bạn quây quần bên lửa, lần lượt kể cho thầy giáo nghe chuyện ở nhà mình.",q:"Mỗi bạn kể cho thầy giáo nghe những chuyện gì?",d:"Súa kể chuyện bò nhà mình đẻ bê và bạn thức đêm đốt lửa sưởi; Mua kể đám cưới của chị gái; Chơ kể việc hai bố con xếp hàng rào đá."},
+{t:"Phần thưởng (đoạn đầu)",a:"Nguyễn Thị Bích Ngọc",p:"Đoạn đầu: Nhi mới vào lớp 1, mơ được quàng khăn đỏ và tham gia các hoạt động ở trường.",q:"Ở trường, Nhi đã tham gia những hoạt động gì?",d:"Nhi đọc sách ở Thư viện Xanh và cùng Câu lạc bộ Chia sẻ yêu thương gói quà tặng các bạn có hoàn cảnh khó khăn."},
+{t:"Phần thưởng (đoạn kết nạp Đội)",a:"Nguyễn Thị Bích Ngọc",p:"Đoạn sau: Nhi đã lên lớp 3, được giới thiệu trong giờ sinh hoạt lớp rồi dự lễ kết nạp Đội.",q:"Nhi cảm thấy thế nào khi được kết nạp Đội?",d:"Nhi rất tự hào và vui vì được đeo chiếc khăn quàng đỏ mà em hằng ao ước."},
+{t:"Ước mơ màu xanh",a:"Theo Hà Thuỷ",p:"Đoạn tả buổi trưa oi ả trong vườn và tán hoàng lan che nắng cho mặt đất.",q:"Tán hoàng lan được so sánh với sự vật gì?",d:"Tán hoàng lan được so sánh với một chiếc dù khổng lồ."},
+{t:"Đồng hồ mặt trời",a:"Minh Đức tổng hợp",p:"Đoạn kể Niu-tơn lúc nhỏ thích tìm tòi và bắt đầu quan sát bóng nắng thay đổi trong ngày.",q:"Lúc nhỏ, Niu-tơn thích làm gì?",d:"Niu-tơn thích tìm tòi, sáng chế và thường tự thiết kế, làm những đồ chơi tinh xảo."},
+{t:"Cuốn sách em yêu",a:"Theo Hà Vy",p:"Đoạn giới thiệu ngôi trường làm từ những toa tàu ở Nhật Bản trong cuốn sách bạn nhỏ đọc.",q:"Em thích điều gì về ngôi trường trong bài viết?",d:"Gợi ý: Em thích ngôi trường làm từ toa tàu, nơi học sinh được học môn mình thích, trải nghiệm trong vườn và ăn cơm cùng thầy hiệu trưởng."},
+{t:"Thứ bảy xanh",a:"Theo Nam Kha",p:"Đoạn tả những chậu cây tái chế ở khung cửa sổ của ba lớp 3A, 3B và 3C.",q:"Chậu cây tái chế của mỗi lớp có hình gì?",d:"Lớp 3A có chậu khoét ngang nối nhau như đoàn tàu hỏa; lớp 3B có chậu hình chú gấu; lớp 3C có chậu hình li rượu."}
+];
+const CHECKS=["Em đọc rõ chữ, không bỏ sót chữ.","Em ngắt nghỉ đúng dấu câu.","Em đọc vừa nghe, có diễn cảm."];
+const KEY="thaynamne-doc-thanh-tieng-v1";
+let state={cur:0,status:{},checks:{},queue:null};
+try{const s=JSON.parse(localStorage.getItem(KEY)); if(s&&Number.isInteger(s.cur)) state=Object.assign(state,s);}catch(e){}
+state.cur=Math.min(9,Math.max(0,state.cur));
+let seconds=0,timerId=null;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+function counts(){let done=0,again=0;LESSONS.forEach((_,i)=>{if(state.status[i]==="done")done++;if(state.status[i]==="again")again++;});return{done,again,todo:10-done-again};}
+function fmt(){return String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");}
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}$("startStop").textContent=seconds?"▶ Đọc tiếp":"▶ Bắt đầu";}
+function resetTimer(){stopTimer();seconds=0;$("timer").textContent=fmt();$("startStop").textContent="▶ Bắt đầu";}
+function buildPicker(){
+  $("picker").innerHTML=LESSONS.map((l,i)=>{
+    const mark=state.status[i]==="done"?"✓ ":state.status[i]==="again"?"↻ ":"";
+    return `<option value="${i}">${mark}Bài ${i+1}. ${l.t}</option>`;
+  }).join("");
+  $("picker").value=state.cur;
+}
+function render(){
+  const i=state.cur,l=LESSONS[i],c=counts();
+  $("lesson").style.display="";$("summary").classList.remove("show");
+  buildPicker();
+  $("progress").textContent=`Bài ${i+1} / 10 · Đã luyện ${c.done} · Cần luyện lại ${c.again}`+(state.queue?" · Đang luyện lại":"");
+  $("bar").style.width=(c.done*10)+"%";
+  $("badge").textContent="Bài "+(i+1)+" / 10";
+  $("title").textContent=l.t;$("author").textContent=l.a+" · Tiếng Việt 3, tập một, Chân trời sáng tạo";
+  $("pointer").textContent="📚 Đoạn cần đọc: "+l.p;
+  $("question").textContent=l.q;
+  $("answer").textContent="Đáp án gợi ý: "+l.d;$("answer").classList.remove("show");
+  $("showAnswer").style.display="";
+  const saved=state.checks[i]||[];
+  $("checks").innerHTML=CHECKS.map((x,j)=>`<label class="check"><input type="checkbox" data-check="${j}" ${saved[j]?"checked":""}><span>${x}</span></label>`).join("");
+  document.querySelectorAll("[data-check]").forEach(box=>box.onchange=()=>{
+    const a=state.checks[i]||[false,false,false];a[+box.dataset.check]=box.checked;state.checks[i]=a;save();
+  });
+  $("markDone").classList.toggle("picked",state.status[i]==="done");
+  $("markAgain").classList.toggle("picked",state.status[i]==="again");
+  $("statusLine").textContent=state.status[i]==="done"?"Giỏi lắm, bài này em đã luyện xong! 🌟":state.status[i]==="again"?"Đã ghi nhớ — mình sẽ luyện lại bài này nhé.":"";
+  $("prev").disabled=!state.queue&&i===0;
+  $("next").textContent=(!state.queue&&i===9)?"Xem tổng kết →":"Bài tiếp theo →";
+  resetTimer();save();
+}
+function go(i){state.cur=Math.min(9,Math.max(0,i));render();window.scrollTo({top:0,behavior:"smooth"});}
+function showSummary(){
+  stopTimer();const c=counts();
+  $("lesson").style.display="none";$("summary").classList.add("show");
+  $("nDone").textContent=c.done;$("nAgain").textContent=c.again;$("nTodo").textContent=c.todo;
+  $("progress").textContent=`Tổng kết · Đã luyện ${c.done} / 10`;$("bar").style.width=(c.done*10)+"%";
+  $("summaryText").textContent=c.done===10?"Em đã luyện đủ 10 bài rồi. Giỏi lắm! 🌟":c.again?`Còn ${c.again} bài cần luyện lại. Mình luyện thêm một lượt nữa nhé!`:"Em chọn một bài rồi luyện tiếp nhé!";
+  $("retryAgain").disabled=!c.again;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$("picker").onchange=e=>{state.queue=null;go(+e.target.value);};
+$("random").onclick=()=>{state.queue=null;let n;do{n=Math.floor(Math.random()*10);}while(n===state.cur);go(n);};
+$("toSummary").onclick=showSummary;
+$("backLesson").onclick=()=>render();
+$("retryAgain").onclick=()=>{
+  const q=LESSONS.map((_,i)=>i).filter(i=>state.status[i]==="again");
+  if(!q.length)return;state.queue=q;go(q[0]);
+};
+$("startStop").onclick=()=>{
+  if(timerId){stopTimer();return;}
+  timerId=setInterval(()=>{seconds++;$("timer").textContent=fmt();},1000);
+  $("startStop").textContent="⏸ Dừng";
+};
+$("resetTimer").onclick=resetTimer;
+$("showAnswer").onclick=()=>{$("answer").classList.add("show");$("showAnswer").style.display="none";};
+function mark(v){state.status[state.cur]=v;save();const keep=$("answer").classList.contains("show");render();if(keep){$("answer").classList.add("show");$("showAnswer").style.display="none";}}
+$("markDone").onclick=()=>mark("done");
+$("markAgain").onclick=()=>mark("again");
+$("prev").onclick=()=>{
+  if(state.queue){const k=state.queue.indexOf(state.cur);if(k>0)go(state.queue[k-1]);return;}
+  go(state.cur-1);
+};
+$("next").onclick=()=>{
+  if(state.queue){
+    const k=state.queue.indexOf(state.cur);
+    if(k>=0&&k<state.queue.length-1){go(state.queue[k+1]);return;}
+    state.queue=null;save();showSummary();return;
+  }
+  if(state.cur===9)showSummary();else go(state.cur+1);
+};
+$("clear").onclick=()=>{
+  if(!confirm("Xóa hết tiến độ đọc thành tiếng trên máy này nhé?"))return;
+  state={cur:0,status:{},checks:{},queue:null};localStorage.removeItem(KEY);render();
+};
+render();
+</script>
+</body>
+</html>
