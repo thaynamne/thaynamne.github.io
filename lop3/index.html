@@ -31,7 +31,13 @@
     {href:'game-chinh-ta/', img:'../assets/game-art/banner-chinh-ta.webp', gb:'🎮 GAME · CHÍNH TẢ', h:'Chính tả lớp 3', p:'Điền chữ, điền từ, điền dấu — luyện chính tả vui vẻ →'},
     {href:'bai34/', img:'bai34/bia-bai-34.png', gb:'🌡 LỚP HỌC MỞ · TOÁN 3 · BÀI 34', h:'Lớp học mở — Thực hành đo lường', p:'Mi-li-mét, gam, mi-li-lít, độ C · Xem lại clip kỉ niệm của 6 nhóm →'}
   ];
-  var last=hero;
+  var rc=document.createElement('a');
+rc.className='game-card';
+rc.href='on-tap-doc-thanh-tieng/';
+rc.style.background='linear-gradient(135deg,#7c4dbd,#2f7de4)';
+rc.innerHTML='<div class="gb">📖 TIẾNG VIỆT 3 · ĐỌC THÀNH TIẾNG</div><h2>Ôn tập đọc thành tiếng</h2><p>10 bài · Mở sách đọc, tự kiểm tra, trả lời câu hỏi, lưu tiến độ trên máy →</p>';
+hero.after(rc);
+var last=rc;
   cards.forEach(function(c){
     var a=document.createElement('a');
     a.className='game-card art';
