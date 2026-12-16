@@ -10,6 +10,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../../assets/game-dat-tinh/style.css">
 <link rel="stylesheet" href="../../../../assets/game-art/game-art.css">
+<style>
+/* Chia lớp 5: tự trừ trong đầu, không có bước ghi tích. */
+#step-bar .pill.nhan{display:none!important}
+</style>
 </head>
 <body class="has-art">
 
@@ -31,7 +35,7 @@
       <div class="modes" id="modes"></div>
       <div class="howto">
         <h3>Cách chơi</h3>
-        <p>Em điền từng chữ số theo đúng thứ tự các bước. Ô đang làm sẽ sáng lên; chưa tới lượt thì chưa điền được. Sai sẽ có lời giải thích. Gợi ý có 3 tầng: hỏi gợi mở, rồi phép tính, rồi mới nói đáp án.</p>
+        <p>Em điền từng chữ số theo đúng thứ tự các bước. Ô đang làm sẽ sáng lên; chưa tới lượt thì chưa điền được. Với phép chia, em tự trừ trong đầu rồi chỉ ghi kết quả, không ghi lại tích. Sai sẽ có lời giải thích. Gợi ý có 3 tầng: hỏi gợi mở, rồi phép tính, rồi mới nói đáp án.</p>
         <div class="rules"><b>Luật sao:</b> mỗi bài 3 sao. Sai 1–2 lần mất 1 sao, sai từ 3 lần mất 2 sao. Gợi ý tầng 2 mất 1 sao, tầng 3 (đáp án) mất 2 sao. Làm hoàn hảo (không sai, không xem đáp án) được đủ sao và “Xuất sắc!”.</div>
       </div>
     </div>
@@ -133,11 +137,52 @@
     });
     return t;
   }
+  /*COMPACT-DIV5-BEGIN*/
+  function compactDiv5(t){
+    if(!t||t.layout!=='div'||!t.steps||!t.steps.length||t.compactDiv5)return t;
+    var N=Number(t.grid[0].slice(t.colsLeft).filter(function(c){return c&&c.role==='divisor'})
+      .map(function(c){return c.value}).join(''));
+    /* Gợi ý vẫn nêu phép nhân/trừ trong đầu, nhưng bảng chỉ ghi kết quả trừ. */
+    t.steps.forEach(function(st,si){
+      var oldRem=2*si+2;
+      (t.grid[oldRem]||[]).forEach(function(c){
+        if(!c||c.role!=='remainder')return;
+        c.hint='Tự trừ trong đầu: '+st.q+' nhân '+N+' bằng '+st.product+'; '+
+          st.partial+' trừ '+st.product+' bằng '+st.remainder+'. Chỉ viết '+st.remainder+', không ghi tích.';
+        c.hints=[
+          'Em tự nhân thương vừa viết với số chia, rồi trừ trong đầu. Chỉ ghi kết quả, không ghi tích.',
+          st.q+' nhân '+N+' bằng '+st.product+'; '+st.partial+' trừ '+st.product+' bằng mấy?',
+          c.hint];
+      });
+    });
+    var rows=1+t.steps.length, grid=[];
+    for(var r=0;r<rows;r++){grid.push([]);for(var c=0;c<t.cols;c++)grid[r].push(null)}
+    t.grid[0].forEach(function(cell,c){if(cell)grid[0][c]=Object.assign({},cell,{r:0,c:c})});
+    /* Thương vẫn ở dòng 1 bên phải; mỗi lượt chỉ còn một dòng dư + chữ số hạ.
+       Bỏ hẳn ô tích, gạch dưới tích và dấu phẩy lặp ở các dòng dư. */
+    (t.grid[1]||[]).forEach(function(cell,c){
+      if(cell&&c>=t.colsLeft)grid[1][c]=Object.assign({},cell,{r:1,c:c});
+    });
+    t.steps.forEach(function(st,si){
+      (t.grid[2*si+2]||[]).forEach(function(cell,c){
+        if(cell&&c<t.colsLeft&&cell.role!=='comma'&&cell.role!=='product')
+          grid[si+1][c]=Object.assign({},cell,{r:si+1,c:c});
+      });
+    });
+    t.order=t.order.filter(function(o){return o.kind!=='nhan'}).map(function(o){
+      var x=Object.assign({},o);
+      if(!(x.r===1&&x.c>=t.colsLeft))x.r=x.r/2;
+      return x;
+    });
+    t.grid=grid; t.rows=rows; t.compactDiv5=true;
+    return t;
+  }
+  /*COMPACT-DIV5-END*/
   ['buildAdd','buildSub','buildMul','buildDivDec'].forEach(function(k){
-    var f=T[k]; if(f)T[k]=function(){return fix(f.apply(T,arguments))};
+    var f=T[k]; if(f)T[k]=function(){return compactDiv5(fix(f.apply(T,arguments)))};
   });
   var g=T.generateLevel;
-  T.generateLevel=function(){return g.apply(T,arguments).map(fix)};
+  T.generateLevel=function(){return g.apply(T,arguments).map(function(t){return compactDiv5(fix(t))})};
 })();
 </script>
 <script>DatTinhGame.boot({grade:5, title:'Đặt tính số thập phân', subtitle:'Toán 5 · Cộng, trừ, nhân, chia số thập phân — thẳng cột dấu phẩy. Bài dở được lưu trên máy này.', back:'../', backLabel:'← Khu lớp 5'});</script>
@@ -154,7 +199,7 @@
     if(restoring||!st.op||!st.problems||!st.problems.length||st.screen!=='play')return;
     var status={},values={};
     Object.keys(st.status).forEach(function(k){if(st.status[k]==='ok'){status[k]='ok';values[k]=st.values[k]}});
-    var d={v:1,op:st.op,level:st.level,index:st.index,problems:st.problems,status:status,values:values,
+    var d={v:2,op:st.op,level:st.level,index:st.index,problems:st.problems,status:status,values:values,
       tried:st.tried,mistakes:st.mistakes,maxHintTier:st.maxHintTier,score:st.score,stars:st.stars,
       doneProblem:!!st.doneProblem,ts:Date.now()};
     var j; try{j=JSON.stringify(d)}catch(e){return}
@@ -202,6 +247,16 @@
     last=''; snapshot();
   }
   var d=read();
+  if(d&&d.op==='div'&&(d.v!==2||(d.problems||[]).some(function(t){return !t.compactDiv5}))){
+    /* Bài chia dở theo cách ghi tích cũ: bỏ riêng bài này để không kẹt/khôi phục sai cách. */
+    try{localStorage.removeItem(KEY)}catch(e){}
+    d=null; last='';
+    var wrap0=document.getElementById('modes-wrap'), note=document.createElement('div');
+    note.id='old-div-note';
+    note.style.cssText='background:#fff7da;border:3px solid #f0b429;border-radius:20px;padding:14px 18px;margin:0 0 16px;font-weight:800';
+    note.textContent='Bài chia dở cũ đã được bỏ vì lớp 5 nay tự trừ trong đầu, chỉ ghi kết quả. Em chọn Chia để làm bộ mới nhé!';
+    wrap0.parentNode.insertBefore(note,wrap0);
+  }
   if(d&&d.op&&d.problems&&d.problems.length){
     var names={add:'Cộng',sub:'Trừ',mul:'Nhân',div:'Chia'};
     var wrap=document.getElementById('modes-wrap');
@@ -223,6 +278,13 @@
 })();
 </script>
 
+<script>
+(function(){
+  var bar=document.getElementById('step-bar'); if(!bar)return;
+  function label(){var p=bar.querySelector('.pill.tru'); if(p&&p.textContent!=='Tự trừ')p.textContent='Tự trừ';}
+  new MutationObserver(label).observe(bar,{childList:true}); label();
+})();
+</script>
 <script src="../../../../assets/game-art/game-art.js"></script>
 </body>
 </html>
