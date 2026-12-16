@@ -6,7 +6,7 @@
 main{max-width:820px;margin:0 auto;padding:18px 14px 48px}
 h1{font-size:clamp(28px,6vw,38px);margin:18px 0 6px}.sub{font-size:18px;font-weight:600;color:#5d5142;margin:0 0 18px;line-height:1.55}
 .card{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:3px solid #f2b705;border-radius:24px;padding:22px;box-shadow:0 6px 0 rgba(0,0,0,.10);margin:0 0 16px;cursor:pointer}
-.card.purple{border-color:#7c4dbd}.card.blue{border-color:#4d96ff}
+.card.purple{border-color:#7c4dbd}.card.blue{border-color:#4d96ff}.card.green{border-color:#3db85a}.card.orange{border-color:#ff8a3d}a.card{text-decoration:none}.group{display:inline-block;background:#e9f8eb;color:#1e7a35;font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px;margin-bottom:6px}
 .badge{display:inline-block;background:#ffd43b;color:#5b3a00;font-weight:800;letter-spacing:.4px;padding:7px 14px;border-radius:999px;font-size:14px}
 .card h2{font-size:26px;margin:14px 0 8px}.card p{font-size:18px;line-height:1.55;margin:0;font-weight:600}
 .go{font-size:19px;font-weight:800;margin-top:14px!important;color:#1565c0}
@@ -58,6 +58,7 @@ try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
 S.math=S.math||{idx:0,sel:{},tried:{},inputs:{},checked:{},hints:{}};
 S.read=S.read||{idx:0,sel:{},tried:{},hints:{},essays:{},showCriteria:{}};
 S.write=S.write||{choice:"A",texts:{},checks:{}};
+S.quick=S.quick||{idx:0,sel:{},tried:{},inputs:{},checked:{},hints:{}};
 let view="home";
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const app=document.getElementById("app");
@@ -144,6 +145,56 @@ const MATH=[
  f:[{l:"Trong chai còn lại:",a:"7/12",u:"lít",frac:true}],
  h:["Em làm phép trừ 5/6 − 1/4. Mẫu số chung là 12.","5/6 = 10/12 và 1/4 = 3/12. Em trừ hai tử số với nhau."],
  e:"5/6 − 1/4 = 10/12 − 3/12 = 7/12 lít."}
+];
+
+/* ---------- LUYỆN NHANH TOÁN (12 câu, không tỉ số phần trăm/thể tích/vận tốc) ---------- */
+const QUICK=[
+{g:"Số thập phân",t:"mc",q:"Làm tròn số <b>7,486</b> đến hàng phần trăm, em được số nào?",o:["7,48","7,49","7,5","7,486"],a:1,
+ h:["Em nhìn chữ số ngay sau hàng phần trăm, tức là chữ số hàng phần nghìn.","Chữ số hàng phần nghìn là 6. Từ 5 trở lên thì em tăng chữ số hàng phần trăm thêm 1."],
+ e:"Chữ số hàng phần nghìn là 6 nên 7,486 làm tròn đến hàng phần trăm là 7,49."},
+{g:"Số thập phân",t:"mc",q:"Số thập phân gồm <b>12 đơn vị, 3 phần mười và 5 phần nghìn</b> viết là:",o:["12,35","12,035","12,305","12,350"],a:2,
+ h:["Sau dấu phẩy, các hàng theo thứ tự là phần mười, phần trăm, phần nghìn.","Hàng phần mười là 3, không có phần trăm nên em viết 0, hàng phần nghìn là 5."],
+ e:"12 đơn vị, 3 phần mười, 0 phần trăm, 5 phần nghìn là 12,305."},
+{g:"Phân số",t:"in",q:"Tính <b>2/3 + 1/6</b>. (Nhập phân số, ví dụ 3/4)",
+ f:[{l:"2/3 + 1/6 =",a:"5/6",u:"",frac:true}],
+ h:["Em quy đồng mẫu số về 6 trước nhé.","2/3 = 4/6. Em cộng 4/6 với 1/6."],
+ e:"2/3 + 1/6 = 4/6 + 1/6 = 5/6."},
+{g:"Phân số",t:"in",q:"Hỗn số <b>2 3/4</b> viết thành số thập phân là bao nhiêu?",
+ f:[{l:"2 3/4 =",a:2.75,u:""}],
+ h:["Phần nguyên là 2. Em đổi riêng phần phân số 3/4 thành số thập phân.","3/4 = 0,75. Em ghép với phần nguyên 2."],
+ e:"2 3/4 = 2 + 0,75 = 2,75."},
+{g:"Nhân, chia nhẩm",t:"in",q:"Tính nhẩm bằng cách dời dấu phẩy:",
+ f:[{l:"3,47 × 100 =",a:347,u:""},{l:"58,6 : 100 =",a:0.586,u:""},{l:"9,2 × 0,1 =",a:0.92,u:""}],
+ h:["Nhân với 100 thì dời dấu phẩy sang phải 2 chữ số; chia cho 100 thì dời sang trái 2 chữ số.","Nhân với 0,1 cũng như chia cho 10: dời dấu phẩy sang trái 1 chữ số."],
+ e:"3,47 × 100 = 347; 58,6 : 100 = 0,586; 9,2 × 0,1 = 0,92."},
+{g:"Đổi đơn vị diện tích",t:"in",q:"Điền số thích hợp vào chỗ trống:",
+ f:[{l:"0,35 km² =",a:35,u:"ha"},{l:"2,7 ha =",a:27000,u:"m²"},{l:"45 dm² =",a:0.45,u:"m²"}],
+ h:["Nhớ: 1 km² = 100 ha; 1 ha = 10 000 m²; 1 m² = 100 dm².","Đổi từ đơn vị lớn sang đơn vị bé thì nhân, từ bé sang lớn thì chia. Ví dụ 45 : 100."],
+ e:"0,35 km² = 35 ha; 2,7 ha = 27 000 m²; 45 dm² = 0,45 m²."},
+{g:"Hình học",t:"in",q:"Một tấm bìa hình chữ nhật có chiều dài <b>4,5 dm</b>, chiều rộng <b>3,2 dm</b>. Tính diện tích tấm bìa.",
+ f:[{l:"Diện tích tấm bìa:",a:14.4,u:"dm²"}],
+ h:["Diện tích hình chữ nhật = chiều dài × chiều rộng.","Em tính 4,5 × 3,2. Nhân như 45 × 32 = 1 440 rồi đặt dấu phẩy, hai thừa số có tất cả 2 chữ số sau dấu phẩy."],
+ e:"4,5 × 3,2 = 14,4 dm²."},
+{g:"Hình học",t:"in",q:"Một hình tròn có bán kính <b>4 cm</b>. Tính diện tích hình tròn. (Lấy 3,14)",
+ f:[{l:"Diện tích hình tròn:",a:50.24,u:"cm²"}],
+ h:["Diện tích hình tròn = bán kính × bán kính × 3,14.","Em tính 4 × 4 = 16, rồi lấy 16 × 3,14."],
+ e:"4 × 4 × 3,14 = 50,24 cm²."},
+{g:"Hình học",t:"in",q:"Một hình tam giác có độ dài đáy <b>12,5 cm</b>, chiều cao tương ứng <b>8 cm</b>. Tính diện tích hình tam giác.",
+ f:[{l:"Diện tích hình tam giác:",a:50,u:"cm²"}],
+ h:["Diện tích tam giác = đáy × chiều cao : 2. Đừng quên chia 2 nhé!","12,5 × 8 = 100. Em lấy 100 chia cho 2."],
+ e:"12,5 × 8 : 2 = 50 cm²."},
+{g:"Hình học",t:"in",q:"Một hình thang có đáy lớn <b>9,6 m</b>, đáy bé <b>6,4 m</b>, chiều cao <b>5 m</b>. Tính diện tích hình thang.",
+ f:[{l:"Diện tích hình thang:",a:40,u:"m²"}],
+ h:["Diện tích hình thang = (đáy lớn + đáy bé) × chiều cao : 2.","9,6 + 6,4 = 16. Em tính 16 × 5 rồi chia cho 2."],
+ e:"(9,6 + 6,4) × 5 : 2 = 40 m²."},
+{g:"Bài toán có lời văn",t:"in",q:"Mẹ mua <b>3 hộp</b> sữa, mỗi hộp nặng <b>2,4 kg</b>, và một túi bánh nặng <b>1,75 kg</b>. Hỏi tất cả nặng bao nhiêu ki-lô-gam?",
+ f:[{l:"Bước 1 — Ba hộp sữa nặng:",a:7.2,u:"kg"},{l:"Bước 2 — Tất cả nặng:",a:8.95,u:"kg"}],
+ h:["Em tìm khối lượng 3 hộp sữa trước: 2,4 × 3.","Ba hộp sữa nặng 7,2 kg. Em cộng thêm túi bánh 1,75 kg, nhớ đặt dấu phẩy thẳng cột."],
+ e:"Ba hộp sữa: 2,4 × 3 = 7,2 kg. Tất cả: 7,2 + 1,75 = 8,95 kg."},
+{g:"Bài toán có lời văn",t:"in",q:"Một kệ sách có <b>45 cuốn</b> sách, trong đó <b>2/5</b> là sách truyện. Hỏi kệ sách có bao nhiêu cuốn không phải sách truyện?",
+ f:[{l:"Bước 1 — Số sách truyện:",a:18,u:"cuốn"},{l:"Bước 2 — Số sách không phải truyện:",a:27,u:"cuốn"}],
+ h:["Tìm 2/5 của 45 cuốn trước: lấy 45 : 5 × 2.","Sách truyện có 18 cuốn. Em lấy 45 trừ đi 18."],
+ e:"Sách truyện: 45 : 5 × 2 = 18 cuốn. Còn lại: 45 − 18 = 27 cuốn."}
 ];
 
 /* ---------- ĐỌC HIỂU ---------- */
@@ -251,11 +302,67 @@ function bindMC(st,i,item){
 function mathDone(){return MATH.filter((it,i)=>it.t==="mc"?S.math.sel[i]===it.a:(S.math.checked[i]&&it.f.every((f,k)=>fieldOK(f,(S.math.inputs[i]||[])[k])))).length}
 function readDone(){return READ.filter((it,i)=>it.t==="mc"?S.read.sel[i]===it.a:String(S.read.essays[i]||"").trim().length>0).length}
 
+function quickDone(){return QUICK.filter((it,i)=>it.t==="mc"?S.quick.sel[i]===it.a:(S.quick.checked[i]&&it.f.every((f,k)=>fieldOK(f,(S.quick.inputs[i]||[])[k])))).length}
+function datTinhLine(){
+  try{const d=JSON.parse(localStorage.getItem("onTapDacBietLop5DatTinh_v1"));
+    if(d&&d.op){const n={add:"Cộng",sub:"Trừ",mul:"Nhân",div:"Chia"}[d.op]||"";
+      return "Tiếp tục bài dở: "+n+" · Mức "+d.level+" · Bài "+((d.index||0)+1)+"/"+(d.problems?d.problems.length:35)}}
+  catch(e){}
+  return "Bắt đầu đặt tính";
+}
+function renderQuick(){
+  const st=S.quick,i=Math.min(st.idx,QUICK.length-1),it=QUICK[i];
+  let body=`<span class="group">${it.g}</span><p class="q">Câu ${i+1}. ${it.q}</p>`;
+  if(it.t==="mc")body+=mcHTML(st,i,it);
+  else{
+    const vals=st.inputs[i]||[];
+    it.f.forEach((f,k)=>{
+      const cls=st.checked[i]&&String(vals[k]??"").trim()!==""?(fieldOK(f,vals[k])?"ok":"no"):"";
+      body+=`<div class="field"><label for="f${k}">${f.l}</label><input id="f${k}" class="${cls}" inputmode="decimal" autocomplete="off" value="${esc(vals[k]??"")}" placeholder="Nhập kết quả">${f.u?`<span class="unit">${f.u}</span>`:""}</div>`;
+    });
+    body+=`<button class="btn green" id="checkBtn">Kiểm tra</button>`;
+    if(st.checked[i]){
+      const all=it.f.every((f,k)=>fieldOK(f,vals[k]));
+      const some=it.f.some((f,k)=>String(vals[k]??"").trim()!=="");
+      body+=all?`<p class="fb ok">✅ Đúng rồi, giỏi lắm! ${it.e}</p>`
+        :some?`<p class="fb no">Còn ô chưa đúng (ô viền đỏ). Em tính lại ô đó rồi bấm Kiểm tra nữa nhé.</p>`
+        :`<p class="fb no">Em nhập kết quả vào ô trước nhé!</p>`;
+    }
+    body+=hintsHTML(st,i,it);
+  }
+  app.innerHTML=head("⚡ Luyện nhanh Toán",i,QUICK.length,quickDone())
+    +`<section class="panel">${body}${navHTML(i,QUICK.length)}</section>`;
+  bindCommon(st,QUICK.length,"quick");
+  if(it.t==="mc")bindMC(st,i,it);
+  else{
+    it.f.forEach((f,k)=>{const el=document.getElementById("f"+k);
+      el.oninput=()=>{st.inputs[i]=st.inputs[i]||[];st.inputs[i][k]=el.value;save()};});
+    document.getElementById("checkBtn").onclick=()=>{st.checked[i]=true;save();render()};
+    bindHint(st,i);
+  }
+}
+function renderQuickResult(){
+  const done=quickDone(),total=QUICK.length,st=S.quick;
+  const hints=Object.values(st.hints||{}).reduce((a,b)=>a+b,0);
+  const missing=QUICK.map((it,i)=>i).filter(i=>!(QUICK[i].t==="mc"?st.sel[i]===QUICK[i].a:(st.checked[i]&&QUICK[i].f.every((f,k)=>fieldOK(f,(st.inputs[i]||[])[k])))));
+  app.innerHTML=`<button class="back" id="homeBtn">← Khu lớp 5</button>
+  <h1>${done===total?"🎉 Em làm xong hết rồi!":"🌱 Em đang làm rất tốt!"}</h1>
+  <section class="panel">
+  <p class="q">Đã xong ${done}/${total} câu · Đã dùng ${hints} gợi ý</p>
+  ${missing.length?`<p>Còn câu chưa xong: <b>${missing.map(i=>"Câu "+(i+1)).join(", ")}</b>. Em quay lại làm tiếp nhé, không cần vội.</p>`
+                  :`<p>Em đã hoàn thành tất cả các câu. Nghỉ một chút rồi luyện phần khác nhé!</p>`}
+  <div class="navrow"><button class="btn soft" id="againBtn">← Quay lại các câu</button>
+  <button class="btn" id="homeBtn2">Về trang đầu</button></div>
+  <p class="saved">Kết quả chỉ lưu trên máy này.</p></section>`;
+  document.getElementById("homeBtn").onclick=document.getElementById("homeBtn2").onclick=()=>{view="home";render()};
+  document.getElementById("againBtn").onclick=()=>{st.idx=missing.length?missing[0]:0;save();view="quick";render()};
+}
+
 function renderHome(){
   app.innerHTML=`<a class="back" style="display:inline-block;text-decoration:none" href="../">← Ôn tập đặc biệt</a>
   <h1>⭐ Ôn tập đặc biệt</h1>
   <p><span class="badge" style="background:#7c4dbd;color:#fff;font-size:16px">KHU LỚP 5</span></p>
-  <p class="sub">Ba phần luyện tập của lớp 5 cho kì kiểm tra cuối học kì 1. Em chọn một thẻ, làm thong thả và thật chăm nhé!</p>
+  <p class="sub">Năm phần luyện tập của lớp 5 cho kì kiểm tra cuối học kì 1. Em chọn một thẻ, làm thong thả và thật chăm nhé!</p>
   <button class="card blue" data-go="read"><span class="badge">📖 TIẾNG VIỆT 5 · ĐỌC HIỂU</span>
   <h2>Đọc hiểu</h2><p>1 bài đọc · 8 câu trắc nghiệm + 2 câu tự luận. Thời gian gợi ý 35 phút · Kiểm tra ngày 21/12/2026.</p>
   <p class="go">Đã xong ${readDone()}/${READ.length} · Bắt đầu đọc →</p></button>
@@ -263,8 +370,14 @@ function renderHome(){
   <h2>Viết</h2><p>2 lựa chọn luyện viết, có dàn ý và bảng tự rà soát. Thời gian gợi ý 35 phút · Kiểm tra ngày 21/12/2026.</p>
   <p class="go">Vào luyện viết →</p></button>
   <button class="card" data-go="math"><span class="badge">🔢 TOÁN 5</span>
-  <h2>Toán</h2><p>${MATH.length} câu: số thập phân, đặt tính, đổi đơn vị diện tích, hình học và bài toán có lời văn. Thời gian gợi ý 35 phút · Kiểm tra ngày 22/12/2026.</p>
+  <h2>Toán tổng hợp</h2><p>${MATH.length} câu: số thập phân, đổi đơn vị diện tích, hình học và bài toán có lời văn. Thời gian gợi ý 35 phút · Kiểm tra ngày 22/12/2026.</p>
   <p class="go">Đã xong ${mathDone()}/${MATH.length} · Bắt đầu làm →</p></button>
+  <a class="card green" href="dat-tinh/"><span class="badge">✍️ TOÁN 5 · ĐẶT TÍNH</span>
+  <h2>Đặt tính</h2><p>Điền từng chữ số ngay trong phép tính đặt tính dọc: cộng, trừ, nhân, chia số thập phân, mỗi phép 5 mức, 35 bài một mức. Bài dở được lưu trên máy này.</p>
+  <p class="go">${datTinhLine()} →</p></a>
+  <button class="card orange" data-go="quick"><span class="badge">⚡ TOÁN 5 · LUYỆN NHANH</span>
+  <h2>Luyện nhanh Toán</h2><p>${QUICK.length} câu ngắn: số thập phân, phân số, đổi đơn vị diện tích, hình học và bài toán có lời văn.</p>
+  <p class="go">Đã xong ${quickDone()}/${QUICK.length} · Luyện nhanh →</p></button>
   <p class="note">Đây là <b>đề ôn luyện do thầy Nam soạn</b> để em luyện tập, không phải đề kiểm tra chính thức. Đồng hồ 35 phút chỉ để em tập canh giờ, hết giờ bài vẫn làm tiếp được. Bài dở chỉ lưu trên máy này thôi.</p>`;
   document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{view=b.dataset.go;window.scrollTo(0,0);render()});
 }
@@ -405,6 +518,8 @@ function render(){
   if(view==="math")renderMath();
   else if(view==="read")renderRead();
   else if(view==="write")renderWrite();
+  else if(view==="quick")renderQuick();
+  else if(view==="quickResult")renderQuickResult();
   else if(view==="mathResult")renderResult("math");
   else if(view==="readResult")renderResult("read");
   else renderHome();
