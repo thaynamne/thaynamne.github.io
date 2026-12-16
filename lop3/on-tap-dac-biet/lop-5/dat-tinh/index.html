@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="vi" data-game="dat-tinh-lop5-on-tap-dac-biet" data-art-base="../../../../assets/game-art/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFF6E5">
+<title>Đặt tính số thập phân · Ôn tập đặc biệt lớp 5 — Thầy Nam Nè!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../assets/game-dat-tinh/style.css">
+<link rel="stylesheet" href="../../../../assets/game-art/game-art.css">
+</head>
+<body class="has-art">
+
+<svg class="deco" style="top:5%;left:3%" width="120" viewBox="0 0 100 60"><path d="M25 50a18 18 0 0 1 2-36 22 22 0 0 1 42 4 15 15 0 0 1 6 32z" fill="#fff"/></svg>
+<svg class="deco" style="top:10%;right:4%;animation-delay:2s" width="64" viewBox="0 0 100 100"><path d="M50 5l13 30 32 3-24 21 7 32-28-17-28 17 7-32L5 38l32-3z" fill="#FFD93D"/></svg>
+<svg class="deco" style="bottom:10%;left:4%;animation-delay:1s" width="100" viewBox="0 0 100 100"><path d="M70 10c20 10 25 40 10 60S30 95 15 75 10 25 30 12s30-8 40-2z" fill="#6BCB77"/></svg>
+<svg class="deco" style="bottom:16%;right:6%;animation-delay:3s" width="80" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#4D96FF"/></svg>
+
+<section id="screen-home" class="screen on">
+  <div class="home-wrap">
+    <a class="back-hub" href="../">← Về trang lớp</a>
+    <div class="home-hero has-banner">
+      <img class="hero-banner" src="../../../../assets/game-art/banner-dat-tinh-lop5.webp" alt="Đặt tính lớp 5 — Thầy Nam Nè!" width="1280" height="720">
+      <div class="sr-only"><div class="brand brand-text">THẦY NAM NÈ!</div>
+      <h1 id="home-title">Điền số vào phép tính đặt tính</h1>
+      <p id="home-sub">Kết nối tri thức</p></div>
+    </div>
+    <div id="modes-wrap">
+      <div class="modes" id="modes"></div>
+      <div class="howto">
+        <h3>Cách chơi</h3>
+        <p>Em điền từng chữ số theo đúng thứ tự các bước. Ô đang làm sẽ sáng lên; chưa tới lượt thì chưa điền được. Sai sẽ có lời giải thích. Gợi ý có 3 tầng: hỏi gợi mở, rồi phép tính, rồi mới nói đáp án.</p>
+        <div class="rules"><b>Luật sao:</b> mỗi bài 3 sao. Sai 1–2 lần mất 1 sao, sai từ 3 lần mất 2 sao. Gợi ý tầng 2 mất 1 sao, tầng 3 (đáp án) mất 2 sao. Làm hoàn hảo (không sai, không xem đáp án) được đủ sao và “Xuất sắc!”.</div>
+      </div>
+    </div>
+    <div class="home-foot">Thầy Nam Nè! · Vui học</div>
+  </div>
+</section>
+
+<section id="screen-levels" class="screen">
+  <div class="home-wrap">
+    <button class="back-hub" id="btn-back-levels" type="button">← Chọn phép tính</button>
+    <div class="home-hero has-banner">
+      <img class="levels-art" src="../../../../assets/game-art/levels.webp" alt="Chọn mức">
+      <div class="sr-only"><div class="brand brand-text">THẦY NAM NÈ!</div>
+      <h1 id="levels-title">Chọn mức</h1></div>
+    </div>
+    <div class="levels" id="levels-list"></div>
+    <div class="rules"><b>Luật sao:</b> mỗi bài 3 sao. Càng ít sai, càng nhiều sao. Gợi ý tầng 1 (hỏi gợi mở) không mất sao.</div>
+  </div>
+</section>
+
+<section id="screen-play" class="screen">
+  <div class="topbar">
+    <button class="icon-btn" id="btn-back" type="button" title="Quay lại">←</button>
+    <div class="top-meta">
+      <div class="lvname" id="lv-name">Mức 1</div>
+      <div class="stats">
+        <span class="chip" id="chip-progress">Bài 1 / 5</span>
+        <span class="chip" id="chip-score">⭐ 0</span>
+      </div>
+    </div>
+    <button class="icon-btn" id="btn-mute" type="button" title="Bật/tắt âm thanh">🔊</button>
+  </div>
+  <div class="play-body" id="play-body">
+    <div class="prompt" id="prompt">Đặt tính</div>
+    <div class="step-bar" id="step-bar"></div>
+    <div class="rewrite" id="rewrite" style="display:none"></div>
+    <div class="board-card">
+      <div class="board-scroll">
+        <div class="board" id="board" aria-label="Đặt tính"></div>
+      </div>
+      <div class="result-line" id="result-line"></div>
+      <div class="note-under" id="note-under" style="display:none"></div>
+    </div>
+    <div class="hint-box">
+      <div class="mascot" aria-hidden="true"><img src="../../../../assets/game-art/mascot.webp" alt="" width="52" height="91"></div>
+      <div class="hint-text" id="hint-text"><span class="ask">Điền số vào ô đang sáng nhé!</span></div>
+      <button class="hint-btn" id="btn-hint" type="button">💡 Gợi ý</button>
+    </div>
+    <div class="side">
+      <div class="next-row"><button class="next-btn" id="btn-next" type="button">Bài tiếp theo →</button></div>
+      <div class="pad" id="pad">
+        <div class="pad-grid">
+          <button class="pad-key" data-k="1">1</button>
+          <button class="pad-key" data-k="2">2</button>
+          <button class="pad-key" data-k="3">3</button>
+          <button class="pad-key" data-k="4">4</button>
+          <button class="pad-key" data-k="5">5</button>
+          <button class="pad-key" data-k="6">6</button>
+          <button class="pad-key" data-k="7">7</button>
+          <button class="pad-key" data-k="8">8</button>
+          <button class="pad-key" data-k="9">9</button>
+          <button class="pad-key comma" id="pad-comma" data-k="," style="display:none">,</button>
+          <button class="pad-key" data-k="0">0</button>
+          <button class="pad-key del" data-k="del" aria-label="Xóa">⌫</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<img id="ok-stamp" class="ok-stamp" alt="Giỏi lắm!" src="../../../../assets/game-art/celebrate-ok.webp">
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal">
+    <div class="confetti" id="confetti"></div>
+    <img id="win-art" class="win-art" alt="">
+    <div class="brand brand-text">THẦY NAM NÈ!</div>
+    <h2 id="win-title">Xuất sắc!</h2>
+    <div class="big-stars" id="win-stars">★★★</div>
+    <p id="win-text"></p>
+    <div class="actions" id="win-actions"></div>
+  </div>
+</div>
+
+<script src="../../../../assets/game-dat-tinh/engine.js"></script>
+<script src="../../../../assets/game-dat-tinh/game.js"></script>
+
+<script>
+/* Vá hiển thị riêng trang này: engine dùng chung bỏ số 0 trước dấu phẩy ở toán hạng
+   (0,6 hiện thành ,6). Bổ sung ô 0 cho sẵn, không sửa assets dùng chung, không đổi bước điền. */
+(function(){
+  var T=window.DatTinh; if(!T)return;
+  function fix(t){
+    if(!t||t.layout!=='column'||!t.grid)return t;
+    t.grid.forEach(function(row,r){
+      row.forEach(function(c,ci){
+        if(c&&c.role==='comma'&&c.given&&ci>0&&!row[ci-1]&&row.some(function(x){return x&&x.role==='operand'}))
+          row[ci-1]={r:r,c:ci-1,value:0,role:'operand',given:true,fill:false,hint:'',ghost:false};
+      });
+    });
+    return t;
+  }
+  ['buildAdd','buildSub','buildMul','buildDivDec'].forEach(function(k){
+    var f=T[k]; if(f)T[k]=function(){return fix(f.apply(T,arguments))};
+  });
+  var g=T.generateLevel;
+  T.generateLevel=function(){return g.apply(T,arguments).map(fix)};
+})();
+</script>
+<script>DatTinhGame.boot({grade:5, title:'Đặt tính số thập phân', subtitle:'Toán 5 · Cộng, trừ, nhân, chia số thập phân — thẳng cột dấu phẩy. Bài dở được lưu trên máy này.', back:'../', backLabel:'← Khu lớp 5'});</script>
+<script>
+/* Lớp lưu tiến độ RIÊNG cho Khu lớp 5 — không sửa engine.js/game.js dùng chung.
+   Lưu nguyên bộ bài đang làm (engine sinh ngẫu nhiên) + phép/mức/bài/ô đã điền,
+   nên tải lại khôi phục đúng phép tính và các chữ số đã đúng. */
+(function(){
+  var KEY='onTapDacBietLop5DatTinh_v1';
+  var G=window.DatTinhGame, st=G.state, restoring=false, last='';
+  var bl=document.getElementById('btn-back-levels'); if(bl)bl.textContent='← Chọn phép tính';
+  function read(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+  function snapshot(){
+    if(restoring||!st.op||!st.problems||!st.problems.length||st.screen!=='play')return;
+    var status={},values={};
+    Object.keys(st.status).forEach(function(k){if(st.status[k]==='ok'){status[k]='ok';values[k]=st.values[k]}});
+    var d={v:1,op:st.op,level:st.level,index:st.index,problems:st.problems,status:status,values:values,
+      tried:st.tried,mistakes:st.mistakes,maxHintTier:st.maxHintTier,score:st.score,stars:st.stars,
+      doneProblem:!!st.doneProblem,ts:Date.now()};
+    var j; try{j=JSON.stringify(d)}catch(e){return}
+    if(j===last)return; last=j;
+    try{localStorage.setItem(KEY,j)}catch(e){}
+  }
+  setInterval(snapshot,400);
+  document.addEventListener('click',function(){setTimeout(snapshot,60)},true);
+  document.addEventListener('keydown',function(){setTimeout(snapshot,60)},true);
+  window.addEventListener('pagehide',snapshot);
+
+  function expected(o){
+    var cell=st.tab.grid[o.r][o.c];
+    if(o.mark==='phay'||o.kind==='phay')return ',';
+    if(o.mark)return 1;
+    return cell.value;
+  }
+  function restore(d){
+    restoring=true;
+    st.op=d.op; st.level=d.level; st.problems=d.problems;
+    st.score=d.score||0; st.stars=d.stars||[];
+    ['home','levels','play'].forEach(function(n){
+      document.getElementById('screen-'+n).classList.toggle('on',n==='play')});
+    st.screen='play';
+    G.loadProblem(Math.min(d.index||0,d.problems.length-1));
+    st.status=Object.assign({},d.status); st.values=Object.assign({},d.values);
+    st.tried=d.tried||{}; st.mistakes=d.mistakes||0; st.maxHintTier=d.maxHintTier||0;
+    st.score=d.score||0; st.stars=d.stars||[];
+    var open=G.firstOpen();
+    if(!open){
+      /* Bài đã xong: gỡ ô đúng cuối rồi điền lại qua chính game để bảng vẽ lại
+         và nút Bài tiếp theo hiện đúng như lúc làm thật. */
+      var order=st.tab.order, o=order[order.length-1];
+      var k=o.r+','+o.c+(o.mark?':nho':'');
+      delete st.status[k]; delete st.values[k];
+      st.score=Math.max(0,st.score-(st.tried[k]?5:10));
+      restoring=false;
+      G.inputDigit(String(expected(o)));
+    }else{
+      /* Phím xóa của game vẽ lại bảng mà không đụng ô đã đúng. */
+      restoring=false;
+      var del=document.querySelector('#pad .pad-key[data-k="del"]');
+      if(del)del.click();
+    }
+    last=''; snapshot();
+  }
+  var d=read();
+  if(d&&d.op&&d.problems&&d.problems.length){
+    var names={add:'Cộng',sub:'Trừ',mul:'Nhân',div:'Chia'};
+    var wrap=document.getElementById('modes-wrap');
+    var bar=document.createElement('div');
+    bar.id='resume-bar';
+    bar.style.cssText='background:#e9f8eb;border:3px solid #3db85a;border-radius:20px;padding:16px 18px;margin:0 0 16px;font-weight:800';
+    bar.innerHTML='<div style="font-size:19px;margin-bottom:10px">📌 Bài dở của em: '+names[d.op]+
+      ' · Mức '+d.level+' · Bài '+((d.index||0)+1)+'/'+d.problems.length+'</div>'+
+      '<button id="btn-resume" type="button" style="border:0;background:#2e8b47;color:#fff;border-radius:14px;padding:13px 20px;font:inherit;font-weight:900;cursor:pointer;min-height:54px;margin-right:8px">Tiếp tục bài dở →</button>'+
+      '<button id="btn-clear-progress" type="button" style="border:2px solid #ffb3b3;background:#fff;color:#c62828;border-radius:14px;padding:11px 16px;font:inherit;font-weight:900;cursor:pointer;min-height:54px">Xóa tiến độ</button>'+
+      '<div style="font-size:15px;margin-top:8px">Tiến độ chỉ lưu trên máy này. Chọn phép khác ở dưới sẽ bắt đầu bộ bài mới.</div>';
+    wrap.parentNode.insertBefore(bar,wrap);
+    document.getElementById('btn-resume').addEventListener('click',function(){restore(read()||d)});
+    document.getElementById('btn-clear-progress').addEventListener('click',function(){
+      try{localStorage.removeItem(KEY)}catch(e){}
+      last=''; bar.remove();
+    });
+  }
+})();
+</script>
+
+<script src="../../../../assets/game-art/game-art.js"></script>
+</body>
+</html>
