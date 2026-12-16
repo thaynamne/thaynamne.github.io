@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nối bài toán với biểu thức — Ôn thi lớp 3</title>
+<title>Biểu thức — Lớp 3</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#fff6e5;color:#263238}
 main{max-width:760px;margin:0 auto;padding:16px 14px 36px}
@@ -82,7 +82,7 @@ function render(){
  }else{
   body=`<div class="calc">${expr(q)}<br>= ${q.a-q.b} : ${q.c}<br>= ${v} ${q.u}</div>`;
  }
- app.innerHTML=`<h1>Nối bài toán với biểu thức</h1>
+ app.innerHTML=`<h1>Biểu thức</h1>
  <button class="problem ${s.selected?"selected":""}" id="problem" aria-pressed="${s.selected}">${esc(q.t)}</button>
  ${body}<div id="feedback" class="${s.feedbackKind||""}" role="status">${esc(s.feedback||"")}</div>
  <div class="actions">${s.phase!=="done"?'<button class="secondary" id="hint">💡 Gợi ý</button>':""}
