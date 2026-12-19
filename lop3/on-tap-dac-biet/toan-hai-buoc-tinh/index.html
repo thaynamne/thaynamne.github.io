@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fff6e5"><title>Bài toán hai bước tính lớp 3 — Ôn tập đặc biệt — Thầy Nam Nè</title>
+<meta name="theme-color" content="#fff6e5"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><title>Bài toán hai bước tính lớp 3 — Ôn tập đặc biệt — Thầy Nam Nè</title>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:'Nunito','Be Vietnam Pro',system-ui,sans-serif;background:#fff6e5;color:#302947;font-size:18px}
@@ -25,7 +25,7 @@ input.correct{border-color:#3db85a;background:#e9f8eb}input.wrong{border-color:#
 </style></head><body><main>
 <nav class="topnav"><a class="back" href="../">← Ôn tập đặc biệt</a><a class="back" href="../../">Trang lớp 3</a></nav>
 <h1>🧮 Bài toán hai bước tính</h1>
-<p class="sub">16 bài. Em tìm số ở bước 1, tính bước 2, rồi điền khuyết phép tính và lời giải để hoàn thành bài nhé. Làm đúng hết mới được qua bài tiếp theo.</p>
+<p class="sub">16 bài. Dưới mỗi bài toán là bài giải điền khuyết: em điền phép tính trước, lời giải sau. Làm đúng hết mới được qua bài tiếp theo.</p>
 <div class="bar"><i id="bar"></i></div><p class="progress" id="progress"></p>
 <div id="app"></div>
 <div class="navrow"><button class="btn soft" id="prev">← Bài trước</button><button class="btn" id="next">Bài tiếp theo →</button></div>
@@ -61,21 +61,10 @@ function render(){
  document.getElementById('bar').style.width=(doneCount()/16*100)+'%';
  document.getElementById('progress').textContent=`Bài ${i+1}/16 · Đã xong ${doneCount()}/16`;
  document.getElementById('prev').disabled=i===0;const nextBtn=document.getElementById('next');nextBtn.disabled=i===15||!state.fillDone[i];nextBtn.textContent=i===15?'Bài cuối rồi':state.fillDone[i]?'Bài tiếp theo →':'🔒 Làm đúng bài này mới qua bài';
- let steps=p.steps.map((s,j)=>{
-  const locked=j===1&&d[0]!=String(s0(i));
-  const hint=h[j]===1?`<div class="hint">Gợi ý: em cần tìm “${s.label.replace(/ là:$/,'').toLowerCase()}” trước nhé.</div>`:h[j]>=2?`<div class="hint">Gợi ý phép tính: ${s.expr.split('=')[0].trim()} = ?</div>`:'';
-  return `<section class="step"><h2>Bước ${j+1}: ${s.label.replace(/ là:$/,'')} là bao nhiêu?</h2>
-  <div class="row"><input id="in${j}" inputmode="numeric" autocomplete="off" value="${d[j]||''}" ${locked?'disabled':''} aria-label="Đáp số bước ${j+1}">
-  <button class="btn" onclick="check(${j})" ${locked?'disabled':''}>Kiểm tra</button>
-  <button class="hintbtn" onclick="hint(${j})">💡 Gợi ý</button></div>${hint}<p class="fb" id="fb${j}"></p></section>`}).join('');
- const bothCorrect=d[0]==String(p.steps[0].value)&&d[1]==String(p.steps[1].value);
- const final=bothCorrect?finalHTML(i):'';
- const sol=state.fillDone[i]?`<div class="solution">🎉 Em đã hoàn thành bài giải rồi!<br>${p.steps.map((s,j)=>s.expr+'<br>'+SENTENCES[i][j].replace('{s}','3/2').replace('{v}',s.value)).join('<br>')}</div>`:'';
- app.innerHTML=`<article class="panel"><span class="badge">BÀI ${i+1}</span><p class="problem">${bold(p.text)}</p>${steps}${final}${sol}</article>`;
- document.querySelectorAll('[data-fill]').forEach(el=>{el.addEventListener('input',()=>{state.fill[i]=state.fill[i]||{};state.fill[i][el.dataset.fill]=el.value.replace(/[^0-9]/g,'');el.value=state.fill[i][el.dataset.fill];save()})});
- document.querySelectorAll('[data-fill-select]').forEach(el=>{el.addEventListener('change',()=>{state.fill[i]=state.fill[i]||{};state.fill[i][el.dataset.fillSelect]=el.value;save()})});
- [0,1].forEach(j=>{const el=document.getElementById('in'+j);el.addEventListener('input',()=>{state.draft[i]=state.draft[i]||['',''];state.draft[i][j]=el.value.replace(/[^0-9]/g,'');el.value=state.draft[i][j];save()});
- el.addEventListener('keydown',e=>{if(e.key==='Enter')check(j)})});
+ const final=finalHTML(i);
+ app.innerHTML=`<article class="panel"><span class="badge">BÀI ${i+1}</span><p class="problem">${bold(p.text)}</p>${final}</article>`;
+ document.querySelectorAll('[data-fill]').forEach(el=>{el.addEventListener('input',()=>{state.fill[i]=state.fill[i]||{};state.fill[i][el.dataset.fill]=el.value.replace(/[^0-9]/g,'');el.value=state.fill[i][el.dataset.fill];if(state.fillDone[i]){delete state.fillDone[i];const nb=document.getElementById('next');nb.disabled=true;nb.textContent='🔒 Làm đúng bài này mới qua bài'}save()})});
+ document.querySelectorAll('[data-fill-select]').forEach(el=>{el.addEventListener('change',()=>{state.fill[i]=state.fill[i]||{};state.fill[i][el.dataset.fillSelect]=el.value;if(state.fillDone[i]){delete state.fillDone[i];const nb=document.getElementById('next');nb.disabled=true;nb.textContent='🔒 Làm đúng bài này mới qua bài'}save()})});
 }
 function s0(i){return PROBLEMS[i].steps[0].value}
 function check(j){const i=state.cur,el=document.getElementById('in'+j),fb=document.getElementById('fb'+j),v=Number(el.value);
@@ -96,8 +85,8 @@ function calcHTML(i,j){const e=parseExpr(PROBLEMS[i].steps[j].expr);
  const left=e.a===first?blank(i,'c1a','Điền số lấy từ bước 1 vào phép tính bước 2'):e.a;
  const right=e.b===first&&e.a!==first?blank(i,'c1a','Điền số lấy từ bước 1 vào phép tính bước 2'):e.b;
  return `${left} ${e.op} ${right} = ${blank(i,'c1','Điền kết quả phép tính bước 2')}`}
-function finalHTML(i){return `<section class="final"><h2>✏️ Hoàn thành bài giải</h2><p class="note">Em điền số còn thiếu vào phép tính và lời giải. Mỗi bước làm phép tính trước, rồi điền câu trả lời sau nhé.</p>${[0,1].map(j=>`<div class="fillstep"><h3>Bước ${j+1}</h3><div class="calc">${calcHTML(i,j)}</div><div class="sentence">${sentenceHTML(i,j)}</div></div>`).join('')}<div class="row"><button class="btn" onclick="checkFill()">Kiểm tra bài giải</button><button class="hintbtn" onclick="fillHint()">💡 Gợi ý</button></div><p class="fb" id="fillfb"></p></section>`}
-function fillHint(){const fb=document.getElementById('fillfb');fb.textContent='Gợi ý: kết quả phép tính bước 1 là số em vừa tìm ở bước 1; phép tính bước 2 dùng chính số đó.';fb.className='fb'}
+function finalHTML(i){const h=state.hints[i]||[0,0],p=PROBLEMS[i];return `<section class="final"><h2>✏️ Bài giải điền khuyết</h2><p class="note">Em điền số còn thiếu vào phép tính và lời giải. Mỗi bước làm phép tính trước, rồi điền câu trả lời sau nhé.</p>${[0,1].map(j=>{const hint=h[j]===1?`<div class="hint">Gợi ý: em cần tìm “${p.steps[j].label.replace(/ là:$/,'').toLowerCase()}” nhé.</div>`:h[j]>=2?`<div class="hint">Gợi ý phép tính: ${p.steps[j].expr.split('=')[0].trim()} = ?</div>`:'';return `<div class="fillstep"><h3>Bước ${j+1}</h3><div class="calc">${calcHTML(i,j)}</div><div class="sentence">${sentenceHTML(i,j)}</div><button class="hintbtn" onclick="hint(${j})">💡 Gợi ý bước ${j+1}</button>${hint}</div>`}).join('')}<div class="row"><button class="btn" onclick="checkFill()">Kiểm tra bài giải</button></div><p class="fb" id="fillfb">${state.fillDone[i]?'🎉 Đúng hết rồi! Em đã hoàn thành bài giải.':''}</p></section>`}
+function fillHint(){const fb=document.getElementById('fillfb');fb.textContent='Gợi ý: số còn thiếu ở phép tính bước 2 là kết quả của phép tính bước 1.';fb.className='fb'}
 function checkFill(){const i=state.cur,f=state.fill[i]||{},p=PROBLEMS[i];
  const expected={c0:String(p.steps[0].value),v0:String(p.steps[0].value),c1a:String(p.steps[0].value),c1:String(p.steps[1].value),v1:String(p.steps[1].value)};
  if(i===3)expected.s0='3/2';
