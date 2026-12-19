@@ -768,5 +768,190 @@ window.MATCH_LESSONS=[
    "Chiếc đèn mô hình được bán cho toàn bộ học sinh trong trường",
    "Thảo tháo tấm pin trên mái trường xuống để làm mô hình"
   ]
+ },
+ {
+  "date": "2026-12-20",
+  "distractors": [
+   "Chiều chủ nhật ở công viên",
+   "Đá bóng, bơi lội và cờ vua",
+   "Mười cái rồi dây vướng vào chân",
+   "Vì lớp bạn bỏ cuộc giữa chừng"
+  ],
+  "grade": 3,
+  "id": "2026-12-20-lop3-ngay-hoi-the-thao-o-san-truong",
+  "pairs": [
+   {
+    "answer": "Sáng thứ bảy ở sân trường",
+    "evidence": "Sáng thứ bảy, sân trường rực rỡ cờ hoa",
+    "hint": "Em đọc câu đầu tiên của bài nhé.",
+    "prompt": "Ngày hội thể thao diễn ra khi nào?"
+   },
+   {
+    "answer": "Nhảy dây, kéo co và chạy tiếp sức",
+    "evidence": "ba trò chơi: nhảy dây, kéo co và chạy tiếp sức",
+    "hint": "Em tìm câu có chữ “ba trò chơi”.",
+    "prompt": "Lớp của An tham gia những trò chơi nào?"
+   },
+   {
+    "answer": "Khởi động kĩ, uống nước và cổ vũ vui vẻ",
+    "evidence": "khởi động kĩ, uống nước vừa đủ và cổ vũ bạn bằng lời nói vui vẻ",
+    "hint": "Em nhớ lời dặn của cô ở đoạn đầu.",
+    "prompt": "Cô giáo dặn cả lớp điều gì trước khi thi?"
+   },
+   {
+    "answer": "Ba mươi cái, dây không vướng chân",
+    "evidence": "Minh nhảy liên tục ba mươi cái mà dây không vướng chân",
+    "hint": "Em tìm tên bạn Minh trong bài.",
+    "prompt": "Minh nhảy dây được bao nhiêu cái liên tục?"
+   },
+   {
+    "answer": "Vì cả đội đoàn kết, bước đều theo nhịp hô",
+    "evidence": "Nhờ đoàn kết, lớp An thắng hiệp kéo co đầu tiên",
+    "hint": "Em đọc câu bắt đầu bằng “Nhờ đoàn kết”.",
+    "prompt": "Vì sao lớp An thắng hiệp kéo co đầu tiên?"
+   },
+   {
+    "answer": "Thể thao giúp khỏe mạnh và bạn bè gắn bó",
+    "evidence": "thể thao không chỉ để giành giải, mà còn giúp cơ thể khỏe mạnh và bạn bè thêm gắn bó",
+    "hint": "Em đọc hai câu cuối của bài.",
+    "prompt": "An hiểu điều gì sau ngày hội thể thao?"
+   }
+  ],
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Sáng thứ bảy, sân trường rực rỡ cờ hoa. Lớp 3/1 của An tham gia ngày hội thể thao với ba trò chơi: nhảy dây, kéo co và chạy tiếp sức. Cô giáo dặn cả lớp khởi động kĩ, uống nước vừa đủ và cổ vũ bạn bằng lời nói vui vẻ.\n\nỞ phần nhảy dây, Minh nhảy liên tục ba mươi cái mà dây không vướng chân. Đến lượt kéo co, các bạn đứng xen kẽ, hai tay nắm chắc sợi dây thừng. Khi tiếng còi vang lên, cả đội cùng nghiêng người về phía sau và bước đều theo nhịp hô của bạn lớp trưởng. Nhờ đoàn kết, lớp An thắng hiệp kéo co đầu tiên.\n\nPhần chạy tiếp sức gay cấn nhất. An cầm gậy chạy thật nhanh rồi trao tận tay cho bạn Hoa ở vạch chờ. Hoa phóng đi như một cơn gió nhỏ. Dù về nhì, cả lớp vẫn vỗ tay thật to vì ai cũng cố gắng hết sức. An hiểu rằng thể thao không chỉ để giành giải, mà còn giúp cơ thể khỏe mạnh và bạn bè thêm gắn bó.",
+  "title": "Ngày hội thể thao ở sân trường",
+  "topic": "Thể thao và sức khỏe"
+ },
+ {
+  "date": "2026-12-20",
+  "distractors": [
+   "Mỗi tuần một lần vào sáng thứ hai",
+   "Giáo viên dạy học ở trường huyện",
+   "Cuốn truyện tranh về siêu anh hùng",
+   "Sách hướng dẫn nuôi cá nước ngọt",
+   "Tại sân trường tiểu học của thôn"
+  ],
+  "grade": 5,
+  "id": "2026-12-20-lop5-tu-sach-di-dong-den-thon-xa",
+  "pairs": [
+   {
+    "answer": "Mỗi tháng một lần",
+    "evidence": "Mỗi tháng một lần, chiếc xe tải nhỏ chở theo tủ sách di động lại dừng dưới gốc đa đầu thôn",
+    "hint": "Hãy tìm cụm chỉ thời gian ở đầu đoạn thứ nhất.",
+    "prompt": "Tủ sách di động đến thôn Đồng Xa bao lâu một lần?"
+   },
+   {
+    "answer": "“Sách đến với mọi nhà”",
+    "evidence": "dòng chữ “Sách đến với mọi nhà” được sơn màu vàng nổi bật",
+    "hint": "Em chú ý chi tiết được đặt trong dấu ngoặc kép.",
+    "prompt": "Dòng chữ trên thành xe là gì?"
+   },
+   {
+    "answer": "Cán bộ thư viện huyện",
+    "evidence": "Chị Lan, cán bộ thư viện huyện, mở các ngăn tủ",
+    "hint": "Nghề của chị Lan được giới thiệu ngay khi chị xuất hiện.",
+    "prompt": "Chị Lan làm công việc gì?"
+   },
+   {
+    "answer": "Giữ sách sạch và trả lại sách",
+    "evidence": "dặn mọi người giữ sách sạch và trả lại vào chuyến xe tháng sau",
+    "hint": "Em tìm lời dặn của chị Lan khi ghi tên người mượn.",
+    "prompt": "Người mượn sách phải làm gì vào chuyến xe tháng sau?"
+   },
+   {
+    "answer": "Cuốn sách về các hành tinh",
+    "evidence": "Bé Súa chọn cuốn sách về các hành tinh vì em mơ ước sau này làm nhà thiên văn",
+    "hint": "Lựa chọn của Súa gắn với ước mơ của em.",
+    "prompt": "Bé Súa chọn cuốn sách về điều gì?"
+   },
+   {
+    "answer": "Sách hướng dẫn chăm sóc cây cà phê",
+    "evidence": "Ông Páo mượn sách hướng dẫn chăm sóc cây cà phê",
+    "hint": "Em phân biệt sách của ông Páo với sách của bà Mị.",
+    "prompt": "Ông Páo mượn loại sách nào?"
+   },
+   {
+    "answer": "Tại nhà văn hóa của thôn",
+    "evidence": "lập một góc đọc nhỏ tại nhà văn hóa",
+    "hint": "Chị Lan hướng dẫn thanh niên trong thôn lập góc đọc ở một nơi sinh hoạt chung.",
+    "prompt": "Góc đọc nhỏ được lập ở đâu?"
+   },
+   {
+    "answer": "Một cánh cửa nhỏ mở ra thế giới",
+    "evidence": "mỗi cuốn sách giống như một cánh cửa nhỏ",
+    "hint": "Em đọc hình ảnh so sánh ở đoạn cuối.",
+    "prompt": "Súa ví mỗi cuốn sách giống như điều gì?"
+   }
+  ],
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Con đường đất dẫn vào thôn Đồng Xa quanh co giữa những ruộng ngô xanh mướt. Mỗi tháng một lần, chiếc xe tải nhỏ chở theo tủ sách di động lại dừng dưới gốc đa đầu thôn. Trên thành xe, dòng chữ “Sách đến với mọi nhà” được sơn màu vàng nổi bật. Chỉ ít phút sau, trẻ em và người lớn đã tụ tập đông đủ, ai cũng háo hức chờ đến lượt chọn sách.\n\nChị Lan, cán bộ thư viện huyện, mở các ngăn tủ xếp đầy truyện tranh, sách khoa học, sách dạy trồng trọt và cả những cuốn atlas nhiều hình ảnh. Chị ghi tên người mượn vào sổ, dặn mọi người giữ sách sạch và trả lại vào chuyến xe tháng sau. Với những em chưa biết đọc, chị kể một câu chuyện ngắn rồi tặng mỗi em một tờ giấy vẽ để các em tự sáng tạo nhân vật mình yêu thích.\n\nBé Súa chọn cuốn sách về các hành tinh vì em mơ ước sau này làm nhà thiên văn. Ông Páo mượn sách hướng dẫn chăm sóc cây cà phê, còn bà Mị thích cuốn truyện dân gian có chữ in to, dễ đọc. Không chỉ mang sách đến, chị Lan còn hướng dẫn các anh chị thanh niên trong thôn lập một góc đọc nhỏ tại nhà văn hóa. Góc đọc có bàn ghế cũ được sửa lại, vài chậu hoa và bảng ghi lịch mở cửa vào chiều thứ bảy, chủ nhật.\n\nKhi mặt trời xuống sau dãy núi, chiếc xe rời thôn, để lại sau lưng tiếng cười và những cuốn sách được ôm chặt trong tay. Súa đứng nhìn theo, lòng đầy háo hức. Em biết rằng mỗi cuốn sách giống như một cánh cửa nhỏ: chỉ cần mở ra, em có thể đi đến những vùng đất xa xôi, gặp những con người mới và nuôi lớn ước mơ của chính mình. Từ ngày có tủ sách di động, thôn Đồng Xa dường như gần hơn với thế giới rộng lớn bên ngoài.",
+  "title": "Tủ sách di động đến thôn xa",
+  "topic": "Cộng đồng và tri thức"
+ },
+ {
+  "date": "2026-12-20",
+  "distractors": [
+   "Trên sân thượng của nhà văn hóa",
+   "Hình con bướm vàng rất lớn",
+   "Chạy xuôi chiều gió và giật dây thật mạnh",
+   "Vì trời bỗng đổ mưa rất to",
+   "Làm một chiếc thuyền giấy thật lớn"
+  ],
+  "grade": 5,
+  "id": "2026-12-20-lop5-nhung-canh-dieu-tren-bai-boi",
+  "pairs": [
+   {
+    "answer": "Trên bãi bồi sau làng",
+    "evidence": "Bãi bồi sau làng trở nên nhộn nhịp khi lũ trẻ mang diều ra thả",
+    "hint": "Địa điểm xuất hiện ở đoạn đầu của bài.",
+    "prompt": "Lũ trẻ thả diều ở đâu?"
+   },
+   {
+    "answer": "Giấy báo cũ, khung tre và đuôi vải vụn",
+    "evidence": "Cánh diều của Tuấn làm bằng giấy báo cũ, khung tre chuốt mỏng và chiếc đuôi dài bằng những mảnh vải vụn",
+    "hint": "Em tìm câu miêu tả chiếc diều của Tuấn.",
+    "prompt": "Cánh diều của Tuấn được làm bằng những gì?"
+   },
+   {
+    "answer": "Hình mặt trời đỏ rực",
+    "evidence": "mặt diều vẽ hình mặt trời đỏ rực",
+    "hint": "Chiếc diều của Mai nhỏ hơn và có hình vẽ nổi bật.",
+    "prompt": "Mặt diều của Mai vẽ hình gì?"
+   },
+   {
+    "answer": "Chạy ngược chiều gió, thả dây từ từ",
+    "evidence": "Tuấn chạy ngược chiều gió, tay thả dây từ từ",
+    "hint": "Em chú ý hướng chạy và cách thả dây của Tuấn.",
+    "prompt": "Tuấn làm gì để diều bay lên?"
+   },
+   {
+    "answer": "Vì dây diều của Mai bị rối",
+    "evidence": "Mai chưa thả được ngay vì dây bị rối",
+    "hint": "Nguyên nhân được nêu ngay sau khi diều Tuấn bay lên.",
+    "prompt": "Vì sao lúc đầu Mai chưa thả được diều?"
+   },
+   {
+    "answer": "Gỡ nút thắt và chỉ cách giữ dây",
+    "evidence": "Tuấn hạ thấp diều của mình, chạy lại giúp bạn gỡ từng nút thắt. Cậu còn chỉ Mai cách giữ dây không quá căng",
+    "hint": "Tuấn giúp bạn bằng cả việc làm và lời chỉ dẫn.",
+    "prompt": "Tuấn giúp Mai bằng cách nào?"
+   },
+   {
+    "answer": "Hồ bột sắn",
+    "evidence": "dán giấy bằng hồ bột sắn để làm diều",
+    "hint": "Em nghe lời kể của ông nội Tuấn.",
+    "prompt": "Ngày xưa, trẻ con trong làng dán diều bằng gì?"
+   },
+   {
+    "answer": "Làm thêm diều hình con cá chép",
+    "evidence": "hẹn cuối tuần sau hai bạn sẽ làm thêm một cánh diều hình con cá chép",
+    "hint": "Lời hẹn nằm ở đoạn cuối của bài.",
+    "prompt": "Tuấn hẹn cuối tuần sau sẽ làm gì cùng Mai?"
+   }
+  ],
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Chiều cuối tuần, gió từ mặt sông thổi vào mát rượi. Bãi bồi sau làng trở nên nhộn nhịp khi lũ trẻ mang diều ra thả. Cánh diều của Tuấn làm bằng giấy báo cũ, khung tre chuốt mỏng và chiếc đuôi dài bằng những mảnh vải vụn mẹ may còn thừa. Diều của Mai nhỏ hơn, mặt diều vẽ hình mặt trời đỏ rực, hai bên gắn thêm đôi cánh giấy màu xanh.\n\nTuấn chạy ngược chiều gió, tay thả dây từ từ. Cánh diều chao nghiêng vài lần rồi vút lên cao, tiếng sáo tre gắn trên diều kêu vi vu như tiếng hát. Mai chưa thả được ngay vì dây bị rối. Thấy vậy, Tuấn hạ thấp diều của mình, chạy lại giúp bạn gỡ từng nút thắt. Cậu còn chỉ Mai cách giữ dây không quá căng, chờ gió đều rồi mới buông tay.\n\nÍt phút sau, cánh diều mặt trời cũng bay lên, lượn vòng bên cạnh diều của Tuấn. Hai đứa trẻ ngửa mặt nhìn theo, cười vang khi hai cánh diều như đang đuổi bắt nhau giữa bầu trời trong xanh. Ở phía xa, ông nội Tuấn ngồi trên bờ cỏ, tay phe phẩy chiếc quạt nan. Ông kể ngày xưa, trẻ con trong làng tự vót tre, dán giấy bằng hồ bột sắn để làm diều. Mỗi mùa gió, cả bãi bồi rợp bóng diều, tiếng sáo hòa với tiếng cười nói rộn ràng.\n\nKhi nắng nhạt dần, Tuấn và Mai thu dây, cẩn thận cuộn lại để diều không bị rách. Mai nói buổi chiều hôm nay vui hơn cả khi xem ti vi ở nhà. Tuấn gật đầu, hẹn cuối tuần sau hai bạn sẽ làm thêm một cánh diều hình con cá chép. Trên đường về, bóng hai đứa trẻ đổ dài trên bãi cỏ. Bầu trời vẫn còn lộng gió, như đang chờ những cánh diều mới mang theo ước mơ tuổi thơ bay cao, bay xa.",
+  "title": "Những cánh diều trên bãi bồi",
+  "topic": "Tuổi thơ và quê hương"
  }
 ];
