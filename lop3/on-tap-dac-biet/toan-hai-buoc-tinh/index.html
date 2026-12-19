@@ -21,6 +21,7 @@ input.correct{border-color:#3db85a;background:#e9f8eb}input.wrong{border-color:#
 .hint{background:#fff7da;border-left:6px solid #ffd43b;padding:12px 15px;border-radius:12px;line-height:1.55;font-weight:700;margin:10px 0}
 .final{border-top:3px solid #ffd43b;background:#fffdf4;border-radius:16px;padding:18px;margin-top:18px}.final h2{margin:0 0 8px;font-size:22px}.final .note{font-weight:700;line-height:1.55;color:#5d5142}.fillstep{border-top:2px dashed #ead9ae;padding:14px 0}.fillstep h3{margin:0 0 10px;font-size:18px}.calc,.sentence{font-size:21px;line-height:2.15;font-weight:800}.calc input,.sentence input,.sentence select{width:92px;padding:7px 8px;font-size:20px;border-radius:11px}.sentence select{font:inherit;font-weight:900;border:2px solid #cbd5e1;background:#fff;text-align:center}.solution{background:#e9f8eb;border-left:6px solid #3db85a;padding:14px 16px;border-radius:12px;line-height:1.65;font-weight:700;margin-top:14px}
 .scratch{margin-top:18px;border:3px dashed #b7d7ff;background:#f7fbff;border-radius:18px;padding:18px}.scratch h2{margin:0 0 6px;font-size:22px}.scratch .note{font-weight:700;color:#5d5142;line-height:1.5}.scratchgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.scratchcard{background:#fff;border:2px solid #dbeafe;border-radius:16px;padding:16px;min-height:330px}.scratchcard h3{margin:0 0 14px;font-size:18px}.digits{display:grid;gap:5px;justify-content:center}.dcell{width:44px;height:50px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900}.dcell.op{justify-content:flex-end;padding-right:4px}input.dcell{padding:0;border:2px dashed #b7c9e2;border-radius:9px;background:#fffdf4}input.dcell:focus{outline:3px solid #ffd43b;border-color:#4d96ff}.carry input.dcell{height:30px;font-size:16px;border-color:#f2d492}.rule{height:4px;background:#302947;border-radius:99px;margin:5px 0}.divwrap{display:grid;grid-template-columns:auto auto;justify-content:center}.divleft{border-right:4px solid #302947;padding-right:10px}.divright{padding-left:10px}.divright .rule{margin:5px 0 8px}.clearbtn{margin-top:14px;background:#fff;color:#246bd1;border:2px solid #b7d7ff;border-radius:999px;padding:9px 15px;font:inherit;font-size:15px;font-weight:900;cursor:pointer;min-height:44px}
+.complete{margin-top:18px;border:3px solid #8fd19b;background:linear-gradient(180deg,#f2fff4,#fff);border-radius:18px;padding:20px;box-shadow:0 8px 22px #2e7d3218}.complete h2{margin:0 0 14px;font-size:23px;color:#1e7a35}.complete-step{background:#fff;border:2px solid #d8f0dc;border-radius:14px;padding:14px 16px;margin:12px 0}.complete-calc{font-size:23px;font-weight:900;letter-spacing:.2px}.complete-step p{font-size:20px;line-height:1.55;font-weight:800;margin:6px 0 0}.copy-note{background:#fff7da;border-left:6px solid #ffd43b;border-radius:12px;padding:13px 15px;font-size:19px;line-height:1.5;font-weight:900;margin:16px 0 0}.complete-link{color:#1e7a35}
 .navrow{display:flex;justify-content:space-between;gap:10px;margin:18px 0;flex-wrap:wrap}.danger{background:#fff;color:#c62828;border:2px solid #ffb3b3}
 @media(max-width:640px){.scratchgrid{grid-template-columns:1fr}}@media(max-width:480px){.panel{padding:17px}.problem{font-size:20px}input{width:150px}.dcell{width:40px;height:46px}input.dcell{width:40px}}
 </style></head><body><main>
@@ -51,6 +52,23 @@ const SENTENCES=[
 ["Có tất cả {v} tờ giấy màu.","Giấy màu còn lại {v} tờ."],
 ["Đoạn dây thứ hai dài {v} cm.","Cả hai đoạn dây dài {v} cm."],
 ["Có tất cả {v} chai nước.","Mỗi lớp nhận được {v} chai nước."]];
+const HINTS=[
+["Mai còn lại bao nhiêu tấm thẻ? Em hãy tìm số thẻ của Mai nhé.","Mỗi hộp có bao nhiêu tấm thẻ? Em hãy tìm số thẻ trong mỗi hộp nhé."],
+["Cuộn dây vàng dài bao nhiêu mét? Em hãy tìm chiều dài của cuộn dây vàng nhé.","Cả hai cuộn dây dài bao nhiêu mét? Em hãy tìm chiều dài của cả hai cuộn dây nhé."],
+["8 hộp có bao nhiêu chiếc bút chì? Em hãy tìm số bút chì trong 8 hộp nhé.","Lúc này có tất cả bao nhiêu chiếc bút chì? Em hãy tìm số bút chì lúc này nhé."],
+["Lớp 3/2 trồng được bao nhiêu cây? Em hãy tìm số cây của lớp 3/2 nhé.","Cả hai lớp trồng được bao nhiêu cây? Em hãy tìm số cây của cả hai lớp nhé."],
+["Mỗi kệ lúc đầu có bao nhiêu quyển sách? Em hãy tìm số sách ở mỗi kệ nhé.","Mỗi kệ còn lại bao nhiêu quyển sách? Em hãy tìm số sách còn lại ở mỗi kệ nhé."],
+["Can lớn có bao nhiêu lít nước? Em hãy tìm số nước trong can lớn nhé.","Cả hai can có tất cả bao nhiêu lít nước? Em hãy tìm số nước trong cả hai can nhé."],
+["Sạp còn lại bao nhiêu ki-lô-gam khoai? Em hãy tìm số khoai còn lại nhé.","Mỗi bao nặng bao nhiêu ki-lô-gam? Em hãy tìm khối lượng của mỗi bao nhé."],
+["Có tất cả bao nhiêu gói bánh? Em hãy tìm số gói bánh nhé.","Mỗi lớp nhận được bao nhiêu gói bánh? Em hãy tìm số bánh của mỗi lớp nhé."],
+["7 xe chở bao nhiêu bạn học sinh? Em hãy tìm số bạn trên 7 xe nhé.","Trên các xe còn lại bao nhiêu bạn học sinh? Em hãy tìm số bạn còn lại nhé."],
+["Cuộn ruy băng tím dài bao nhiêu mét? Em hãy tìm chiều dài của cuộn ruy băng tím nhé.","Cả hai cuộn ruy băng dài bao nhiêu mét? Em hãy tìm chiều dài của cả hai cuộn nhé."],
+["Cửa hàng lúc đầu có bao nhiêu ki-lô-gam gạo? Em hãy tìm số gạo lúc đầu nhé.","Cửa hàng còn lại bao nhiêu ki-lô-gam gạo? Em hãy tìm số gạo còn lại nhé."],
+["Mỗi hộp lúc đầu có bao nhiêu viên bi? Em hãy tìm số bi trong mỗi hộp nhé.","Mỗi hộp lúc này có bao nhiêu viên bi? Em hãy tìm số bi trong mỗi hộp lúc này nhé."],
+["Sạp hoa còn lại bao nhiêu bông hoa? Em hãy tìm số hoa còn lại nhé.","Mỗi bó có bao nhiêu bông hoa? Em hãy tìm số hoa trong mỗi bó nhé."],
+["Có tất cả bao nhiêu tờ giấy màu? Em hãy tìm số tờ giấy màu nhé.","Giấy màu còn lại bao nhiêu tờ? Em hãy tìm số tờ giấy màu còn lại nhé."],
+["Đoạn dây thứ hai dài bao nhiêu xăng-ti-mét? Em hãy tìm chiều dài của đoạn dây thứ hai nhé.","Cả hai đoạn dây dài bao nhiêu xăng-ti-mét? Em hãy tìm chiều dài của cả hai đoạn dây nhé."],
+["Có tất cả bao nhiêu chai nước? Em hãy tìm số chai nước nhé.","Mỗi lớp nhận được bao nhiêu chai nước? Em hãy tìm số chai của mỗi lớp nhé."]];
 const KEY='toan-hai-buoc-tinh-v1';
 let state=JSON.parse(localStorage.getItem(KEY)||'{"cur":0,"done":{},"draft":{},"hints":{},"fill":{},"fillDone":{}}');state.fill=state.fill||{};state.fillDone=state.fillDone||{};state.scratch=state.scratch||{};
 const app=document.getElementById('app');
@@ -62,7 +80,7 @@ function render(){
  document.getElementById('bar').style.width=(doneCount()/16*100)+'%';
  document.getElementById('progress').textContent=`Bài ${i+1}/16 · Đã xong ${doneCount()}/16`;
  document.getElementById('prev').disabled=i===0;const nextBtn=document.getElementById('next');nextBtn.disabled=i===15||!state.fillDone[i];nextBtn.textContent=i===15?'Bài cuối rồi':state.fillDone[i]?'Bài tiếp theo →':'🔒 Làm đúng bài này mới qua bài';
- const final=finalHTML(i)+scratchHTML(i);
+ const final=finalHTML(i)+scratchHTML(i)+completeHTML(i);
  app.innerHTML=`<article class="panel"><span class="badge">BÀI ${i+1}</span><p class="problem">${bold(p.text)}</p>${final}</article>`;
  document.querySelectorAll('[data-fill]').forEach(el=>{el.addEventListener('input',()=>{state.fill[i]=state.fill[i]||{};state.fill[i][el.dataset.fill]=el.value.replace(/[^0-9]/g,'');el.value=state.fill[i][el.dataset.fill];if(state.fillDone[i]){delete state.fillDone[i];const nb=document.getElementById('next');nb.disabled=true;nb.textContent='🔒 Làm đúng bài này mới qua bài'}save()})});
  document.querySelectorAll('[data-scratch]').forEach(el=>{el.addEventListener('input',()=>{state.scratch[i]=state.scratch[i]||{};state.scratch[i][el.dataset.scratch]=el.value.replace(/[^0-9]/g,'').slice(-1);el.value=state.scratch[i][el.dataset.scratch];save();if(el.value){const all=[...document.querySelectorAll('[data-scratch]')];const n=all[all.indexOf(el)+1];if(n&&n.closest('.scratchcard')===el.closest('.scratchcard'))n.focus()}})});
@@ -87,8 +105,10 @@ function calcHTML(i,j){const e=parseExpr(PROBLEMS[i].steps[j].expr);
  const left=e.a===first?blank(i,'c1a','Điền số lấy từ bước 1 vào phép tính bước 2'):e.a;
  const right=e.b===first&&e.a!==first?blank(i,'c1a','Điền số lấy từ bước 1 vào phép tính bước 2'):e.b;
  return `${left} ${e.op} ${right} = ${blank(i,'c1','Điền kết quả phép tính bước 2')}`}
-function finalHTML(i){const h=state.hints[i]||[0,0],p=PROBLEMS[i];return `<section class="final"><h2>✏️ Bài giải</h2><p class="note">Em điền số còn thiếu vào phép tính và lời giải. Mỗi bước làm phép tính trước, rồi điền câu trả lời sau nhé.</p>${[0,1].map(j=>{const hint=h[j]===1?`<div class="hint">Gợi ý: em cần tìm “${p.steps[j].label.replace(/ là:$/,'').toLowerCase()}” nhé.</div>`:h[j]>=2?`<div class="hint">Gợi ý phép tính: ${p.steps[j].expr.split('=')[0].trim()} = ?</div>`:'';return `<div class="fillstep"><h3>Bước ${j+1}</h3><div class="calc">${calcHTML(i,j)}</div><div class="sentence">${sentenceHTML(i,j)}</div><button class="hintbtn" onclick="hint(${j})">💡 Gợi ý bước ${j+1}</button>${hint}</div>`}).join('')}<div class="row"><button class="btn" onclick="checkFill()">Kiểm tra bài giải</button></div><p class="fb" id="fillfb">${state.fillDone[i]?'🎉 Đúng hết rồi!':''}</p></section>`}
+function finalHTML(i){const h=state.hints[i]||[0,0],p=PROBLEMS[i];return `<section class="final"><h2>✏️ Bài giải</h2><p class="note">Em điền số còn thiếu vào phép tính và lời giải. Mỗi bước làm phép tính trước, rồi điền câu trả lời sau nhé.</p>${[0,1].map(j=>{const hint=h[j]===1?`<div class="hint">Gợi ý: ${HINTS[i][j]}</div>`:h[j]>=2?`<div class="hint">Gợi ý phép tính: ${p.steps[j].expr.split('=')[0].trim()} = ?</div>`:'';return `<div class="fillstep"><h3>Bước ${j+1}</h3><div class="calc">${calcHTML(i,j)}</div><div class="sentence">${sentenceHTML(i,j)}</div><button class="hintbtn" onclick="hint(${j})">💡 Gợi ý bước ${j+1}</button>${hint}</div>`}).join('')}<div class="row"><button class="btn" onclick="checkFill()">Kiểm tra bài giải</button></div><p class="fb" id="fillfb">${state.fillDone[i]?'🎉 Đúng hết rồi! <a class="complete-link" href="#complete-solution">Xem bài giải hoàn chỉnh ở cuối trang ↓</a>':''}</p></section>`}
 
+
+function completeHTML(i){if(!state.fillDone[i])return '';const p=PROBLEMS[i];return `<section class="complete" id="complete-solution"><h2>📘 Bài giải hoàn chỉnh</h2>${p.steps.map((step,j)=>`<div class="complete-step"><div class="complete-calc">${step.expr.replace(/\s*\([^)]*\)$/,'')}</div><p>${SENTENCES[i][j].replace('{s}','3/2').replace('{v}',step.value)}</p></div>`).join('')}<p class="copy-note">📒 Em chép bài giải vào vở cho nhớ nhé!</p></section>`}
 function opName(op){return {'+':'phép cộng','−':'phép trừ','×':'phép nhân',':':'phép chia'}[op]}
 function scratchInput(i,key,label,cls=''){const v=(state.scratch[i]||{})[key]||'';return `<input class="dcell ${cls}" data-scratch="${key}" inputmode="numeric" autocomplete="off" maxlength="1" value="${v}" aria-label="${label}">`}
 function digitCells(text,cols){const pad=cols-text.length;return Array.from({length:cols},(_,k)=>`<span class="dcell">${k<pad?'':text[k-pad]}</span>`).join('')}
@@ -117,7 +137,7 @@ function checkFill(){const i=state.cur,f=state.fill[i]||{},p=PROBLEMS[i];
  document.querySelectorAll('[data-fill]').forEach(el=>{const ok=el.value===expected[el.dataset.fill];el.className=ok?'correct':'wrong';if(!ok)all=false});
  document.querySelectorAll('[data-fill-select]').forEach(el=>{const ok=el.value===expected[el.dataset.fillSelect];el.style.borderColor=ok?'#3db85a':'#ff6b6b';el.style.background=ok?'#e9f8eb':'#ffeded';if(!ok)all=false});
  const fb=document.getElementById('fillfb');
- if(all){state.fillDone[i]=true;save();fb.textContent='Đúng hết rồi!';fb.className='fb ok';setTimeout(render,500)}
+ if(all){state.fillDone[i]=true;save();fb.innerHTML='Đúng hết rồi! <a class="complete-link" href="#complete-solution">Xem bài giải hoàn chỉnh ở cuối trang ↓</a>';fb.className='fb ok';setTimeout(render,500)}
  else{fb.textContent='Còn chỗ chưa đúng được tô đỏ. Em sửa đúng hết mới được qua bài tiếp theo nhé.';fb.className='fb no'}}
 function hint(j){const i=state.cur;state.hints[i]=state.hints[i]||[0,0];state.hints[i][j]=Math.min(2,state.hints[i][j]+1);save();render()}
 document.getElementById('prev').onclick=()=>{state.cur--;save();render()};
