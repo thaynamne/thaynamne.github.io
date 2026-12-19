@@ -19,13 +19,13 @@ input.correct{border-color:#3db85a;background:#e9f8eb}input.wrong{border-color:#
 .hintbtn{background:#fff0ce;color:#7a5200;border:0;border-radius:999px;padding:10px 16px;font:inherit;font-size:16px;font-weight:900;cursor:pointer;min-height:46px}
 .fb{min-height:28px;font-weight:900;line-height:1.45;margin:10px 0}.ok{color:#1e7a35}.no{color:#c62828}
 .hint{background:#fff7da;border-left:6px solid #ffd43b;padding:12px 15px;border-radius:12px;line-height:1.55;font-weight:700;margin:10px 0}
-.solution{background:#e9f8eb;border-left:6px solid #3db85a;padding:14px 16px;border-radius:12px;line-height:1.65;font-weight:700;margin-top:14px}
+.final{border-top:3px solid #ffd43b;background:#fffdf4;border-radius:16px;padding:18px;margin-top:18px}.final h2{margin:0 0 8px;font-size:22px}.final .note{font-weight:700;line-height:1.55;color:#5d5142}.fillstep{border-top:2px dashed #ead9ae;padding:14px 0}.fillstep h3{margin:0 0 10px;font-size:18px}.calc,.sentence{font-size:21px;line-height:2.15;font-weight:800}.calc input,.sentence input,.sentence select{width:92px;padding:7px 8px;font-size:20px;border-radius:11px}.sentence select{font:inherit;font-weight:900;border:2px solid #cbd5e1;background:#fff;text-align:center}.solution{background:#e9f8eb;border-left:6px solid #3db85a;padding:14px 16px;border-radius:12px;line-height:1.65;font-weight:700;margin-top:14px}
 .navrow{display:flex;justify-content:space-between;gap:10px;margin:18px 0;flex-wrap:wrap}.danger{background:#fff;color:#c62828;border:2px solid #ffb3b3}
 @media(max-width:480px){.panel{padding:17px}.problem{font-size:20px}input{width:150px}}
 </style></head><body><main>
 <nav class="topnav"><a class="back" href="../">← Ôn tập đặc biệt</a><a class="back" href="../../">Trang lớp 3</a></nav>
 <h1>🧮 Bài toán hai bước tính</h1>
-<p class="sub">16 bài. Em tìm số ở bước 1 trước, rồi mới tính bước 2 nhé. Sai thì sửa lại, không sao đâu!</p>
+<p class="sub">16 bài. Em tìm số ở bước 1, tính bước 2, rồi điền khuyết phép tính và lời giải để hoàn thành bài nhé. Làm đúng hết mới được qua bài tiếp theo.</p>
 <div class="bar"><i id="bar"></i></div><p class="progress" id="progress"></p>
 <div id="app"></div>
 <div class="navrow"><button class="btn soft" id="prev">← Bài trước</button><button class="btn" id="next">Bài tiếp theo →</button></div>
@@ -33,39 +33,83 @@ input.correct{border-color:#3db85a;background:#e9f8eb}input.wrong{border-color:#
 <p class="sub">Tiến độ chỉ lưu trên máy này.</p></main>
 <script>
 const PROBLEMS=[{"text": "Mai có **168 tấm thẻ**. Mai tặng các bạn **48 tấm thẻ**, số thẻ **còn lại** được **chia đều** vào **6 hộp**. Hỏi **mỗi hộp** có bao nhiêu tấm thẻ?", "steps": [{"label": "Số tấm thẻ còn lại là:", "expr": "168 − 48 = 120 (tấm thẻ)", "value": 120}, {"label": "Số tấm thẻ ở mỗi hộp là:", "expr": "120 : 6 = 20 (tấm thẻ)", "value": 20}], "answer": "20 tấm thẻ"}, {"text": "Cuộn dây đỏ dài **96 m**. Cuộn dây vàng dài **giảm đi 4 lần** so với cuộn dây đỏ. Hỏi **cả hai cuộn dây** dài bao nhiêu mét?", "steps": [{"label": "Cuộn dây vàng dài là:", "expr": "96 : 4 = 24 (m)", "value": 24}, {"label": "Cả hai cuộn dây dài là:", "expr": "96 + 24 = 120 (m)", "value": 120}], "answer": "120 m"}, {"text": "Có **8 hộp bút chì**, **mỗi hộp** có **18 chiếc**. Cô giáo mua **thêm 26 chiếc** nữa. Hỏi lúc này có **tất cả** bao nhiêu chiếc bút chì?", "steps": [{"label": "Số bút chì trong 8 hộp là:", "expr": "18 × 8 = 144 (chiếc)", "value": 144}, {"label": "Số bút chì lúc này có tất cả là:", "expr": "144 + 26 = 170 (chiếc)", "value": 170}], "answer": "170 chiếc bút chì"}, {"text": "Lớp 3/1 trồng được **67 cây**. Lớp 3/2 trồng được **nhiều hơn** lớp 3/1 **18 cây**. Hỏi **cả hai lớp** trồng được bao nhiêu cây?", "steps": [{"label": "Số cây lớp 3/2 trồng được là:", "expr": "67 + 18 = 85 (cây)", "value": 85}, {"label": "Số cây cả hai lớp trồng được là:", "expr": "67 + 85 = 152 (cây)", "value": 152}], "answer": "152 cây"}, {"text": "Thư viện xếp **192 quyển sách** đều vào **8 kệ**. Sau đó học sinh mượn **5 quyển** ở **mỗi kệ**. Hỏi **mỗi kệ còn lại** bao nhiêu quyển sách?", "steps": [{"label": "Số quyển sách ở mỗi kệ lúc đầu là:", "expr": "192 : 8 = 24 (quyển)", "value": 24}, {"label": "Số quyển sách mỗi kệ còn lại là:", "expr": "24 − 5 = 19 (quyển)", "value": 19}], "answer": "19 quyển sách"}, {"text": "Can nhỏ có **36 l** nước. Can lớn có số nước **gấp 4 lần** can nhỏ. Hỏi **cả hai can** có **tất cả** bao nhiêu lít nước?", "steps": [{"label": "Số lít nước ở can lớn là:", "expr": "36 × 4 = 144 (l)", "value": 144}, {"label": "Số lít nước ở cả hai can là:", "expr": "36 + 144 = 180 (l)", "value": 180}], "answer": "180 l nước"}, {"text": "Một sạp có **245 kg** khoai, buổi sáng bán được **65 kg**. Số khoai **còn lại** được **chia đều** vào **6 bao**. Hỏi **mỗi bao** nặng bao nhiêu ki-lô-gam?", "steps": [{"label": "Số ki-lô-gam khoai còn lại là:", "expr": "245 − 65 = 180 (kg)", "value": 180}, {"label": "Mỗi bao nặng là:", "expr": "180 : 6 = 30 (kg)", "value": 30}], "answer": "30 kg"}, {"text": "Có **9 thùng bánh**, **mỗi thùng** có **24 gói**. Toàn bộ số bánh được **chia đều** cho **8 lớp**. Hỏi **mỗi lớp** nhận được bao nhiêu gói bánh?", "steps": [{"label": "Số gói bánh có tất cả là:", "expr": "24 × 9 = 216 (gói)", "value": 216}, {"label": "Số gói bánh mỗi lớp nhận được là:", "expr": "216 : 8 = 27 (gói)", "value": 27}], "answer": "27 gói bánh"}, {"text": "Có **7 xe**, **mỗi xe** chở **28 bạn** học sinh. Đến trường, **36 bạn** xuống xe trước. Hỏi trên các xe **còn lại** bao nhiêu bạn học sinh?", "steps": [{"label": "Số bạn học sinh trên 7 xe lúc đầu là:", "expr": "28 × 7 = 196 (bạn)", "value": 196}, {"label": "Số bạn học sinh còn lại là:", "expr": "196 − 36 = 160 (bạn)", "value": 160}], "answer": "160 bạn học sinh"}, {"text": "Cuộn ruy băng xanh dài **135 m**. Cuộn ruy băng tím **ngắn hơn** cuộn xanh **45 m**. Hỏi **cả hai cuộn** ruy băng dài bao nhiêu mét?", "steps": [{"label": "Cuộn ruy băng tím dài là:", "expr": "135 − 45 = 90 (m)", "value": 90}, {"label": "Cả hai cuộn ruy băng dài là:", "expr": "135 + 90 = 225 (m)", "value": 225}], "answer": "225 m"}, {"text": "Một cửa hàng có **6 bao gạo**, **mỗi bao** nặng **35 kg**. Cửa hàng đã bán **75 kg** gạo. Hỏi cửa hàng **còn lại** bao nhiêu ki-lô-gam gạo?", "steps": [{"label": "Số ki-lô-gam gạo lúc đầu là:", "expr": "35 × 6 = 210 (kg)", "value": 210}, {"label": "Số ki-lô-gam gạo còn lại là:", "expr": "210 − 75 = 135 (kg)", "value": 135}], "answer": "135 kg gạo"}, {"text": "Có **288 viên bi** được **chia đều** vào **8 hộp**. Sau đó, **mỗi hộp** được cho **thêm 7 viên bi**. Hỏi lúc này **mỗi hộp** có bao nhiêu viên bi?", "steps": [{"label": "Số viên bi ở mỗi hộp lúc đầu là:", "expr": "288 : 8 = 36 (viên)", "value": 36}, {"label": "Số viên bi ở mỗi hộp lúc này là:", "expr": "36 + 7 = 43 (viên)", "value": 43}], "answer": "43 viên bi"}, {"text": "Một sạp hoa có **156 bông hoa**, buổi sáng bán được **36 bông**. Số hoa **còn lại** được **chia đều** thành **6 bó**. Hỏi **mỗi bó** có bao nhiêu bông hoa?", "steps": [{"label": "Số bông hoa còn lại là:", "expr": "156 − 36 = 120 (bông)", "value": 120}, {"label": "Số bông hoa ở mỗi bó là:", "expr": "120 : 6 = 20 (bông)", "value": 20}], "answer": "20 bông hoa"}, {"text": "Có **8 tập giấy màu**, **mỗi tập** có **32 tờ**. Các bạn đã dùng **48 tờ** để làm thiệp. Hỏi **còn lại** bao nhiêu tờ giấy màu?", "steps": [{"label": "Số tờ giấy màu lúc đầu là:", "expr": "32 × 8 = 256 (tờ)", "value": 256}, {"label": "Số tờ giấy màu còn lại là:", "expr": "256 − 48 = 208 (tờ)", "value": 208}], "answer": "208 tờ giấy màu"}, {"text": "Đoạn dây thứ nhất dài **48 cm**. Đoạn dây thứ hai dài **gấp 3 lần** đoạn dây thứ nhất. Hỏi **cả hai đoạn dây** dài bao nhiêu xăng-ti-mét?", "steps": [{"label": "Đoạn dây thứ hai dài là:", "expr": "48 × 3 = 144 (cm)", "value": 144}, {"label": "Cả hai đoạn dây dài là:", "expr": "48 + 144 = 192 (cm)", "value": 192}], "answer": "192 cm"}, {"text": "Có **7 thùng chai nước**, **mỗi thùng** có **36 chai**. Toàn bộ số chai được **chia đều** cho **9 lớp**. Hỏi **mỗi lớp** nhận được bao nhiêu chai nước?", "steps": [{"label": "Số chai nước có tất cả là:", "expr": "36 × 7 = 252 (chai)", "value": 252}, {"label": "Số chai nước mỗi lớp nhận được là:", "expr": "252 : 9 = 28 (chai)", "value": 28}], "answer": "28 chai nước"}];
+const SENTENCES=[
+["Mai còn lại {v} tấm thẻ.","Mỗi hộp có {v} tấm thẻ."],
+["Cuộn dây vàng dài {v} m.","Cả hai cuộn dây dài {v} m."],
+["8 hộp có {v} chiếc bút chì.","Lúc này có tất cả {v} chiếc bút chì."],
+["Lớp {s} trồng được {v} cây.","Cả hai lớp trồng được {v} cây."],
+["Mỗi kệ lúc đầu có {v} quyển sách.","Mỗi kệ còn lại {v} quyển sách."],
+["Can lớn có {v} l nước.","Cả hai can có tất cả {v} l nước."],
+["Sạp còn lại {v} kg khoai.","Mỗi bao nặng {v} kg."],
+["Có tất cả {v} gói bánh.","Mỗi lớp nhận được {v} gói bánh."],
+["7 xe chở {v} bạn học sinh.","Trên các xe còn lại {v} bạn học sinh."],
+["Cuộn ruy băng tím dài {v} m.","Cả hai cuộn ruy băng dài {v} m."],
+["Cửa hàng lúc đầu có {v} kg gạo.","Cửa hàng còn lại {v} kg gạo."],
+["Mỗi hộp lúc đầu có {v} viên bi.","Mỗi hộp lúc này có {v} viên bi."],
+["Sạp hoa còn lại {v} bông hoa.","Mỗi bó có {v} bông hoa."],
+["Có tất cả {v} tờ giấy màu.","Giấy màu còn lại {v} tờ."],
+["Đoạn dây thứ hai dài {v} cm.","Cả hai đoạn dây dài {v} cm."],
+["Có tất cả {v} chai nước.","Mỗi lớp nhận được {v} chai nước."]];
 const KEY='toan-hai-buoc-tinh-v1';
-let state=JSON.parse(localStorage.getItem(KEY)||'{"cur":0,"done":{},"draft":{},"hints":{}}');
+let state=JSON.parse(localStorage.getItem(KEY)||'{"cur":0,"done":{},"draft":{},"hints":{},"fill":{},"fillDone":{}}');state.fill=state.fill||{};state.fillDone=state.fillDone||{};
 const app=document.getElementById('app');
 function save(){localStorage.setItem(KEY,JSON.stringify(state))}
 function bold(t){return t.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')}
-function doneCount(){return Object.keys(state.done).length}
+function doneCount(){return Object.keys(state.fillDone).length}
 function render(){
  const i=state.cur,p=PROBLEMS[i],d=state.draft[i]||['',''],h=state.hints[i]||[0,0];
  document.getElementById('bar').style.width=(doneCount()/16*100)+'%';
  document.getElementById('progress').textContent=`Bài ${i+1}/16 · Đã xong ${doneCount()}/16`;
- document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===15;
+ document.getElementById('prev').disabled=i===0;const nextBtn=document.getElementById('next');nextBtn.disabled=i===15||!state.fillDone[i];nextBtn.textContent=i===15?'Bài cuối rồi':state.fillDone[i]?'Bài tiếp theo →':'🔒 Làm đúng bài này mới qua bài';
  let steps=p.steps.map((s,j)=>{
-  const locked=j===1&&!(state.done[i]||d[0]==String(s0(i)));
+  const locked=j===1&&d[0]!=String(s0(i));
   const hint=h[j]===1?`<div class="hint">Gợi ý: em cần tìm “${s.label.replace(/ là:$/,'').toLowerCase()}” trước nhé.</div>`:h[j]>=2?`<div class="hint">Gợi ý phép tính: ${s.expr.split('=')[0].trim()} = ?</div>`:'';
   return `<section class="step"><h2>Bước ${j+1}: ${s.label.replace(/ là:$/,'')} là bao nhiêu?</h2>
   <div class="row"><input id="in${j}" inputmode="numeric" autocomplete="off" value="${d[j]||''}" ${locked?'disabled':''} aria-label="Đáp số bước ${j+1}">
   <button class="btn" onclick="check(${j})" ${locked?'disabled':''}>Kiểm tra</button>
   <button class="hintbtn" onclick="hint(${j})">💡 Gợi ý</button></div>${hint}<p class="fb" id="fb${j}"></p></section>`}).join('');
- const sol=state.done[i]?`<div class="solution">🎉 Đúng cả hai bước rồi!<br>${p.steps.map(s=>s.label+' '+s.expr).join('<br>')}<br>Đáp số: ${p.answer}.</div>`:'';
- app.innerHTML=`<article class="panel"><span class="badge">BÀI ${i+1}</span><p class="problem">${bold(p.text)}</p>${steps}${sol}</article>`;
+ const bothCorrect=d[0]==String(p.steps[0].value)&&d[1]==String(p.steps[1].value);
+ const final=bothCorrect?finalHTML(i):'';
+ const sol=state.fillDone[i]?`<div class="solution">🎉 Em đã hoàn thành bài giải rồi!<br>${p.steps.map((s,j)=>s.expr+'<br>'+SENTENCES[i][j].replace('{s}','3/2').replace('{v}',s.value)).join('<br>')}</div>`:'';
+ app.innerHTML=`<article class="panel"><span class="badge">BÀI ${i+1}</span><p class="problem">${bold(p.text)}</p>${steps}${final}${sol}</article>`;
+ document.querySelectorAll('[data-fill]').forEach(el=>{el.addEventListener('input',()=>{state.fill[i]=state.fill[i]||{};state.fill[i][el.dataset.fill]=el.value.replace(/[^0-9]/g,'');el.value=state.fill[i][el.dataset.fill];save()})});
+ document.querySelectorAll('[data-fill-select]').forEach(el=>{el.addEventListener('change',()=>{state.fill[i]=state.fill[i]||{};state.fill[i][el.dataset.fillSelect]=el.value;save()})});
  [0,1].forEach(j=>{const el=document.getElementById('in'+j);el.addEventListener('input',()=>{state.draft[i]=state.draft[i]||['',''];state.draft[i][j]=el.value.replace(/[^0-9]/g,'');el.value=state.draft[i][j];save()});
  el.addEventListener('keydown',e=>{if(e.key==='Enter')check(j)})});
 }
 function s0(i){return PROBLEMS[i].steps[0].value}
 function check(j){const i=state.cur,el=document.getElementById('in'+j),fb=document.getElementById('fb'+j),v=Number(el.value);
  if(el.value===''){fb.textContent='Em nhập một số vào ô rồi bấm Kiểm tra nhé.';fb.className='fb no';return}
- if(v===PROBLEMS[i].steps[j].value){el.className='correct';fb.textContent=j===0?'Đúng rồi! Giờ em tính tiếp bước 2 nhé.':'Đúng rồi!';fb.className='fb ok';
+ if(v===PROBLEMS[i].steps[j].value){el.className='correct';fb.textContent=j===0?'Đúng rồi! Giờ em tính tiếp bước 2 nhé.':'Đúng rồi! Giờ em điền khuyết để hoàn thành bài giải nhé.';fb.className='fb ok';
   state.draft[i]=state.draft[i]||['',''];state.draft[i][j]=el.value;
-  if(j===1)state.done[i]=true;save();setTimeout(render,450);
+  save();setTimeout(render,450);
  }else{el.className='wrong';fb.textContent='Chưa đúng rồi. Em đọc lại đề, chú ý những chữ in đậm, rồi thử lại nhé.';fb.className='fb no'}}
+
+function parseExpr(expr){const m=expr.match(/^(\d+)\s*([+−×:])\s*(\d+)\s*=\s*(\d+)/);return{a:m[1],op:m[2],b:m[3],value:m[4]}}
+function blank(i,key,label){const v=(state.fill[i]||{})[key]||'';return `<input data-fill="${key}" inputmode="numeric" autocomplete="off" value="${v}" aria-label="${label}">`}
+function sentenceHTML(i,j){let t=SENTENCES[i][j];
+ if(t.includes('{s}')){const v=(state.fill[i]||{})['s'+j]||'';t=t.replace('{s}',`<select data-fill-select="s${j}" aria-label="Chọn lớp"><option value="">…</option><option value="3/1" ${v==='3/1'?'selected':''}>3/1</option><option value="3/2" ${v==='3/2'?'selected':''}>3/2</option></select>`)}
+ return t.replace('{v}',blank(i,'v'+j,'Điền số vào lời giải bước '+(j+1)))}
+function calcHTML(i,j){const e=parseExpr(PROBLEMS[i].steps[j].expr);
+ if(j===0)return `${e.a} ${e.op} ${e.b} = ${blank(i,'c0','Điền kết quả phép tính bước 1')}`;
+ const first=String(PROBLEMS[i].steps[0].value);
+ const left=e.a===first?blank(i,'c1a','Điền số lấy từ bước 1 vào phép tính bước 2'):e.a;
+ const right=e.b===first&&e.a!==first?blank(i,'c1a','Điền số lấy từ bước 1 vào phép tính bước 2'):e.b;
+ return `${left} ${e.op} ${right} = ${blank(i,'c1','Điền kết quả phép tính bước 2')}`}
+function finalHTML(i){return `<section class="final"><h2>✏️ Hoàn thành bài giải</h2><p class="note">Em điền số còn thiếu vào phép tính và lời giải. Mỗi bước làm phép tính trước, rồi điền câu trả lời sau nhé.</p>${[0,1].map(j=>`<div class="fillstep"><h3>Bước ${j+1}</h3><div class="calc">${calcHTML(i,j)}</div><div class="sentence">${sentenceHTML(i,j)}</div></div>`).join('')}<div class="row"><button class="btn" onclick="checkFill()">Kiểm tra bài giải</button><button class="hintbtn" onclick="fillHint()">💡 Gợi ý</button></div><p class="fb" id="fillfb"></p></section>`}
+function fillHint(){const fb=document.getElementById('fillfb');fb.textContent='Gợi ý: kết quả phép tính bước 1 là số em vừa tìm ở bước 1; phép tính bước 2 dùng chính số đó.';fb.className='fb'}
+function checkFill(){const i=state.cur,f=state.fill[i]||{},p=PROBLEMS[i];
+ const expected={c0:String(p.steps[0].value),v0:String(p.steps[0].value),c1a:String(p.steps[0].value),c1:String(p.steps[1].value),v1:String(p.steps[1].value)};
+ if(i===3)expected.s0='3/2';
+ let all=true;
+ document.querySelectorAll('[data-fill]').forEach(el=>{const ok=el.value===expected[el.dataset.fill];el.className=ok?'correct':'wrong';if(!ok)all=false});
+ document.querySelectorAll('[data-fill-select]').forEach(el=>{const ok=el.value===expected[el.dataset.fillSelect];el.style.borderColor=ok?'#3db85a':'#ff6b6b';el.style.background=ok?'#e9f8eb':'#ffeded';if(!ok)all=false});
+ const fb=document.getElementById('fillfb');
+ if(all){state.fillDone[i]=true;save();fb.textContent='Đúng hết rồi! Em đã hoàn thành bài giải.';fb.className='fb ok';setTimeout(render,500)}
+ else{fb.textContent='Còn chỗ chưa đúng được tô đỏ. Em sửa đúng hết mới được qua bài tiếp theo nhé.';fb.className='fb no'}}
 function hint(j){const i=state.cur;state.hints[i]=state.hints[i]||[0,0];state.hints[i][j]=Math.min(2,state.hints[i][j]+1);save();render()}
 document.getElementById('prev').onclick=()=>{state.cur--;save();render()};
-document.getElementById('next').onclick=()=>{state.cur++;save();render()};
-document.getElementById('reset').onclick=()=>{if(confirm('Xóa hết tiến độ và làm lại từ đầu?')){state={cur:0,done:{},draft:{},hints:{}};save();render()}};
+document.getElementById('next').onclick=()=>{if(!state.fillDone[state.cur])return;state.cur++;save();render()};
+document.getElementById('reset').onclick=()=>{if(confirm('Xóa hết tiến độ và làm lại từ đầu?')){state={cur:0,done:{},draft:{},hints:{},fill:{},fillDone:{}};save();render()}};
 render();
 </script></body></html>
