@@ -48,17 +48,44 @@ textarea.big{min-height:280px}
 .timer .time{font-size:24px;font-variant-numeric:tabular-nums}
 .saved{font-size:15px;color:#5d5142;font-weight:700;margin-top:8px}
 ul{line-height:1.65;font-weight:600;padding-left:22px}
-@media(max-width:480px){.panel{padding:16px}.reading{font-size:19px}.calc,.divbox{font-size:27px}.tabs{grid-template-columns:1fr}}
+.route{background:#fff;border:3px solid #7c4dbd;border-radius:24px;padding:18px 20px;margin:0 0 18px;box-shadow:0 6px 0 rgba(0,0,0,.08)}
+.route h2{margin:0 0 8px;font-size:24px}.route p{margin:0 0 8px;line-height:1.55;font-weight:650}
+.sec{font-size:24px;margin:24px 0 12px}.settabs,.articletabs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}
+.articletabs{grid-template-columns:repeat(5,1fr)}.settab,.articletab{padding:12px 6px;background:#f1ecff;border:2px solid #ded8ef;border-radius:14px;color:#493679;font:inherit;font-weight:800;cursor:pointer;min-height:56px;line-height:1.3}
+.settab.active,.articletab.active{background:#7c4dbd;border-color:#7c4dbd;color:#fff}
+.outline{width:100%;font:inherit;font-size:17px;line-height:1.5;padding:12px;border:2px solid #c9bfe8;border-radius:14px;background:#fff;min-height:72px;resize:vertical}
+.wordstep{background:#fffdf4;border:2px solid #f0e0b8;border-radius:16px;padding:14px;margin:0 0 14px}
+.expr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.expr input{font:inherit;font-size:20px;font-weight:800;text-align:center;padding:10px 6px;border:2px solid #c9bfe8;border-radius:12px;width:92px;min-height:54px;background:#fff;color:#302947}
+.expr input.op{width:58px}.expr input.ok{border-color:#3db85a;background:#e9f8eb}.expr input.no{border-color:#ff6b6b;background:#ffeded}
+.expr .eq{font-size:24px;font-weight:900}
+.solution{background:#e9f8eb;border-left:6px solid #3db85a;border-radius:12px;padding:12px 16px;line-height:1.65;font-weight:700}.solution .solcalc{display:block;text-align:center;margin-top:4px}.solution .solsent{display:block}.solution .copy{display:block;margin-top:6px;font-weight:600}
+@media(max-width:480px){.panel{padding:16px}.reading{font-size:19px}.calc,.divbox{font-size:27px}.tabs{grid-template-columns:1fr}.articletabs{grid-template-columns:repeat(2,1fr)}.expr input{width:78px}}
 </style></head><body><main id="app"></main>
 <script>
 "use strict";
 const KEY="onTapDacBietLop5_v1";
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
-S.math=S.math||{idx:0,sel:{},tried:{},inputs:{},checked:{},hints:{}};
-S.read=S.read||{idx:0,sel:{},tried:{},hints:{},essays:{},showCriteria:{}};
+const freshQuiz=()=>({idx:0,sel:{},tried:{},inputs:{},checked:{},hints:{}});
+const freshRead=()=>({idx:0,sel:{},tried:{},hints:{},essays:{},showCriteria:{},showText:true});
+S.math=S.math||freshQuiz();
+S.read=S.read||freshRead();
 S.write=S.write||{choice:"A",texts:{},checks:{}};
-S.quick=S.quick||{idx:0,sel:{},tried:{},inputs:{},checked:{},hints:{}};
+S.write.texts=S.write.texts||{};S.write.checks=S.write.checks||{};
+S.write.outlines=S.write.outlines||{};S.write.showOpenings=S.write.showOpenings||{};
+S.quick=S.quick||freshQuiz();
+if(!S.reading)S.reading={choice:0,by:[S.read]};
+S.reading.by=S.reading.by||[S.read];
+while(S.reading.by.length<5)S.reading.by.push(freshRead());
+S.reading.by.forEach(r=>{Object.assign(r,{sel:r.sel||{},tried:r.tried||{},hints:r.hints||{},essays:r.essays||{},showCriteria:r.showCriteria||{}})});
+if(!S.quickSets)S.quickSets={choice:"A",A:S.quick};
+S.quickSets.A=S.quickSets.A||S.quick;
+["B","C"].forEach(k=>{if(!S.quickSets[k])S.quickSets[k]=freshQuiz()});
+S.quickSets.choice=S.quickSets.choice||"A";
+S.lang=S.lang||freshQuiz();
+S.challenge=S.challenge||freshQuiz();
+S.word=S.word||{idx:0,inputs:{},checked:{},hints:{},scratch:{}};
 let view="home";
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const app=document.getElementById("app");
@@ -86,7 +113,7 @@ function bindTimer(){
 }
 
 /* ---------- TOÁN ---------- */
-const MATH=[
+const MATH_OLD=[
 {t:"mc",q:"Chữ số <b>8</b> trong số <b>36,482</b> thuộc hàng nào?",o:["Hàng phần mười","Hàng phần trăm","Hàng phần nghìn","Hàng đơn vị"],a:1,
  h:["Đọc các hàng sau dấu phẩy từ trái sang phải: phần mười, phần trăm, phần nghìn.","Trong 36,482: chữ số 4 ở hàng phần mười. Chữ số 8 đứng ngay sau chữ số 4."],
  e:"Chữ số 8 thuộc hàng phần trăm."},
@@ -148,7 +175,7 @@ const MATH=[
 ];
 
 /* ---------- LUYỆN NHANH TOÁN (12 câu, không tỉ số phần trăm/thể tích/vận tốc) ---------- */
-const QUICK=[
+const QUICK_A=[
 {g:"Số thập phân",t:"mc",q:"Làm tròn số <b>7,486</b> đến hàng phần trăm, em được số nào?",o:["7,48","7,49","7,5","7,486"],a:1,
  h:["Em nhìn chữ số ngay sau hàng phần trăm, tức là chữ số hàng phần nghìn.","Chữ số hàng phần nghìn là 6. Từ 5 trở lên thì em tăng chữ số hàng phần trăm thêm 1."],
  e:"Chữ số hàng phần nghìn là 6 nên 7,486 làm tròn đến hàng phần trăm là 7,49."},
@@ -242,6 +269,617 @@ B:{title:"Đoạn văn nêu cảm xúc, tình cảm về một bài thơ ca ng�
  "<b>Khai triển:</b> Hình ảnh thiên nhiên nào trong bài làm em nhớ nhất? Câu thơ, từ ngữ nào hay? Bài thơ gợi cho em nhớ tới cảnh thật nào, cảm thấy ra sao?",
  "<b>Kết đoạn:</b> Tình cảm của em với thiên nhiên và điều em muốn làm để giữ gìn vẻ đẹp ấy."]}
 };
+// Nội dung Tiếng Việt lớp 5 — bản nháp nâng cấp Khu lớp 5 (19/12/2026)
+// Tự soạn cho luyện tập; chưa publish.
+
+const READ_NEW = [
+  {
+    title: "Buổi trực nhật bất ngờ",
+    genre: "Truyện ngắn",
+    text: `<p>Chiều thứ sáu, lớp 5A ở lại trực nhật. Ngoài sân, mây đen kéo đến rất nhanh, gió thổi mạnh. Bạn trực nhật chính là Khang, còn Nhi được phân công lau bảng và xếp lại góc thư viện.</p>
+<p>Khang quét được nửa lớp thì nghe tiếng <i>lộp độp</i> trên mái tôn. Cậu nhìn ra cửa sổ, thấy mưa bắt đầu rơi dày. Khang vội nói:</p>
+<p>— Nhi ơi, mình đóng cửa sổ phía hành lang trước nhé, kẻo mưa hắt vào sách!</p>
+<p>Nhi gật đầu rồi chạy lại phụ. Hai bạn vừa khép cánh cửa cuối cùng thì đèn trong lớp vụt tắt. Cả phòng tối om, chỉ còn ánh sáng mờ từ sân trường hắt vào. Nhi hơi giật mình, nhưng Khang bình tĩnh lấy chiếc đèn pin nhỏ trong ngăn bàn của cô giáo.</p>
+<p>— Cậu giữ đèn giúp mình, mình quét nốt góc cuối. — Khang nói khẽ.</p>
+<p>Dưới ánh đèn vàng, hai bạn làm việc chậm hơn nhưng cẩn thận hơn. Nhi nhặt từng mẩu giấy vụn, Khang gom rác vào thùng. Khi lau đến góc thư viện, Nhi phát hiện một cuốn truyện bị ướt ở mép bìa. Bạn nhẹ nhàng mở từng trang, dùng khăn giấy thấm nước, sau đó đặt cuốn sách lên bàn khô và ghi một tờ giấy nhắn nhỏ để cô biết.</p>
+<p>Một lát sau, mưa ngớt dần và đèn sáng trở lại. Lớp học sạch sẽ, bàn ghế ngay ngắn, góc thư viện gọn gàng. Cô giáo bước vào, nhìn quanh rồi mỉm cười:</p>
+<p>— Các em đã xử lí rất tốt. Trực nhật không chỉ là quét lớp, mà còn là biết quan tâm đến đồ dùng chung.</p>
+<p>Khang và Nhi nhìn nhau cười. Buổi trực nhật tưởng chỉ có mưa và mất điện, vậy mà lại dạy hai bạn một điều giản dị: <i>khi gặp việc bất ngờ, bình tĩnh và cùng nhau làm thì việc khó cũng trở nên nhẹ nhàng</i>.</p>`,
+    qs: [
+      {t:"mc",q:"Ý chính của truyện là gì?",o:["Mưa lớn làm lớp học bị mất điện.","Khang và Nhi bình tĩnh phối hợp để hoàn thành trực nhật khi gặp sự cố.","Nhi rất thích đọc truyện ở góc thư viện.","Cô giáo để đèn pin trong ngăn bàn."],a:1,h:["Đọc lại phần đầu và phần cuối truyện.","Chú ý việc hai bạn cùng làm khi mưa và mất điện."],e:"Truyện kể hai bạn phối hợp xử lí mưa, mất điện và hoàn thành trực nhật; câu cuối nêu bài học chính."},
+      {t:"mc",q:"Vì sao Khang đề nghị đóng cửa sổ trước khi quét tiếp?",o:["Vì cậu muốn nghỉ ngơi một lúc.","Vì cửa sổ bị hỏng.","Vì mưa có thể hắt vào làm ướt sách.","Vì Nhi không biết đóng cửa sổ."],a:2,h:["Tìm lời nói đầu tiên của Khang.","Lời nói ấy nêu rõ lí do sau từ ‘kẻo’."],e:"Khang nói đóng cửa ‘kẻo mưa hắt vào sách’."},
+      {t:"mc",q:"Từ ‘nhẹ nhàng’ trong câu cuối trái nghĩa với từ nào dưới đây?",o:["Êm ái","Dịu dàng","Thong thả","Nặng nề"],a:3,h:["‘Nhẹ nhàng’ gợi cảm giác không nặng, không vất vả.","Tìm từ chỉ cảm giác đối lập."],e:"‘Nhẹ nhàng’ trái nghĩa với ‘nặng nề’."},
+      {t:"mc",q:"Trong câu ‘Hai bạn làm việc chậm hơn nhưng cẩn thận hơn.’, quan hệ từ ‘nhưng’ nối hai ý có quan hệ gì?",o:["Tương phản","Nguyên nhân — kết quả","Điều kiện — kết quả","Mục đích"],a:0,h:["‘Chậm hơn’ và ‘cẩn thận hơn’ không cùng chiều ý.","‘Nhưng’ thường báo ý trái ngược hoặc khác với ý trước."],e:"‘Nhưng’ nối hai ý tương phản: chậm hơn nhưng cẩn thận hơn."},
+      {t:"mc",q:"Trong câu ‘Ngoài sân, mây đen kéo đến rất nhanh.’, bộ phận nào là trạng ngữ?",o:["mây đen","kéo đến rất nhanh","Ngoài sân","rất nhanh"],a:2,h:["Trạng ngữ thường chỉ nơi chốn, thời gian, nguyên nhân...","Bộ phận này đứng đầu câu và trả lời câu hỏi ‘Ở đâu?’."],e:"‘Ngoài sân’ là trạng ngữ chỉ nơi chốn."},
+      {t:"mc",q:"Dấu gạch ngang trong câu ‘— Nhi ơi, mình đóng cửa sổ phía hành lang trước nhé, kẻo mưa hắt vào sách!’ có tác dụng gì?",o:["Đánh dấu lời nói trực tiếp của nhân vật.","Nối các từ trong một liên danh.","Đánh dấu phần chú thích.","Báo hiệu câu chưa kết thúc."],a:0,h:["Câu này là lời Khang nói với Nhi.","Dấu gạch ngang đứng đầu dòng thoại."],e:"Dấu gạch ngang ở đầu dòng đánh dấu lời nói trực tiếp."},
+      {t:"essay",q:"Theo em, Khang và Nhi đã thể hiện phẩm chất gì trong buổi trực nhật? Trả lời đủ 2 câu: một câu nêu phẩm chất, một câu dẫn chi tiết trong truyện để chứng minh.",c:["Nêu đúng một phẩm chất phù hợp (bình tĩnh, trách nhiệm, biết phối hợp...).","Có chi tiết cụ thể trong truyện làm căn cứ.","Đủ 2 câu, diễn đạt rõ ràng."]},
+      {t:"essay",q:"Nếu em là Nhi khi phát hiện cuốn truyện bị ướt, em sẽ làm gì? Trả lời đủ 2 câu: một câu nêu việc em làm, một câu giải thích lí do.",c:["Nêu việc làm hợp lí, bảo vệ sách.","Giải thích được lí do.","Đủ 2 câu, không chép nguyên văn truyện."]}
+    ]
+  },
+  {
+    title: "Những chuyến bay của ong mật",
+    genre: "Văn bản thông tin / khoa học",
+    text: `<p>Mỗi sáng, khi sương còn đọng trên lá, những con ong mật đã rời tổ để tìm hoa. Chúng bay từ bông hoa này sang bông hoa khác, hút mật và mang theo phấn hoa bám trên cơ thể. Nhờ những chuyến bay ấy, cây cối được thụ phấn, kết trái và tạo hạt cho mùa sau.</p>
+<p>Một con ong thợ có thể bay xa hàng ki-lô-mét để tìm nguồn hoa. Khi tìm thấy nơi nhiều mật, nó trở về tổ và thực hiện một điệu nhảy trên mặt tổ. Hướng di chuyển và độ dài của điệu nhảy giúp các con ong khác biết <i>hướng đi và khoảng cách</i> tới nguồn hoa. Vì vậy, ong không bay một mình ngẫu nhiên; cả đàn chia sẻ thông tin để cùng làm việc.</p>
+<p>Trong tổ, mỗi nhóm ong đảm nhận một nhiệm vụ. Ong chúa đẻ trứng, ong thợ xây tổ, chăm sóc ong non, bảo vệ tổ và đi lấy mật. Sáp ong được tiết ra từ cơ thể ong thợ, dùng để xây những ô lục giác. Hình lục giác giúp tổ chứa được nhiều mật mà tốn ít sáp.</p>
+<p>Bác Năm, người nuôi ong ở gần vườn nhãn, nhắc học sinh đến tham quan:</p>
+<p>— Các cháu đứng yên và quan sát từ xa nhé. Ong chỉ đốt khi nó cảm thấy tổ bị đe dọa.</p>
+<p>Ong mật gặp nhiều khó khăn vì hoa dại giảm, thuốc trừ sâu bị lạm dụng và thời tiết thay đổi thất thường. Nếu ong giảm mạnh, nhiều loại cây trồng sẽ khó đậu quả, con người cũng mất đi một nguồn thực phẩm quan trọng. Bảo vệ ong không chỉ là giữ lại mật ngọt, mà còn là <i>giữ cho vườn cây, cánh đồng và bữa ăn của chúng ta được đầy đủ hơn</i>. Trồng thêm hoa, hạn chế phun thuốc khi cây đang nở hoa và không phá tổ ong là việc nhỏ có ích.</p>`,
+    qs: [
+      {t:"mc",q:"Nội dung chính của văn bản là gì?",o:["Cách làm mật ong để bán.","Lịch sử nghề nuôi ong ở vườn nhãn.","Cách xây tổ bằng sáp ong.","Vai trò của ong mật, cách chúng phối hợp và lí do cần bảo vệ ong."],a:3,h:["Đọc câu đầu mỗi đoạn.","Văn bản nói cả việc ong làm và nguy cơ ong gặp phải."],e:"Văn bản giới thiệu hoạt động, vai trò của ong mật và việc bảo vệ chúng."},
+      {t:"mc",q:"Điệu nhảy của ong thợ khi trở về tổ có tác dụng gì?",o:["Giúp ong thư giãn sau chuyến bay.","Báo cho ong chúa biết cần đẻ trứng.","Chỉ hướng đi và khoảng cách tới nguồn hoa cho ong khác.","Làm sáp ong mềm hơn để xây tổ."],a:2,h:["Tìm đoạn nói về điệu nhảy đặc biệt.","Chú ý phần in nghiêng trong đoạn đó."],e:"Điệu nhảy giúp ong khác biết hướng đi và khoảng cách tới nguồn hoa."},
+      {t:"mc",q:"Từ ‘ngọt’ trong cụm ‘mật ngọt’ và từ ‘ngọt’ trong câu ‘Giọng bạn ấy nghe thật ngọt.’ có quan hệ gì?",o:["Đồng nghĩa hoàn toàn","Trái nghĩa","Từ nhiều nghĩa: vị ngọt và giọng nói dễ nghe","Từ đồng âm không liên quan nghĩa"],a:2,h:["Một ‘ngọt’ chỉ vị, một ‘ngọt’ chỉ cảm giác khi nghe.","Hai nghĩa vẫn có nét liên quan là dễ chịu."],e:"‘Ngọt’ là từ nhiều nghĩa: chỉ vị và chỉ giọng nói dễ nghe."},
+      {t:"mc",q:"Trong câu ‘Nếu ong giảm mạnh, nhiều loại cây trồng sẽ khó đậu quả.’, cặp quan hệ từ ‘Nếu... sẽ...’ thể hiện quan hệ gì?",o:["Tương phản","Điều kiện — kết quả","Nguyên nhân — kết quả đã xảy ra","Tăng tiến"],a:1,h:["‘Nếu’ nêu điều kiện giả định.","Vế sau nêu kết quả có thể xảy ra."],e:"‘Nếu... sẽ...’ thể hiện quan hệ điều kiện — kết quả."},
+      {t:"mc",q:"Trong câu ‘Ong thợ xây tổ, chăm sóc ong non và bảo vệ tổ.’, chủ ngữ là bộ phận nào?",o:["xây tổ","chăm sóc ong non","Ong thợ","bảo vệ tổ"],a:2,h:["Hỏi: Ai xây tổ, chăm sóc ong non và bảo vệ tổ?","Chủ ngữ thường đứng trước vị ngữ."],e:"‘Ong thợ’ trả lời câu hỏi Ai? nên là chủ ngữ."},
+      {t:"mc",q:"Câu nào dưới đây liên kết đúng với ý của đoạn cuối?",o:["Vì thế, trồng thêm hoa và không phá tổ ong là việc nên làm.","Tuy nhiên, ong chúa không cần đẻ trứng nữa.","Chẳng hạn, mật ong có màu vàng óng.","Mặc dù vậy, ong không cần hoa để sống."],a:0,h:["Đoạn cuối nêu khó khăn của ong và cách bảo vệ.","Câu liên kết phải nối tiếp hợp lí với ý bảo vệ ong."],e:"Câu A nối tiếp ý bảo vệ ong bằng hành động cụ thể."},
+      {t:"essay",q:"Vì sao bảo vệ ong mật cũng là bảo vệ bữa ăn của con người? Trả lời đủ 2 câu: một câu nêu vai trò của ong với cây trồng, một câu nêu hậu quả nếu ong giảm mạnh.",c:["Nêu đúng vai trò thụ phấn, giúp cây kết trái.","Nêu hậu quả khi ong giảm.","Đủ 2 câu, có căn cứ từ văn bản."]},
+      {t:"essay",q:"Em có thể làm một việc nhỏ nào để giúp ong mật? Trả lời đủ 2 câu: một câu nêu việc làm, một câu giải thích việc đó giúp ong ra sao.",c:["Việc làm khả thi với học sinh.","Giải thích đúng tác dụng.","Đủ 2 câu, diễn đạt rõ."]}
+    ]
+  },
+  {
+    title: "Gió qua sân trường",
+    genre: "Thơ",
+    text: `<p>Gió ghé sân trường buổi sớm mai,<br>
+Lay cành phượng vĩ lá rung hoài.<br>
+Gió gọi chim sẻ trên mái ngói:<br>
+— Dậy đi, nắng đã nhuộm vàng vai!<br>
+Chim sẻ nghiêng đầu, mắt tròn xoe,<br>
+Đáp lời trong trẻo giữa trời quê:<br>
+— Gió ơi, chờ tớ thêm một chút,<br>
+Sương còn đọng trắng lối đi về.</p>
+<p>Gió cười, cuốn nhẹ cánh hoa rơi,<br>
+Đưa hương ngọc lan thoảng khắp nơi.<br>
+Hàng ghế đá nằm im nghe lá hát,<br>
+Cờ đỏ trên cao vẫy gọi trời.<br>
+Bạn nhỏ đến trường, cặp trên vai,<br>
+Tiếng cười ríu rít nối dài dài.<br>
+Gió nâng tà áo, đùa mái tóc,<br>
+Như người bạn cũ chẳng hề phai.</p>
+<p>Trưa nắng, gió ngồi dưới bóng cây,<br>
+Kể chuyện đồng xa, chuyện biển đầy.<br>
+Chiều xuống, gió đưa mây về núi,<br>
+Để lại sân trường hương lá bay.<br>
+Mai nhé, gió ơi, lại ghé chơi,<br>
+Mang theo tiếng hát của đất trời.<br>
+Sân trường rộng mở vòng tay đón,<br>
+Giữ mãi trong tim một khoảng trời.</p>`,
+    qs: [
+      {t:"mc",q:"Bài thơ chủ yếu tả điều gì?",o:["Một cơn bão lớn ở biển.","Cách trồng cây phượng vĩ.","Gió đến sân trường và gắn bó với cảnh vật, bạn nhỏ nơi đây.","Một buổi học trong lớp."],a:2,h:["Nhân vật xuất hiện từ đầu đến cuối bài là gió.","Gió gặp chim sẻ, hoa, bạn nhỏ ở sân trường."],e:"Bài thơ tả gió qua sân trường, trò chuyện và vui đùa cùng cảnh vật, bạn nhỏ."},
+      {t:"mc",q:"Hình ảnh ‘Gió nâng tà áo, đùa mái tóc’ gợi cảm giác gì về gió?",o:["Gió thân thiện, vui tươi như người bạn.","Gió dữ dội, đáng sợ.","Gió lạnh buốt.","Gió làm bạn nhỏ ngã."],a:0,h:["Chú ý hai động từ ‘nâng’ và ‘đùa’.","Câu sau so sánh gió như người bạn cũ."],e:"Gió được nhân hoá thành người bạn thân thiện, vui tươi."},
+      {t:"mc",q:"Từ ‘sớm’ trong ‘buổi sớm mai’ trái nghĩa với từ nào?",o:["Sáng","Muộn","Nhanh","Nhẹ"],a:1,h:["‘Sớm’ chỉ thời gian đầu ngày, trước thời điểm thường lệ.","Tìm từ chỉ thời gian đối lập."],e:"‘Sớm’ trái nghĩa với ‘muộn’."},
+      {t:"mc",q:"Trong câu thơ ‘Gió cười, cuốn nhẹ cánh hoa rơi’, vị ngữ là bộ phận nào?",o:["Gió","cánh hoa","hoa rơi","cười, cuốn nhẹ cánh hoa rơi"],a:3,h:["Hỏi: Gió làm gì?","Phần trả lời cho câu hỏi đó là vị ngữ."],e:"‘Cười, cuốn nhẹ cánh hoa rơi’ nêu hoạt động của gió nên là vị ngữ."},
+      {t:"mc",q:"Dấu gạch ngang trong dòng ‘— Dậy đi, nắng đã nhuộm vàng vai!’ cho biết điều gì?",o:["Đây là lời gọi của gió với chim sẻ.","Đây là phần chú thích.","Đây là tên bài thơ.","Đây là câu hỏi của chim sẻ."],a:0,h:["Dòng trước có ‘Gió gọi chim sẻ’.","Dòng có dấu gạch ngang là lời gọi trực tiếp."],e:"Dấu gạch ngang đánh dấu lời nói trực tiếp của gió."},
+      {t:"mc",q:"Câu nào nêu đúng sự liên kết ý giữa khổ cuối và các khổ trước?",o:["Khổ cuối phủ nhận việc gió từng đến sân trường.","Khổ cuối chuyển sang kể chuyện ở biển.","Khổ cuối hẹn gió trở lại, thể hiện tình cảm gắn bó đã được tả ở các khổ trước.","Khổ cuối chỉ tả buổi trưa nắng."],a:2,h:["Đọc hai dòng đầu khổ cuối.","Lời hẹn ‘Mai nhé... lại ghé chơi’ nối với những cuộc gặp trước đó."],e:"Khổ cuối khép lại bằng lời hẹn gió trở lại, nối tiếp tình cảm gắn bó trong bài."},
+      {t:"essay",q:"Em thích hình ảnh nào nhất trong bài thơ? Trả lời đủ 2 câu: một câu nêu hình ảnh, một câu giải thích vì sao em thích.",c:["Nêu đúng một hình ảnh có trong bài.","Giải thích cảm nhận của bản thân.","Đủ 2 câu, diễn đạt rõ."]},
+      {t:"essay",q:"Gió trong bài thơ giống một người bạn ở điểm nào? Trả lời đủ 2 câu: một câu nêu điểm giống, một câu dẫn dòng thơ làm căn cứ.",c:["Nêu được điểm giống (thân thiện, biết trò chuyện, vui đùa...).","Dẫn đúng dòng thơ hoặc chi tiết trong bài.","Đủ 2 câu."]}
+    ]
+  },
+  {
+    title: "Thư gửi bạn ở xa",
+    genre: "Thư",
+    text: `<p>Thành phố Hồ Chí Minh, ngày 12 tháng 12 năm 2026</p>
+<p>Bạn An thân mến!</p>
+<p>Tớ là Bảo, bạn cùng bàn của cậu năm ngoái đây. Từ ngày cậu chuyển về quê sống với ông bà, lớp mình vẫn nhắc cậu luôn, nhất là mỗi khi cô giáo hỏi ai xung phong đọc bài. Tớ viết thư này để kể cho cậu nghe một chuyện vui ở trường và cũng để hỏi thăm cậu.</p>
+<p>Tuần trước, lớp tớ làm vườn rau nhỏ sau dãy phòng học. Ban đầu, đất khô và cứng, mấy bạn đào mãi mới được một luống nhỏ. Cô giáo động viên:</p>
+<p>— Các em cứ làm từ từ, cây cũng cần thời gian để lớn.</p>
+<p>Nhóm tớ trồng cải xanh và cà chua. Mỗi buổi sáng, hai bạn thay phiên tưới nước, còn cuối tuần thì ghi lại chiều cao của cây vào sổ theo dõi. Hôm qua, tớ thấy những chiếc lá đầu tiên mở ra xanh mướt. Cảm giác ấy thật lạ: chỉ một mầm cây bé xíu mà làm cả nhóm reo lên. Tớ chợt nhớ cậu từng nói thích trồng cây cùng bà ngoại. Nếu cậu còn ở đây, chắc cậu sẽ là người ghi sổ cẩn thận nhất nhóm.</p>
+<p>Ở quê, cậu có còn đi học bằng xe đạp qua cánh đồng không? Bà ngoại cậu có khỏe không? Cậu nhớ kể cho tớ nghe về lớp mới và những người bạn mới nhé. Dù ở xa, tớ vẫn mong hè này cậu về thăm trường, để chúng mình cùng ra xem luống rau đã lớn đến đâu.</p>
+<p>Chúc cậu và ông bà luôn khỏe mạnh, học tập thật tốt. Tớ chờ thư trả lời của cậu.</p>
+<p>Bạn của cậu<br>Bảo</p>`,
+    qs: [
+      {t:"mc",q:"Mục đích chính của bức thư là gì?",o:["Xin lỗi An vì một lỗi lầm.","Kể chuyện ở trường, hỏi thăm và mong An hồi âm.","Mời An dự sinh nhật của Bảo.","Giới thiệu cách trồng cà chua."],a:1,h:["Đọc đoạn mở đầu và đoạn cuối thư.","Bảo vừa kể chuyện vừa đặt câu hỏi cho An."],e:"Thư kể chuyện vườn rau, hỏi thăm An và chờ thư trả lời."},
+      {t:"mc",q:"Vì sao cả nhóm reo lên khi thấy lá cây mở ra?",o:["Vì các bạn được nghỉ học.","Vì cô giáo tặng quà cho nhóm.","Vì luống rau đã bán được nhiều tiền.","Vì đó là thành quả sau những ngày chăm sóc, chờ đợi."],a:3,h:["Nhóm đã đào đất, trồng cây, tưới nước và ghi sổ theo dõi.","Lá đầu tiên là dấu hiệu cây lớn lên."],e:"Các bạn vui vì mầm cây lớn lên sau quá trình chăm sóc."},
+      {t:"mc",q:"Từ ‘khỏe’ trong câu ‘Bà ngoại cậu có khỏe không?’ đồng nghĩa gần nhất với từ nào?",o:["Mạnh khỏe","Nhanh nhẹn","Vui vẻ","Chăm chỉ"],a:0,h:["‘Khỏe’ ở đây chỉ tình trạng sức khỏe tốt.","Chọn từ có nghĩa gần nhất."],e:"‘Khỏe’ gần nghĩa với ‘mạnh khỏe’."},
+      {t:"mc",q:"Trong câu ‘Dù ở xa, tớ vẫn mong hè này cậu về thăm trường.’, cặp quan hệ từ ‘Dù... vẫn...’ thể hiện quan hệ gì?",o:["Tương phản (nhượng bộ)","Nguyên nhân — kết quả","Điều kiện — kết quả","Mục đích"],a:0,h:["Ở xa là điều bất lợi, nhưng mong muốn vẫn không đổi.","‘Dù... vẫn...’ thường thể hiện sự nhượng bộ, tương phản."],e:"‘Dù... vẫn...’ thể hiện quan hệ tương phản, nhượng bộ."},
+      {t:"mc",q:"Trong câu ‘Mỗi buổi sáng, hai bạn thay phiên tưới nước.’, trạng ngữ là bộ phận nào?",o:["hai bạn","thay phiên tưới nước","Mỗi buổi sáng","tưới nước"],a:2,h:["Bộ phận này trả lời câu hỏi ‘Khi nào?’","Nó đứng đầu câu."],e:"‘Mỗi buổi sáng’ là trạng ngữ chỉ thời gian."},
+      {t:"mc",q:"Dấu chấm hỏi trong câu ‘Ở quê, cậu có còn đi học bằng xe đạp qua cánh đồng không?’ có tác dụng gì?",o:["Kết thúc câu kể.","Đánh dấu lời nói trực tiếp.","Đánh dấu câu hỏi dành cho người nhận thư.","Ngăn cách các bộ phận cùng chức vụ."],a:2,h:["Câu này Bảo hỏi An về việc đi học ở quê.","Dấu ở cuối câu hỏi là dấu chấm hỏi."],e:"Dấu chấm hỏi kết thúc câu hỏi của Bảo gửi tới An."},
+      {t:"essay",q:"Qua bức thư, em thấy tình bạn của Bảo và An như thế nào? Trả lời đủ 2 câu: một câu nêu nhận xét, một câu dẫn chi tiết trong thư để chứng minh.",c:["Nhận xét đúng về tình bạn (gắn bó, quan tâm nhau...).","Có chi tiết cụ thể trong thư làm căn cứ.","Đủ 2 câu."]},
+      {t:"essay",q:"Nếu em viết thư trả lời thay An, em sẽ kể điều gì đầu tiên? Trả lời đủ 2 câu: một câu nêu điều em kể, một câu giải thích vì sao em chọn điều đó.",c:["Nêu nội dung phù hợp với bức thư của Bảo.","Giải thích được lí do lựa chọn.","Đủ 2 câu, giọng thư thân mật."]}
+    ]
+  }
+];
+
+const LANG = [
+  {g:"Đồng nghĩa",t:"mc",q:"Từ nào đồng nghĩa với từ ‘chăm chỉ’?",o:["Lười biếng","Vội vàng","Cẩn thận","Siêng năng"],a:3,h:["‘Chăm chỉ’ chỉ người hay làm, không ngại việc.","Tìm từ có nghĩa gần nhất."],e:"‘Siêng năng’ đồng nghĩa với ‘chăm chỉ’."},
+  {g:"Đồng nghĩa",t:"mc",q:"Trong câu ‘Con sông quê em hiền hòa chảy qua cánh đồng.’, từ ‘hiền hòa’ gần nghĩa nhất với từ nào?",o:["Dữ dội","Êm đềm","Rộng lớn","Trong xanh"],a:1,h:["‘Hiền hòa’ gợi sự yên ả, không dữ dội.","Chọn từ chỉ trạng thái yên bình."],e:"‘Hiền hòa’ gần nghĩa với ‘êm đềm’."},
+  {g:"Trái nghĩa",t:"mc",q:"Cặp từ nào dưới đây là cặp từ trái nghĩa?",o:["Cao — thấp","Nhanh — mau","Đẹp — xinh","Lớn — to"],a:0,h:["Trái nghĩa là nghĩa đối lập nhau.","Ba cặp còn lại có nghĩa gần nhau."],e:"‘Cao’ trái nghĩa với ‘thấp’."},
+  {g:"Trái nghĩa",t:"mc",q:"Từ trái nghĩa với ‘đoàn kết’ là từ nào?",o:["Gắn bó","Hợp tác","Chia rẽ","Thân thiết"],a:2,h:["‘Đoàn kết’ là cùng nhau gắn bó.","Tìm từ chỉ sự tách ra, không còn gắn bó."],e:"‘Chia rẽ’ trái nghĩa với ‘đoàn kết’."},
+  {g:"Từ nhiều nghĩa",t:"mc",q:"Từ ‘chân’ trong câu nào mang nghĩa là bộ phận của cơ thể người?",o:["Chân bàn bị lung lay.","Chân núi phủ đầy cây xanh.","Em bé tập đi bằng đôi chân nhỏ.","Chân trời ửng hồng lúc bình minh."],a:2,h:["Tìm câu nói về cơ thể người.","Các câu còn lại dùng nghĩa chuyển."],e:"‘Đôi chân nhỏ’ của em bé là nghĩa gốc, chỉ bộ phận cơ thể."},
+  {g:"Từ nhiều nghĩa",t:"mc",q:"Từ ‘mở’ trong câu ‘Bạn ấy mở lòng giúp đỡ mọi người.’ có nghĩa gì?",o:["Sẵn sàng chia sẻ, giúp đỡ người khác.","Làm cho cửa không còn đóng.","Bắt đầu một buổi họp.","Tháo dây buộc của một gói đồ."],a:0,h:["‘Mở lòng’ không nói về cánh cửa.","Chú ý cụm ‘giúp đỡ mọi người’."],e:"‘Mở lòng’ nghĩa là sẵn sàng chia sẻ, giúp đỡ."},
+  {g:"Quan hệ từ",t:"mc",q:"Điền quan hệ từ thích hợp: ‘... trời mưa to ... buổi dã ngoại vẫn diễn ra.’",o:["Vì... nên...","Nếu... thì...","Để... thì...","Mặc dù... nhưng..."],a:3,h:["Mưa to là điều bất lợi, buổi dã ngoại vẫn diễn ra.","Đây là quan hệ tương phản."],e:"‘Mặc dù... nhưng...’ thể hiện quan hệ tương phản."},
+  {g:"Quan hệ từ",t:"mc",q:"Câu ‘Vì bạn ấy luyện tập đều đặn nên bạn ấy chạy nhanh hơn trước.’ thể hiện quan hệ gì?",o:["Nguyên nhân — kết quả","Điều kiện — kết quả","Tương phản","Tăng tiến"],a:0,h:["Luyện tập đều đặn là nguyên nhân.","Chạy nhanh hơn là kết quả."],e:"‘Vì... nên...’ thể hiện quan hệ nguyên nhân — kết quả."},
+  {g:"Quan hệ từ",t:"mc",q:"Điền từ thích hợp: ‘Em học bài ... em muốn hiểu kĩ bài học.’",o:["nhưng","mà","vì","hoặc"],a:2,h:["Vế sau giải thích lí do học bài.","Chọn quan hệ từ chỉ nguyên nhân."],e:"‘Vì’ nối hành động với lí do của nó."},
+  {g:"Chủ ngữ / vị ngữ / trạng ngữ",t:"mc",q:"Trong câu ‘Trên cành cây, chim hót líu lo.’, chủ ngữ là bộ phận nào?",o:["chim","Trên cành cây","hót líu lo","líu lo"],a:0,h:["Hỏi: Con gì hót líu lo?","‘Trên cành cây’ là trạng ngữ chỉ nơi chốn."],e:"‘Chim’ là chủ ngữ."},
+  {g:"Chủ ngữ / vị ngữ / trạng ngữ",t:"mc",q:"Trong câu ‘Buổi chiều, chúng em đá bóng ở sân trường.’, trạng ngữ là bộ phận nào?",o:["chúng em","đá bóng","ở sân trường","Buổi chiều"],a:3,h:["Bộ phận trả lời câu hỏi ‘Khi nào?’ là trạng ngữ thời gian.","Nó đứng đầu câu."],e:"‘Buổi chiều’ là trạng ngữ chỉ thời gian."},
+  {g:"Chủ ngữ / vị ngữ / trạng ngữ",t:"mc",q:"Trong câu ‘Cuốn sách này rất hay.’, vị ngữ là bộ phận nào?",o:["Cuốn sách này","Cuốn sách","này","rất hay"],a:3,h:["Hỏi: Cuốn sách này thế nào?","Phần trả lời là vị ngữ."],e:"‘Rất hay’ là vị ngữ, nêu đặc điểm của cuốn sách."},
+  {g:"Dấu câu",t:"mc",q:"Câu nào dùng đúng dấu gạch ngang để đánh dấu lời nói trực tiếp?",o:["Cô giáo nói: Các em hãy mở sách ra.","Các em — hãy mở sách ra.","— Các em hãy mở sách ra. — cô giáo nói.","Cô giáo nói các em — hãy mở sách."],a:2,h:["Lời nói trực tiếp thường bắt đầu bằng dấu gạch ngang ở đầu dòng.","Phần giới thiệu người nói đứng sau lời thoại."],e:"Câu C dùng dấu gạch ngang đánh dấu lời nói trực tiếp đúng cách."},
+  {g:"Dấu câu",t:"mc",q:"Dấu phẩy trong câu ‘Em mua bút, vở và thước kẻ.’ có tác dụng gì?",o:["Kết thúc câu.","Đánh dấu lời nói trực tiếp.","Báo hiệu câu hỏi.","Ngăn cách các bộ phận cùng chức vụ trong câu."],a:3,h:["‘Bút’, ‘vở’, ‘thước kẻ’ đều là đồ vật được mua.","Dấu phẩy ngăn cách các bộ phận này."],e:"Dấu phẩy ngăn cách các bộ phận cùng chức vụ (các đồ vật được liệt kê)."},
+  {g:"Dấu câu",t:"mc",q:"Câu nào dưới đây là câu hỏi?",o:["Bạn đã làm bài tập chưa?","Bạn đã làm bài tập rồi.","Bạn hãy làm bài tập đi!","Ôi, bài tập hôm nay hay quá!"],a:0,h:["Câu hỏi thường có từ để hỏi và dấu chấm hỏi.","‘Chưa?’ ở cuối câu là dấu hiệu hỏi."],e:"Câu A là câu hỏi, kết thúc bằng dấu chấm hỏi."},
+  {g:"Câu ghép / liên kết câu",t:"mc",q:"Câu nào dưới đây là câu ghép?",o:["Em đọc sách trong thư viện.","Học sinh lớp 5A chăm ngoan.","Trời mưa to nên đường rất trơn.","Cánh đồng lúa chín vàng."],a:2,h:["Câu ghép có từ hai cụm chủ ngữ — vị ngữ trở lên.","Câu C có hai vế: trời mưa to / đường rất trơn."],e:"Câu C là câu ghép gồm hai vế câu."},
+  {g:"Câu ghép / liên kết câu",t:"mc",q:"Chọn từ liên kết thích hợp: ‘Bạn Lan học giỏi. ... , bạn ấy còn rất hay giúp đỡ bạn bè.’",o:["Hơn nữa","Tuy nhiên","Vì vậy","Chẳng hạn"],a:0,h:["Câu sau bổ sung thêm một điều tốt nữa về Lan.","Chọn từ liên kết chỉ ý bổ sung, tăng tiến."],e:"‘Hơn nữa’ liên kết hai câu theo ý bổ sung."},
+  {g:"Câu ghép / liên kết câu",t:"mc",q:"Hai câu ‘Mưa rơi suốt đêm. Sáng nay, sân trường vẫn còn ướt.’ có quan hệ ý gì?",o:["Tương phản","Liệt kê","So sánh","Nguyên nhân — kết quả"],a:3,h:["Mưa suốt đêm là nguyên nhân.","Sân ướt là kết quả."],e:"Hai câu có quan hệ nguyên nhân — kết quả."}
+];
+
+const WRITE_NEW = {
+  C: {
+    title: "Tả một người em quý mến",
+    outline: [
+      "Mở bài: Giới thiệu người em quý mến (là ai, quan hệ với em, ấn tượng chung).",
+      "Thân bài: Tả ngoại hình nổi bật; tả tính cách, việc làm hoặc kỉ niệm cho thấy vì sao em quý mến người ấy.",
+      "Kết bài: Nêu tình cảm của em và điều em học được hoặc mong muốn dành cho người ấy."
+    ],
+    openings: [
+      "Gợi ý mở đầu (tùy chọn, em tự viết tiếp theo ý của mình): ‘Trong những người xung quanh, em quý mến nhất là... vì...’",
+      "Gợi ý mở đầu (tùy chọn, em tự viết tiếp theo ý của mình): ‘Mỗi khi nhắc đến..., em lại nhớ đến...’"
+    ]
+  },
+  D: {
+    title: "Kể một việc tốt hoặc một trải nghiệm đáng nhớ",
+    outline: [
+      "Mở bài: Giới thiệu việc tốt hoặc trải nghiệm đáng nhớ (xảy ra khi nào, ở đâu, với ai).",
+      "Thân bài: Kể diễn biến theo trình tự, có chi tiết cụ thể và cảm xúc của em trong lúc ấy.",
+      "Kết bài: Nêu điều em rút ra được và vì sao việc ấy đáng nhớ."
+    ],
+    openings: [
+      "Gợi ý mở đầu (tùy chọn, em tự viết tiếp theo ý của mình): ‘Có một việc em vẫn nhớ mãi, đó là lần em...’",
+      "Gợi ý mở đầu (tùy chọn, em tự viết tiếp theo ý của mình): ‘Vào một buổi..., em đã... và chuyện ấy dạy em...’"
+    ]
+  }
+};
+
+// Kiểm đếm bằng script (Node, bỏ thẻ HTML, đếm token có chữ/số):
+// READ_NEW: 4 bài — Bài 1 "Buổi trực nhật bất ngờ" (truyện ngắn) 322 từ;
+//   Bài 2 "Những chuyến bay của ong mật" (thông tin/khoa học) 326 từ;
+//   Bài 3 "Gió qua sân trường" (thơ) 24 dòng, 169 từ;
+//   Bài 4 "Thư gửi bạn ở xa" (thư) 289 từ.
+//   Mỗi bài 6 trắc nghiệm + 2 tự luận = 24 trắc nghiệm + 8 tự luận.
+// LANG: 18 câu trắc nghiệm. WRITE_NEW: 2 đề (C, D), mỗi đề outline 3 ý, openings 2 gợi ý.
+// Đã rà đáp án: vị trí đáp án đúng đã xáo, cấu trúc o[4]/h[2]/c[3] đầy đủ.
+
+/* Toán Khu lớp 5 — bản nâng cấp 19/12/2026 (BẢN NHÁP chờ duyệt, chưa đưa lên web)
+   Mẫu item: {g, t:"mc"|"in", q, o, a, f:[{l,a,u,frac?}], h:[gợi ý 1, gợi ý 2], e}
+   - mc: o = 4 lựa chọn, a = chỉ số (0–3) của lựa chọn đúng.
+   - in: f = các ô nhập; a là số (dấu chấm thập phân theo JS) hoặc chuỗi phân số "tử/mẫu" khi frac:true.
+   MATH_NEW / QUICK_B / QUICK_C: không tỉ số phần trăm, không thể tích, không vận tốc.
+   CHALLENGE: riêng 3 nhóm tỉ số phần trăm / thể tích / quãng đường–vận tốc–thời gian. */
+
+/* ================= MATH_NEW — 15 câu, 5 nhóm × 3 câu ================= */
+const MATH_NEW=[
+/* --- Số thập phân (3) --- */
+{g:"Số thập phân",t:"mc",q:"Tích <b>2,4 × 0,3</b> bằng bao nhiêu?",o:["7,2","0,72","0,072","72"],a:1,
+ h:["Em nhân như số tự nhiên 24 × 3 trước, rồi mới đặt dấu phẩy vào tích.","24 × 3 = 72. Hai thừa số có tất cả mấy chữ số ở phần thập phân? Em đếm rồi đặt dấu phẩy cho đủ."],
+ e:"24 × 3 = 72; hai thừa số có tất cả 2 chữ số ở phần thập phân nên 2,4 × 0,3 = 0,72."},
+{g:"Số thập phân",t:"in",q:"Đặt tính ra nháp rồi nhập kết quả. Nhớ đếm chữ số ở phần thập phân để đặt dấu phẩy cho đúng nhé:",
+ f:[{l:"3,15 × 2,4 =",a:7.56,u:""},{l:"0,48 × 6,5 =",a:3.12,u:""}],
+ h:["Nhân như số tự nhiên trước: 315 × 24 và 48 × 65, sau đó mới đặt dấu phẩy.","Mỗi tích đều phải có 3 chữ số ở phần thập phân (2 + 1). Em đặt dấu phẩy rồi kiểm tra lại độ lớn của tích."],
+ e:"315 × 24 = 7 560, đặt dấu phẩy được 3,15 × 2,4 = 7,56. 48 × 65 = 3 120, đặt dấu phẩy được 0,48 × 6,5 = 3,12."},
+{g:"Số thập phân",t:"in",q:"Tính rồi nhập kết quả. Cẩn thận: nhân với số bé hơn 1 thì tích bé hơn số ban đầu đấy:",
+ f:[{l:"7,2 × 0,15 =",a:1.08,u:""},{l:"0,9 × 0,9 =",a:0.81,u:""}],
+ h:["Vẫn nhân như số tự nhiên trước, rồi đếm tổng số chữ số ở phần thập phân của hai thừa số.","72 × 15 = 1 080 và 9 × 9 = 81. Cả hai tích đều cần 3 rồi 2 chữ số ở phần thập phân — em đặt dấu phẩy, thiếu chữ số thì viết thêm số 0 ở đầu phần thập phân."],
+ e:"72 × 15 = 1 080 nên 7,2 × 0,15 = 1,08. 9 × 9 = 81 nên 0,9 × 0,9 = 0,81."},
+/* --- Phân số và hỗn số (3) --- */
+{g:"Phân số và hỗn số",t:"mc",q:"Hỗn số <b>2 3/5</b> viết thành phân số là:",o:["11/5","13/5","23/5","10/5"],a:1,
+ h:["Muốn đổi hỗn số thành phân số: tử số = phần nguyên × mẫu số + tử số của phần phân số; mẫu số giữ nguyên.","Em tính 2 × 5 + 3 để được tử số mới, mẫu số vẫn là 5."],
+ e:"2 3/5 = (2 × 5 + 3)/5 = 13/5."},
+{g:"Phân số và hỗn số",t:"in",q:"Tìm phân số của một số rồi nhập kết quả:",
+ f:[{l:"5/6 của 72 =",a:60,u:""},{l:"2/9 của 63 =",a:14,u:""}],
+ h:["Muốn tìm một phân số của một số, em lấy số đó chia cho mẫu số rồi nhân với tử số.","Câu đầu: 72 : 6 rồi nhân với 5. Câu sau: 63 : 9 rồi nhân với 2."],
+ e:"5/6 của 72 là 72 : 6 × 5 = 60. 2/9 của 63 là 63 : 9 × 2 = 14."},
+{g:"Phân số và hỗn số",t:"in",q:"Tính <b>1 2/3 + 2 1/6</b>. Em nhập phần nguyên vào ô đầu, phần phân số vào ô sau (ví dụ 3/4):",
+ f:[{l:"Phần nguyên:",a:3,u:""},{l:"Phần phân số:",a:"5/6",u:"",frac:true}],
+ h:["Em cộng phần nguyên với phần nguyên, phần phân số với phần phân số. Phần phân số cần quy đồng mẫu số 6.","1 + 2 cho phần nguyên. Phần phân số: 2/3 = 4/6, rồi cộng với 1/6."],
+ e:"1 2/3 + 2 1/6 = (1 + 2) + (4/6 + 1/6) = 3 5/6."},
+/* --- Đo lường và diện tích (3) --- */
+{g:"Đo lường và diện tích",t:"mc",q:"<b>2,5 m²</b> bằng bao nhiêu đề-xi-mét vuông?",o:["25 dm²","250 dm²","2 500 dm²","0,25 dm²"],a:1,
+ h:["Nhớ lại: 1 m² = 100 dm². Đổi từ đơn vị lớn sang đơn vị bé thì nhân.","Em tính 2,5 × 100, chú ý dấu phẩy dời sang phải mấy chữ số."],
+ e:"2,5 m² = 2,5 × 100 = 250 dm²."},
+{g:"Đo lường và diện tích",t:"in",q:"Điền số thích hợp vào chỗ trống:",
+ f:[{l:"0,6 ha =",a:6000,u:"m²"},{l:"45 000 m² =",a:4.5,u:"ha"},{l:"3,2 km² =",a:320,u:"ha"},{l:"850 dm² =",a:8.5,u:"m²"}],
+ h:["Nhớ: 1 km² = 100 ha; 1 ha = 10 000 m²; 1 m² = 100 dm².","Đổi sang đơn vị bé hơn thì nhân, sang đơn vị lớn hơn thì chia. Ví dụ ô thứ hai: 45 000 : 10 000."],
+ e:"0,6 ha = 6 000 m²; 45 000 m² = 4,5 ha; 3,2 km² = 320 ha; 850 dm² = 8,5 m²."},
+{g:"Đo lường và diện tích",t:"in",q:"Một tấm thảm hình chữ nhật có chiều dài <b>2,5 m</b>, chiều rộng <b>80 cm</b>. Tính diện tích tấm thảm theo đề-xi-mét vuông.",
+ f:[{l:"Bước 1 — Chiều dài đổi ra xăng-ti-mét:",a:250,u:"cm"},{l:"Bước 2 — Diện tích tấm thảm:",a:200,u:"dm²"}],
+ h:["Hai cạnh đang khác đơn vị, em đổi về cùng một đơn vị trước khi nhân nhé.","2,5 m = 250 cm. Diện tích theo cm² là 250 × 80; sau đó đổi sang dm² bằng cách chia cho 100."],
+ e:"Chiều dài 2,5 m = 250 cm. Diện tích 250 × 80 = 20 000 cm² = 200 dm²."},
+/* --- Hình học (3) --- */
+{g:"Hình học",t:"mc",q:"Một hình thang có đáy lớn <b>16 cm</b>, đáy bé <b>10 cm</b>, chiều cao <b>7 cm</b>. Diện tích hình thang là:",o:["182 cm²","91 cm²","84 cm²","98 cm²"],a:1,
+ h:["Diện tích hình thang = (đáy lớn + đáy bé) × chiều cao : 2. Đừng quên chia 2 nhé!","Em cộng hai đáy trước: 16 + 10, rồi nhân với 7 và chia cho 2."],
+ e:"(16 + 10) × 7 : 2 = 26 × 7 : 2 = 91 cm²."},
+{g:"Hình học",t:"in",q:"Một hình tròn có bán kính <b>6 cm</b>. Tính chu vi và diện tích hình tròn (lấy 3,14):",
+ f:[{l:"Chu vi hình tròn:",a:37.68,u:"cm"},{l:"Diện tích hình tròn:",a:113.04,u:"cm²"}],
+ h:["Chu vi = bán kính × 2 × 3,14. Diện tích = bán kính × bán kính × 3,14.","Chu vi: 6 × 2 = 12 rồi nhân 3,14. Diện tích: 6 × 6 = 36 rồi nhân 3,14."],
+ e:"Chu vi 6 × 2 × 3,14 = 37,68 cm. Diện tích 6 × 6 × 3,14 = 113,04 cm²."},
+{g:"Hình học",t:"in",q:"Tính diện tích mỗi hình sau:",
+ f:[{l:"Hình tam giác có đáy 18 cm, chiều cao 7,5 cm:",a:67.5,u:"cm²"},{l:"Hình chữ nhật có chiều dài 12,5 cm, chiều rộng 8 cm:",a:100,u:"cm²"}],
+ h:["Tam giác: đáy × chiều cao : 2. Chữ nhật: chiều dài × chiều rộng.","Hình tam giác em tính 18 × 7,5 rồi chia 2. Hình chữ nhật em nhân 12,5 với 8 — nhớ 12,5 × 8 là số tròn đấy."],
+ e:"Diện tích tam giác 18 × 7,5 : 2 = 67,5 cm². Diện tích chữ nhật 12,5 × 8 = 100 cm²."},
+/* --- Bài toán có lời văn (3) --- */
+{g:"Bài toán có lời văn",t:"in",q:"Một cửa hàng có <b>5 hộp</b> kẹo, mỗi hộp nặng <b>2,4 kg</b>. Cửa hàng đã bán <b>7,5 kg</b> kẹo. Hỏi cửa hàng còn lại bao nhiêu ki-lô-gam kẹo?",
+ f:[{l:"Bước 1 — Cả 5 hộp kẹo nặng:",a:12,u:"kg"},{l:"Bước 2 — Số kẹo còn lại:",a:4.5,u:"kg"}],
+ h:["Em tìm khối lượng của cả 5 hộp trước, rồi mới trừ đi số kẹo đã bán.","Cả 5 hộp nặng 2,4 × 5 kg. Số còn lại bằng khối lượng cả 5 hộp trừ đi 7,5 kg."],
+ e:"Cả 5 hộp nặng 2,4 × 5 = 12 kg. Còn lại 12 − 7,5 = 4,5 kg."},
+{g:"Bài toán có lời văn",t:"in",q:"Một lớp học có <b>40 học sinh</b>, trong đó số học sinh nữ chiếm <b>3/5</b> số học sinh cả lớp. Hỏi lớp đó có bao nhiêu học sinh nam?",
+ f:[{l:"Bước 1 — Số học sinh nữ:",a:24,u:"học sinh"},{l:"Bước 2 — Số học sinh nam:",a:16,u:"học sinh"}],
+ h:["Em tìm số học sinh nữ trước: đó là 3/5 của 40 học sinh.","Số nữ là 40 : 5 × 3. Số nam bằng số học sinh cả lớp trừ đi số nữ."],
+ e:"Số nữ là 40 : 5 × 3 = 24 học sinh. Số nam là 40 − 24 = 16 học sinh."},
+{g:"Bài toán có lời văn",t:"mc",q:"Một mảnh vườn hình chữ nhật có chiều dài <b>24 m</b>, chiều rộng <b>15 m</b>. Người ta dành <b>1/6</b> diện tích vườn để trồng hoa. Diện tích trồng hoa là:",o:["54 m²","60 m²","66 m²","360 m²"],a:1,
+ h:["Em tính diện tích cả mảnh vườn trước, rồi tìm 1/6 của diện tích đó.","Diện tích vườn là 24 × 15. Diện tích trồng hoa bằng diện tích vườn chia cho 6."],
+ e:"Diện tích vườn 24 × 15 = 360 m². Diện tích trồng hoa 360 : 6 = 60 m²."}
+];
+
+/* ================= QUICK_B — 12 câu luyện nhanh ================= */
+const QUICK_B=[
+{g:"Số thập phân",t:"mc",q:"Tích <b>1,25 × 8</b> bằng bao nhiêu?",o:["1","10","100","10,5"],a:1,
+ h:["Em nhân 125 × 8 trước, rồi đặt dấu phẩy.","125 × 8 = 1 000. Thừa số 1,25 có 2 chữ số ở phần thập phân."],
+ e:"125 × 8 = 1 000 nên 1,25 × 8 = 10."},
+{g:"Số thập phân",t:"in",q:"Tính rồi nhập kết quả:",
+ f:[{l:"6,4 × 0,5 =",a:3.2,u:""},{l:"9,6 : 0,8 =",a:12,u:""}],
+ h:["Câu đầu nhân như số tự nhiên rồi đặt dấu phẩy. Câu sau dời dấu phẩy của cả hai số sang phải 1 chữ số.","64 × 5 = 320, tích cần 2 chữ số ở phần thập phân. Câu chia trở thành 96 : 8."],
+ e:"6,4 × 0,5 = 3,2. 9,6 : 0,8 = 96 : 8 = 12."},
+{g:"Phân số và hỗn số",t:"mc",q:"Hỗn số <b>3 1/4</b> viết thành số thập phân là:",o:["3,14","3,25","3,4","0,75"],a:1,
+ h:["Em đổi phần phân số 1/4 thành số thập phân trước, rồi ghép với phần nguyên 3.","1/4 = 1 : 4. Em tính phép chia này rồi viết sau dấu phẩy."],
+ e:"1/4 = 0,25 nên 3 1/4 = 3,25."},
+{g:"Phân số và hỗn số",t:"in",q:"Tìm phân số của một số rồi nhập kết quả:",
+ f:[{l:"2/3 của 54 =",a:36,u:""},{l:"4/7 của 91 =",a:52,u:""}],
+ h:["Lấy số đó chia cho mẫu số rồi nhân với tử số.","Câu đầu: 54 : 3 × 2. Câu sau: 91 : 7 × 4."],
+ e:"2/3 của 54 là 54 : 3 × 2 = 36. 4/7 của 91 là 91 : 7 × 4 = 52."},
+{g:"Đo lường và diện tích",t:"mc",q:"<b>1,5 ha</b> bằng bao nhiêu mét vuông?",o:["150 m²","1 500 m²","15 000 m²","150 000 m²"],a:2,
+ h:["Nhớ: 1 ha = 10 000 m².","Em tính 1,5 × 10 000, dấu phẩy dời sang phải 4 chữ số."],
+ e:"1,5 ha = 1,5 × 10 000 = 15 000 m²."},
+{g:"Đo lường và diện tích",t:"in",q:"Điền số thích hợp vào chỗ trống:",
+ f:[{l:"2,4 m² =",a:240,u:"dm²"},{l:"3 600 m² =",a:0.36,u:"ha"}],
+ h:["Nhớ: 1 m² = 100 dm² và 1 ha = 10 000 m².","Ô đầu nhân với 100. Ô sau chia cho 10 000 — kết quả bé hơn 1 đấy."],
+ e:"2,4 m² = 240 dm²; 3 600 m² = 0,36 ha."},
+{g:"Hình học",t:"mc",q:"Một hình tam giác có đáy <b>12 cm</b>, chiều cao <b>5 cm</b>. Diện tích hình tam giác là:",o:["60 cm²","30 cm²","17 cm²","34 cm²"],a:1,
+ h:["Diện tích tam giác = đáy × chiều cao : 2.","Em tính 12 × 5 rồi chia cho 2."],
+ e:"12 × 5 : 2 = 30 cm²."},
+{g:"Hình học",t:"in",q:"Một hình tròn có đường kính <b>10 cm</b>. Tính chu vi và diện tích hình tròn (lấy 3,14):",
+ f:[{l:"Chu vi hình tròn:",a:31.4,u:"cm"},{l:"Diện tích hình tròn:",a:78.5,u:"cm²"}],
+ h:["Chu vi = đường kính × 3,14. Diện tích cần bán kính: bán kính bằng nửa đường kính.","Bán kính là 10 : 2 = 5 cm. Chu vi: 10 × 3,14. Diện tích: 5 × 5 × 3,14."],
+ e:"Chu vi 10 × 3,14 = 31,4 cm. Bán kính 5 cm nên diện tích 5 × 5 × 3,14 = 78,5 cm²."},
+{g:"Hình học",t:"in",q:"Một hình thang có đáy lớn <b>18 cm</b>, đáy bé <b>12 cm</b>, chiều cao <b>9 cm</b>. Tính diện tích hình thang:",
+ f:[{l:"Diện tích hình thang:",a:135,u:"cm²"}],
+ h:["Diện tích hình thang = (đáy lớn + đáy bé) × chiều cao : 2.","Em cộng 18 + 12 trước, rồi nhân với 9 và chia cho 2."],
+ e:"(18 + 12) × 9 : 2 = 30 × 9 : 2 = 135 cm²."},
+{g:"Bài toán có lời văn",t:"in",q:"Nhà bạn Lan có <b>3 can</b> nước, mỗi can chứa <b>4,5 lít</b>. Gia đình đã dùng <b>6,8 lít</b>. Hỏi còn lại bao nhiêu lít nước?",
+ f:[{l:"Bước 1 — Cả 3 can chứa:",a:13.5,u:"lít"},{l:"Bước 2 — Số nước còn lại:",a:6.7,u:"lít"}],
+ h:["Em tìm lượng nước trong cả 3 can trước, rồi trừ đi lượng đã dùng.","Cả 3 can chứa 4,5 × 3 lít. Còn lại bằng lượng nước cả 3 can trừ đi 6,8 lít."],
+ e:"Cả 3 can chứa 4,5 × 3 = 13,5 lít. Còn lại 13,5 − 6,8 = 6,7 lít."},
+{g:"Bài toán có lời văn",t:"mc",q:"Một hộp có <b>60 viên bi</b>, trong đó <b>2/5</b> số bi là bi đỏ. Hỏi hộp có bao nhiêu viên bi đỏ?",o:["12 viên","20 viên","24 viên","36 viên"],a:2,
+ h:["Số bi đỏ là 2/5 của 60 viên: lấy 60 chia cho mẫu số rồi nhân với tử số.","Em tính 60 : 5 trước, rồi nhân kết quả với 2."],
+ e:"Số bi đỏ là 60 : 5 × 2 = 24 viên."},
+{g:"Hình học",t:"in",q:"Một hình chữ nhật có chiều dài <b>9,5 cm</b>, chiều rộng <b>6 cm</b>. Tính chu vi và diện tích hình chữ nhật:",
+ f:[{l:"Chu vi hình chữ nhật:",a:31,u:"cm"},{l:"Diện tích hình chữ nhật:",a:57,u:"cm²"}],
+ h:["Chu vi = (chiều dài + chiều rộng) × 2. Diện tích = chiều dài × chiều rộng.","Chu vi: cộng 9,5 + 6 rồi nhân 2. Diện tích: nhân 9,5 với 6, nhớ đặt dấu phẩy."],
+ e:"Chu vi (9,5 + 6) × 2 = 31 cm. Diện tích 9,5 × 6 = 57 cm²."}
+];
+
+/* ================= QUICK_C — 12 câu luyện nhanh (khó hơn QUICK_B một chút) ================= */
+const QUICK_C=[
+{g:"Số thập phân",t:"mc",q:"Tích <b>0,36 × 0,25</b> bằng bao nhiêu?",o:["0,9","0,09","9","0,009"],a:1,
+ h:["Nhân như số tự nhiên 36 × 25 trước, rồi đếm chữ số ở phần thập phân.","36 × 25 = 900. Hai thừa số có tất cả 4 chữ số ở phần thập phân, em viết thêm số 0 nếu thiếu."],
+ e:"36 × 25 = 900; tích cần 4 chữ số ở phần thập phân nên 0,36 × 0,25 = 0,0900 = 0,09."},
+{g:"Số thập phân",t:"in",q:"Đặt tính ra nháp rồi nhập kết quả:",
+ f:[{l:"4,75 × 3,2 =",a:15.2,u:""},{l:"18,9 : 0,45 =",a:42,u:""}],
+ h:["Câu nhân: nhân như số tự nhiên rồi đặt dấu phẩy. Câu chia: dời dấu phẩy của cả hai số sang phải 2 chữ số.","475 × 32 = 15 200, tích cần 3 chữ số ở phần thập phân. Câu chia trở thành 1 890 : 45."],
+ e:"4,75 × 3,2 = 15,2. 18,9 : 0,45 = 1 890 : 45 = 42."},
+{g:"Phân số và hỗn số",t:"mc",q:"Phân số <b>17/5</b> viết thành hỗn số là:",o:["2 2/5","3 2/5","3 1/5","5 2/5"],a:1,
+ h:["Em lấy tử số chia cho mẫu số: thương là phần nguyên, số dư là tử số của phần phân số.","17 : 5 được 3, dư 2. Mẫu số vẫn giữ nguyên là 5."],
+ e:"17 : 5 = 3 dư 2 nên 17/5 = 3 2/5."},
+{g:"Phân số và hỗn số",t:"in",q:"Tìm phân số của một số rồi nhập kết quả:",
+ f:[{l:"7/8 của 96 =",a:84,u:""},{l:"5/12 của 144 =",a:60,u:""}],
+ h:["Lấy số đó chia cho mẫu số rồi nhân với tử số.","Câu đầu: 96 : 8 × 7. Câu sau: 144 : 12 × 5."],
+ e:"7/8 của 96 là 96 : 8 × 7 = 84. 5/12 của 144 là 144 : 12 × 5 = 60."},
+{g:"Đo lường và diện tích",t:"mc",q:"<b>0,045 km²</b> bằng bao nhiêu héc-ta?",o:["45 ha","4,5 ha","0,45 ha","450 ha"],a:1,
+ h:["Nhớ: 1 km² = 100 ha.","Em tính 0,045 × 100, dấu phẩy dời sang phải 2 chữ số."],
+ e:"0,045 km² = 0,045 × 100 = 4,5 ha."},
+{g:"Đo lường và diện tích",t:"in",q:"Điền số thích hợp vào chỗ trống:",
+ f:[{l:"2,75 ha =",a:27500,u:"m²"},{l:"1 250 dm² =",a:12.5,u:"m²"},{l:"0,8 km² =",a:80,u:"ha"}],
+ h:["Nhớ: 1 km² = 100 ha; 1 ha = 10 000 m²; 1 m² = 100 dm².","Ô đầu nhân với 10 000, ô giữa chia cho 100, ô cuối nhân với 100."],
+ e:"2,75 ha = 27 500 m²; 1 250 dm² = 12,5 m²; 0,8 km² = 80 ha."},
+{g:"Hình học",t:"mc",q:"Một hình thang có đáy lớn <b>24 cm</b>, đáy bé <b>16 cm</b>, chiều cao <b>7,5 cm</b>. Diện tích hình thang là:",o:["300 cm²","150 cm²","140 cm²","160 cm²"],a:1,
+ h:["Diện tích hình thang = (đáy lớn + đáy bé) × chiều cao : 2.","Tổng hai đáy là 24 + 16 = 40. Em nhân 40 với 7,5 rồi chia cho 2 — hoặc chia 40 cho 2 trước cho dễ."],
+ e:"(24 + 16) × 7,5 : 2 = 40 × 7,5 : 2 = 150 cm²."},
+{g:"Hình học",t:"in",q:"Một hình tròn có bán kính <b>7 cm</b>. Tính chu vi và diện tích hình tròn (lấy 3,14):",
+ f:[{l:"Chu vi hình tròn:",a:43.96,u:"cm"},{l:"Diện tích hình tròn:",a:153.86,u:"cm²"}],
+ h:["Chu vi = bán kính × 2 × 3,14. Diện tích = bán kính × bán kính × 3,14.","Chu vi: 7 × 2 = 14 rồi nhân 3,14. Diện tích: 7 × 7 = 49 rồi nhân 3,14."],
+ e:"Chu vi 7 × 2 × 3,14 = 43,96 cm. Diện tích 7 × 7 × 3,14 = 153,86 cm²."},
+{g:"Hình học",t:"in",q:"Tính rồi nhập kết quả (hình tròn lấy 3,14):",
+ f:[{l:"Diện tích hình tam giác có đáy 16,8 cm, chiều cao 5 cm:",a:42,u:"cm²"},{l:"Chu vi hình tròn có đường kính 2,5 cm:",a:7.85,u:"cm"}],
+ h:["Tam giác: đáy × chiều cao : 2. Chu vi hình tròn: đường kính × 3,14.","Tam giác em có thể lấy 16,8 : 2 trước rồi nhân 5. Hình tròn em nhân 2,5 với 3,14."],
+ e:"Diện tích tam giác 16,8 × 5 : 2 = 42 cm². Chu vi hình tròn 2,5 × 3,14 = 7,85 cm."},
+{g:"Bài toán có lời văn",t:"in",q:"Một bao gạo nặng <b>75 kg</b>. Buổi sáng cửa hàng bán <b>2/5</b> số gạo trong bao, buổi chiều bán tiếp <b>18,5 kg</b>. Hỏi bao gạo còn lại bao nhiêu ki-lô-gam?",
+ f:[{l:"Bước 1 — Buổi sáng bán được:",a:30,u:"kg"},{l:"Bước 2 — Bao gạo còn lại:",a:26.5,u:"kg"}],
+ h:["Em tìm số gạo bán buổi sáng trước: đó là 2/5 của 75 kg.","Buổi sáng bán 75 : 5 × 2 kg. Còn lại bằng 75 trừ đi số bán buổi sáng và 18,5 kg buổi chiều."],
+ e:"Buổi sáng bán 75 : 5 × 2 = 30 kg. Còn lại 75 − 30 − 18,5 = 26,5 kg."},
+{g:"Bài toán có lời văn",t:"mc",q:"Bạn Mai mua <b>4 quyển vở</b>, mỗi quyển giá <b>12,5 nghìn đồng</b>. Mai đưa cho cô bán hàng <b>100 nghìn đồng</b>. Cô bán hàng trả lại Mai bao nhiêu tiền?",o:["40 nghìn đồng","50 nghìn đồng","62,5 nghìn đồng","87,5 nghìn đồng"],a:1,
+ h:["Em tính tiền mua 4 quyển vở trước, rồi lấy 100 nghìn đồng trừ đi.","Tiền 4 quyển vở là 12,5 × 4 nghìn đồng. Số tiền trả lại bằng 100 trừ đi số tiền đó."],
+ e:"4 quyển vở giá 12,5 × 4 = 50 nghìn đồng. Cô bán hàng trả lại 100 − 50 = 50 nghìn đồng."},
+{g:"Bài toán có lời văn",t:"in",q:"Một sân trường hình chữ nhật có chiều dài <b>18 m</b>, chiều rộng <b>12 m</b>. Người ta lát gạch <b>3/4</b> diện tích sân. Tính diện tích phần sân được lát gạch.",
+ f:[{l:"Bước 1 — Diện tích sân trường:",a:216,u:"m²"},{l:"Bước 2 — Diện tích lát gạch:",a:162,u:"m²"}],
+ h:["Em tính diện tích cả sân trước, rồi tìm 3/4 của diện tích đó.","Diện tích sân là 18 × 12. Diện tích lát gạch bằng diện tích sân chia cho 4 rồi nhân với 3."],
+ e:"Diện tích sân 18 × 12 = 216 m². Diện tích lát gạch 216 : 4 × 3 = 162 m²."}
+];
+
+/* ================= CHALLENGE — 9 câu thử thách (3 nhóm riêng) ================= */
+const CHALLENGE=[
+/* --- Tỉ số phần trăm (3) --- */
+{g:"Tỉ số phần trăm",t:"mc",q:"<b>25%</b> của <b>80</b> bằng bao nhiêu?",o:["15","20","25","32"],a:1,
+ h:["25% nghĩa là 25/100, cũng bằng 1/4. Em tìm 1/4 của 80 nhé.","Em lấy 80 chia cho 4."],
+ e:"25% của 80 là 80 × 25 : 100 = 20."},
+{g:"Tỉ số phần trăm",t:"in",q:"Một lớp học có <b>40 học sinh</b>, trong đó có <b>18 học sinh nữ</b>. Hỏi số học sinh nữ chiếm bao nhiêu phần trăm số học sinh cả lớp?",
+ f:[{l:"Bước 1 — Tỉ số của số nữ và số học sinh cả lớp (số thập phân):",a:0.45,u:""},{l:"Bước 2 — Số học sinh nữ chiếm:",a:45,u:"%"}],
+ h:["Em tìm tỉ số 18 : 40 trước, rồi đổi tỉ số đó ra tỉ số phần trăm.","18 : 40 là một số thập phân bé hơn 1. Muốn đổi ra phần trăm, em nhân số đó với 100 rồi viết thêm kí hiệu %."],
+ e:"18 : 40 = 0,45 = 45%. Số học sinh nữ chiếm 45% số học sinh cả lớp."},
+{g:"Tỉ số phần trăm",t:"in",q:"Một chiếc cặp giá <b>200 nghìn đồng</b> được giảm giá <b>10%</b>. Hỏi sau khi giảm, chiếc cặp giá bao nhiêu nghìn đồng?",
+ f:[{l:"Bước 1 — Số tiền được giảm:",a:20,u:"nghìn đồng"},{l:"Bước 2 — Giá chiếc cặp sau khi giảm:",a:180,u:"nghìn đồng"}],
+ h:["Em tìm 10% của 200 nghìn đồng trước, đó là số tiền được giảm.","Số tiền giảm là 200 × 10 : 100. Giá sau khi giảm bằng giá ban đầu trừ đi số tiền giảm."],
+ e:"Số tiền giảm là 200 × 10 : 100 = 20 nghìn đồng. Giá sau khi giảm là 200 − 20 = 180 nghìn đồng."},
+/* --- Thể tích hình hộp chữ nhật và hình lập phương (3) --- */
+{g:"Thể tích",t:"mc",q:"Một hình hộp chữ nhật có chiều dài <b>8 cm</b>, chiều rộng <b>5 cm</b>, chiều cao <b>4 cm</b>. Thể tích hình hộp là:",o:["80 cm³","160 cm³","120 cm³","17 cm³"],a:1,
+ h:["Thể tích hình hộp chữ nhật = chiều dài × chiều rộng × chiều cao.","Em nhân 8 × 5 trước, rồi nhân tiếp với 4."],
+ e:"Thể tích hình hộp là 8 × 5 × 4 = 160 cm³."},
+{g:"Thể tích",t:"in",q:"Một hình lập phương có cạnh <b>6 cm</b>. Tính diện tích một mặt và thể tích của hình lập phương đó:",
+ f:[{l:"Diện tích một mặt:",a:36,u:"cm²"},{l:"Thể tích hình lập phương:",a:216,u:"cm³"}],
+ h:["Một mặt của hình lập phương là hình vuông. Thể tích = cạnh × cạnh × cạnh.","Diện tích một mặt: 6 × 6. Thể tích: lấy diện tích một mặt nhân tiếp với cạnh 6."],
+ e:"Diện tích một mặt là 6 × 6 = 36 cm². Thể tích là 6 × 6 × 6 = 216 cm³."},
+{g:"Thể tích",t:"in",q:"Một thùng hình hộp chữ nhật có chiều dài <b>1,2 m</b>, chiều rộng <b>0,5 m</b>, chiều cao <b>0,4 m</b>. Tính thể tích của thùng:",
+ f:[{l:"Thể tích của thùng:",a:0.24,u:"m³"},{l:"Thể tích đó bằng:",a:240,u:"dm³"}],
+ h:["Thể tích = chiều dài × chiều rộng × chiều cao. Nhớ: 1 m³ = 1 000 dm³.","Em nhân 1,2 × 0,5 trước cho dễ, rồi nhân với 0,4. Đổi sang dm³ thì nhân với 1 000."],
+ e:"Thể tích thùng là 1,2 × 0,5 × 0,4 = 0,24 m³ = 240 dm³."},
+/* --- Quãng đường – vận tốc – thời gian (3) --- */
+{g:"Quãng đường – vận tốc – thời gian",t:"mc",q:"Một ô tô đi quãng đường <b>120 km</b> trong <b>3 giờ</b>. Vận tốc của ô tô là:",o:["30 km/giờ","40 km/giờ","60 km/giờ","360 km/giờ"],a:1,
+ h:["Vận tốc = quãng đường : thời gian.","Em lấy 120 chia cho 3."],
+ e:"Vận tốc của ô tô là 120 : 3 = 40 km/giờ."},
+{g:"Quãng đường – vận tốc – thời gian",t:"in",q:"Tính rồi nhập kết quả:",
+ f:[{l:"Xe máy đi với vận tốc 45 km/giờ trong 2,5 giờ được quãng đường:",a:112.5,u:"km"},{l:"Ô tô đi 90 km với vận tốc 36 km/giờ hết thời gian:",a:2.5,u:"giờ"}],
+ h:["Quãng đường = vận tốc × thời gian. Thời gian = quãng đường : vận tốc.","Ô đầu: 45 × 2,5. Ô sau: 90 : 36 — em chia như chia số thập phân nhé."],
+ e:"Quãng đường xe máy đi là 45 × 2,5 = 112,5 km. Thời gian ô tô đi là 90 : 36 = 2,5 giờ."},
+{g:"Quãng đường – vận tốc – thời gian",t:"in",q:"Một người đi xe đạp <b>2 giờ</b> đầu với vận tốc <b>12 km/giờ</b>, sau đó đi tiếp <b>1,5 giờ</b> với vận tốc <b>10 km/giờ</b>. Hỏi người đó đã đi tất cả bao nhiêu ki-lô-mét?",
+ f:[{l:"Bước 1 — Quãng đường đi trong 2 giờ đầu:",a:24,u:"km"},{l:"Bước 2 — Quãng đường đi trong 1,5 giờ sau:",a:15,u:"km"},{l:"Bước 3 — Cả quãng đường đã đi:",a:39,u:"km"}],
+ h:["Em tính quãng đường của từng chặng: quãng đường = vận tốc × thời gian, rồi cộng hai chặng lại.","Chặng đầu: 12 × 2. Chặng sau: 10 × 1,5. Cuối cùng em cộng hai quãng đường với nhau."],
+ e:"Chặng đầu đi 12 × 2 = 24 km, chặng sau đi 10 × 1,5 = 15 km. Cả quãng đường là 24 + 15 = 39 km."}
+];
+
+const WORD = [
+  {
+    "title": "Hộp bút",
+    "group": "Rút về đơn vị",
+    "q": "Năm hộp bút như nhau có tất cả 60 cây bút. Hỏi 8 hộp bút như thế có tất cả bao nhiêu cây bút?",
+    "steps": [
+      {"label": "Mỗi hộp có … cây bút.", "left": 60, "op": ":", "right": 5, "result": 12, "unit": "cây bút", "sentence": "Mỗi hộp có … cây bút."},
+      {"label": "Tám hộp có tất cả … cây bút.", "left": 12, "op": "×", "right": 8, "result": 96, "unit": "cây bút", "sentence": "Tám hộp có tất cả … cây bút."}
+    ],
+    "h": [
+      "Trước hết hãy tìm lượng bút trong một hộp, rồi mới tính cho số hộp được hỏi.",
+      "Chia tổng số bút cho số hộp đã biết để được lượng bút trong một hộp, sau đó nhân với số hộp cần tìm."
+    ],
+    "solution": [
+      "60 : 5 = 12",
+      "Mỗi hộp có 12 cây bút.",
+      "12 × 8 = 96",
+      "Tám hộp có tất cả 96 cây bút."
+    ]
+  },
+  {
+    "title": "Bao gạo",
+    "group": "Rút về đơn vị",
+    "q": "Bốn bao gạo như nhau nặng tất cả 100 kg. Hỏi 7 bao gạo như thế nặng tất cả bao nhiêu ki-lô-gam?",
+    "steps": [
+      {"label": "Mỗi bao gạo nặng … kg.", "left": 100, "op": ":", "right": 4, "result": 25, "unit": "kg", "sentence": "Mỗi bao gạo nặng … kg."},
+      {"label": "Bảy bao gạo nặng tất cả … kg.", "left": 25, "op": "×", "right": 7, "result": 175, "unit": "kg", "sentence": "Bảy bao gạo nặng tất cả … kg."}
+    ],
+    "h": [
+      "Hãy tìm khối lượng của một bao trước, rồi tính khối lượng của số bao được hỏi.",
+      "Chia khối lượng đã biết cho số bao đã biết, sau đó nhân kết quả với số bao cần tìm."
+    ],
+    "solution": [
+      "100 : 4 = 25",
+      "Mỗi bao gạo nặng 25 kg.",
+      "25 × 7 = 175",
+      "Bảy bao gạo nặng tất cả 175 kg."
+    ]
+  },
+  {
+    "title": "Mảnh vườn trồng rau",
+    "group": "Tìm phân số của một số",
+    "q": "Một mảnh vườn có diện tích 120 m². Người ta dùng 2/5 diện tích mảnh vườn để trồng rau, phần còn lại để trồng hoa. Hỏi phần trồng hoa có diện tích bao nhiêu mét vuông?",
+    "steps": [
+      {"label": "Phần trồng rau có diện tích … m².", "left": 120, "op": "×", "right": "2/5", "result": 48, "unit": "m²", "sentence": "Phần trồng rau có diện tích … m²."},
+      {"label": "Phần trồng hoa có diện tích … m².", "left": 120, "op": "-", "right": 48, "result": 72, "unit": "m²", "sentence": "Phần trồng hoa có diện tích … m²."}
+    ],
+    "h": [
+      "Hãy tính diện tích phần trồng rau trước, rồi tìm phần diện tích còn lại của mảnh vườn.",
+      "Muốn tìm một phân số của một số, ta nhân số đó với phân số; sau đó lấy diện tích cả mảnh vườn trừ đi diện tích phần trồng rau."
+    ],
+    "solution": [
+      "120 × 2/5 = 48",
+      "Phần trồng rau có diện tích 48 m².",
+      "120 − 48 = 72",
+      "Phần trồng hoa có diện tích 72 m²."
+    ]
+  },
+  {
+    "title": "Quyển sách của An",
+    "group": "Tìm phân số của một số",
+    "q": "Một quyển sách có 180 trang. An đã đọc được 3/4 quyển sách. Hỏi An còn bao nhiêu trang chưa đọc?",
+    "steps": [
+      {"label": "An đã đọc được … trang sách.", "left": 180, "op": "×", "right": "3/4", "result": 135, "unit": "trang", "sentence": "An đã đọc được … trang sách."},
+      {"label": "An còn … trang sách chưa đọc.", "left": 180, "op": "-", "right": 135, "result": 45, "unit": "trang", "sentence": "An còn … trang sách chưa đọc."}
+    ],
+    "h": [
+      "Hãy tính phần sách An đã đọc trước, rồi tìm phần sách còn lại.",
+      "Nhân tổng số trang với phân số chỉ phần đã đọc, sau đó lấy tổng số trang trừ đi phần đã đọc."
+    ],
+    "solution": [
+      "180 × 3/4 = 135",
+      "An đã đọc được 135 trang sách.",
+      "180 − 135 = 45",
+      "An còn 45 trang sách chưa đọc."
+    ]
+  },
+  {
+    "title": "Mảnh đất hai phần",
+    "group": "Diện tích kết hợp",
+    "q": "Một mảnh đất gồm một phần hình chữ nhật dài 14 m, rộng 5 m và một phần hình vuông có diện tích 36 m². Hỏi cả mảnh đất có diện tích bao nhiêu mét vuông?",
+    "steps": [
+      {"label": "Phần hình chữ nhật có diện tích … m².", "left": 14, "op": "×", "right": 5, "result": 70, "unit": "m²", "sentence": "Phần hình chữ nhật có diện tích … m²."},
+      {"label": "Cả mảnh đất có diện tích … m².", "left": 70, "op": "+", "right": 36, "result": 106, "unit": "m²", "sentence": "Cả mảnh đất có diện tích … m²."}
+    ],
+    "h": [
+      "Hãy tính diện tích phần hình chữ nhật trước, rồi cộng với diện tích phần hình vuông.",
+      "Diện tích hình chữ nhật bằng chiều dài nhân với chiều rộng; diện tích cả mảnh đất bằng tổng diện tích của hai phần."
+    ],
+    "solution": [
+      "14 × 5 = 70",
+      "Phần hình chữ nhật có diện tích 70 m².",
+      "70 + 36 = 106",
+      "Cả mảnh đất có diện tích 106 m²."
+    ]
+  },
+  {
+    "title": "Lát nền phòng học",
+    "group": "Diện tích kết hợp",
+    "q": "Nền một phòng học hình chữ nhật dài 9 m, rộng 6 m. Mỗi hộp gạch lát được 3 m² nền. Hỏi cần bao nhiêu hộp gạch để lát kín nền phòng học đó?",
+    "steps": [
+      {"label": "Nền phòng học có diện tích … m².", "left": 9, "op": "×", "right": 6, "result": 54, "unit": "m²", "sentence": "Nền phòng học có diện tích … m²."},
+      {"label": "Cần dùng … hộp gạch để lát kín nền phòng học.", "left": 54, "op": ":", "right": 3, "result": 18, "unit": "hộp gạch", "sentence": "Cần dùng … hộp gạch để lát kín nền phòng học."}
+    ],
+    "h": [
+      "Hãy tính diện tích nền phòng học trước, rồi tìm lượng hộp gạch cần dùng.",
+      "Diện tích hình chữ nhật bằng chiều dài nhân với chiều rộng; sau đó chia diện tích nền cho diện tích mỗi hộp gạch lát được."
+    ],
+    "solution": [
+      "9 × 6 = 54",
+      "Nền phòng học có diện tích 54 m².",
+      "54 : 3 = 18",
+      "Cần dùng 18 hộp gạch để lát kín nền phòng học."
+    ]
+  },
+  {
+    "title": "Mua vở và bút",
+    "group": "Mua bán và tiền",
+    "q": "Lan mua 6 quyển vở, mỗi quyển giá 12 000 đồng, và mua thêm một cây bút giá 18 000 đồng. Hỏi Lan phải trả tất cả bao nhiêu tiền?",
+    "steps": [
+      {"label": "Lan mua vở hết … đồng.", "left": 12000, "op": "×", "right": 6, "result": 72000, "unit": "đồng", "sentence": "Lan mua vở hết … đồng."},
+      {"label": "Lan phải trả tất cả … đồng.", "left": 72000, "op": "+", "right": 18000, "result": 90000, "unit": "đồng", "sentence": "Lan phải trả tất cả … đồng."}
+    ],
+    "h": [
+      "Hãy tính tiền mua vở trước, rồi cộng với tiền mua bút.",
+      "Nhân giá một quyển vở với số quyển vở đã mua, sau đó cộng thêm giá cây bút."
+    ],
+    "solution": [
+      "12 000 × 6 = 72 000",
+      "Lan mua vở hết 72 000 đồng.",
+      "72 000 + 18 000 = 90 000",
+      "Lan phải trả tất cả 90 000 đồng."
+    ]
+  },
+  {
+    "title": "Mua cam",
+    "group": "Mua bán và tiền",
+    "q": "Mẹ đưa cho Hà 200 000 đồng để mua 3 kg cam, mỗi ki-lô-gam cam giá 45 000 đồng. Hỏi sau khi mua cam, Hà còn lại bao nhiêu tiền?",
+    "steps": [
+      {"label": "Hà mua cam hết … đồng.", "left": 45000, "op": "×", "right": 3, "result": 135000, "unit": "đồng", "sentence": "Hà mua cam hết … đồng."},
+      {"label": "Hà còn lại … đồng sau khi mua cam.", "left": 200000, "op": "-", "right": 135000, "result": 65000, "unit": "đồng", "sentence": "Hà còn lại … đồng sau khi mua cam."}
+    ],
+    "h": [
+      "Hãy tính tiền mua cam trước, rồi tìm tiền còn lại.",
+      "Nhân giá một ki-lô-gam cam với số ki-lô-gam đã mua, sau đó lấy tiền mẹ đưa trừ đi tiền mua cam."
+    ],
+    "solution": [
+      "45 000 × 3 = 135 000",
+      "Hà mua cam hết 135 000 đồng.",
+      "200 000 − 135 000 = 65 000",
+      "Hà còn lại 65 000 đồng sau khi mua cam."
+    ]
+  },
+  {
+    "title": "Thu gom giấy vụn",
+    "group": "Trung bình cộng",
+    "q": "Tổ Một thu gom được 48 kg giấy vụn, Tổ Hai thu gom được 56 kg giấy vụn. Hỏi trung bình mỗi tổ thu gom được bao nhiêu ki-lô-gam giấy vụn?",
+    "steps": [
+      {"label": "Hai tổ thu gom được tất cả … kg giấy vụn.", "left": 48, "op": "+", "right": 56, "result": 104, "unit": "kg", "sentence": "Hai tổ thu gom được tất cả … kg giấy vụn."},
+      {"label": "Trung bình mỗi tổ thu gom được … kg giấy vụn.", "left": 104, "op": ":", "right": 2, "result": 52, "unit": "kg", "sentence": "Trung bình mỗi tổ thu gom được … kg giấy vụn."}
+    ],
+    "h": [
+      "Hãy tính tổng lượng giấy vụn của hai tổ trước, rồi chia đều cho hai tổ.",
+      "Cộng lượng giấy vụn của hai tổ, sau đó chia tổng đó cho số tổ."
+    ],
+    "solution": [
+      "48 + 56 = 104",
+      "Hai tổ thu gom được tất cả 104 kg giấy vụn.",
+      "104 : 2 = 52",
+      "Trung bình mỗi tổ thu gom được 52 kg giấy vụn."
+    ]
+  },
+  {
+    "title": "Chiều cao trung bình",
+    "group": "Trung bình cộng",
+    "q": "Lan cao 138 cm, Mai cao 142 cm. Hỏi chiều cao trung bình của hai bạn là bao nhiêu xăng-ti-mét?",
+    "steps": [
+      {"label": "Hai bạn cao tổng cộng … cm.", "left": 138, "op": "+", "right": 142, "result": 280, "unit": "cm", "sentence": "Hai bạn cao tổng cộng … cm."},
+      {"label": "Chiều cao trung bình của mỗi bạn là … cm.", "left": 280, "op": ":", "right": 2, "result": 140, "unit": "cm", "sentence": "Chiều cao trung bình của mỗi bạn là … cm."}
+    ],
+    "h": [
+      "Hãy cộng chiều cao của hai bạn trước, rồi chia đều cho hai bạn.",
+      "Cộng chiều cao của Lan và Mai, sau đó chia tổng đó cho số bạn."
+    ],
+    "solution": [
+      "138 + 142 = 280",
+      "Hai bạn cao tổng cộng 280 cm.",
+      "280 : 2 = 140",
+      "Chiều cao trung bình của mỗi bạn là 140 cm."
+    ]
+  },
+  {
+    "title": "Thùng nước suối",
+    "group": "Hai bước hỗn hợp",
+    "q": "Một cửa hàng có 5 thùng nước suối, mỗi thùng có 24 chai. Cửa hàng đã bán 37 chai. Hỏi cửa hàng còn lại bao nhiêu chai nước suối?",
+    "steps": [
+      {"label": "Cửa hàng có tất cả … chai nước suối.", "left": 5, "op": "×", "right": 24, "result": 120, "unit": "chai", "sentence": "Cửa hàng có tất cả … chai nước suối."},
+      {"label": "Cửa hàng còn lại … chai nước suối.", "left": 120, "op": "-", "right": 37, "result": 83, "unit": "chai", "sentence": "Cửa hàng còn lại … chai nước suối."}
+    ],
+    "h": [
+      "Hãy tính tổng lượng chai nước suối ban đầu trước, rồi tìm lượng chai còn lại.",
+      "Nhân số thùng với lượng chai trong mỗi thùng, sau đó trừ đi lượng chai đã bán."
+    ],
+    "solution": [
+      "5 × 24 = 120",
+      "Cửa hàng có tất cả 120 chai nước suối.",
+      "120 − 37 = 83",
+      "Cửa hàng còn lại 83 chai nước suối."
+    ]
+  },
+  {
+    "title": "Sách trong thư viện",
+    "group": "Hai bước hỗn hợp",
+    "q": "Thư viện của trường có 250 quyển sách. Thư viện nhận thêm 4 thùng sách, mỗi thùng có 35 quyển. Hỏi thư viện có tất cả bao nhiêu quyển sách?",
+    "steps": [
+      {"label": "Thư viện nhận thêm … quyển sách.", "left": 4, "op": "×", "right": 35, "result": 140, "unit": "quyển sách", "sentence": "Thư viện nhận thêm … quyển sách."},
+      {"label": "Thư viện có tất cả … quyển sách.", "left": 250, "op": "+", "right": 140, "result": 390, "unit": "quyển sách", "sentence": "Thư viện có tất cả … quyển sách."}
+    ],
+    "h": [
+      "Hãy tính lượng sách nhận thêm trước, rồi cộng với lượng sách thư viện đã có.",
+      "Nhân số thùng sách với lượng sách trong mỗi thùng, sau đó cộng kết quả với lượng sách ban đầu."
+    ],
+    "solution": [
+      "4 × 35 = 140",
+      "Thư viện nhận thêm 140 quyển sách.",
+      "250 + 140 = 390",
+      "Thư viện có tất cả 390 quyển sách."
+    ]
+  }
+];
+
+
+[MATH_NEW,QUICK_B,QUICK_C,CHALLENGE].forEach(arr=>arr.forEach((it,i)=>{if(it.t==="mc"){const r=i%4;it.o=it.o.slice(r).concat(it.o.slice(0,r));it.a=(it.a-r+4)%4}}));
+const ARTICLES=[{title:"Chiếc hộp hạt giống",genre:"Truyện ngắn",text:TEXT,qs:READ},...READ_NEW];
+const MATH=MATH_OLD.concat(MATH_NEW);
+const QUICK_SETS={A:QUICK_A,B:QUICK_B,C:QUICK_C};
+Object.assign(WRITE,WRITE_NEW);
+WRITE.A.openings=["Tiếng trống vừa dứt, sân trường như bừng tỉnh…","Giờ ra chơi, sân trường em rộn ràng nhất là…"];
+WRITE.B.openings=["Bài thơ em nhớ nhất là bài thơ viết về…","Mỗi lần đọc bài thơ ấy, em lại thấy…"];
 const CHECKS=["Bài của em đủ mở – thân (khai triển) – kết.","Mỗi câu đủ ý, không có câu cụt.","Đầu câu viết hoa, tên riêng viết hoa.","Dấu câu đặt đúng chỗ (chấm, phẩy, hỏi, than).","Em đã đọc lại một lượt và sửa lỗi chính tả."];
 
 /* ---------- Dùng chung ---------- */
@@ -299,10 +937,22 @@ function bindMC(st,i,item){
 }
 
 /* ---------- Màn hình ---------- */
-function mathDone(){return MATH.filter((it,i)=>it.t==="mc"?S.math.sel[i]===it.a:(S.math.checked[i]&&it.f.every((f,k)=>fieldOK(f,(S.math.inputs[i]||[])[k])))).length}
-function readDone(){return READ.filter((it,i)=>it.t==="mc"?S.read.sel[i]===it.a:String(S.read.essays[i]||"").trim().length>0).length}
-
-function quickDone(){return QUICK.filter((it,i)=>it.t==="mc"?S.quick.sel[i]===it.a:(S.quick.checked[i]&&it.f.every((f,k)=>fieldOK(f,(S.quick.inputs[i]||[])[k])))).length}
+function itemDone(it,st,i){return it.t==="mc"?st.sel[i]===it.a:it.t==="essay"?String(st.essays[i]||"").trim().length>0:(st.checked[i]&&it.f.every((f,k)=>fieldOK(f,(st.inputs[i]||[])[k])))}
+function quizDone(items,st){return items.filter((it,i)=>itemDone(it,st,i)).length}
+function mathDone(){return quizDone(MATH,S.math)}
+function readState(){return S.reading.by[S.reading.choice]}
+function readDone(a){const n=a===undefined?S.reading.choice:a;return quizDone(ARTICLES[n].qs,S.reading.by[n])}
+function readDoneAll(){return ARTICLES.reduce((sum,art,n)=>sum+readDone(n),0)}
+function quickState(){return S.quickSets[S.quickSets.choice]}
+function quickDone(set){const k=set||S.quickSets.choice;return quizDone(QUICK_SETS[k],S.quickSets[k])}
+function wordStepOK(step,vals){
+  if(!vals||vals.length<4)return false;
+  const num=v=>{v=String(v||"").trim().replace(/\s/g,"").replace(",",".");if(/^\d+\/\d+$/.test(v)){const[a,b]=v.split("/").map(Number);return a/b}return Number(v)};
+  const op=String(vals[1]||"").trim().replace(/[xX*]/g,"×").replace("/","：").replace("：",":");
+  return Math.abs(num(vals[0])-num(step.left))<1e-9&&op===step.op&&Math.abs(num(vals[2])-num(step.right))<1e-9&&Math.abs(num(vals[3])-num(step.result))<1e-9;
+}
+function wordDoneOne(i){const vals=S.word.inputs[i]||[];return WORD[i].steps.every((step,k)=>wordStepOK(step,vals[k]))}
+function wordDone(){return WORD.filter((w,i)=>wordDoneOne(i)).length}
 function datTinhLine(){
   try{const d=JSON.parse(localStorage.getItem("onTapDacBietLop5DatTinh_v1"));
     if(d&&d.op){const n={add:"Cộng",sub:"Trừ",mul:"Nhân",div:"Chia"}[d.op]||"";
@@ -310,48 +960,123 @@ function datTinhLine(){
   catch(e){}
   return "Bắt đầu đặt tính";
 }
-function renderQuick(){
-  const st=S.quick,i=Math.min(st.idx,QUICK.length-1),it=QUICK[i];
-  let body=`<span class="group">${it.g}</span><p class="q">Câu ${i+1}. ${it.q}</p>`;
-  if(it.t==="mc")body+=mcHTML(st,i,it);
-  else{
-    const vals=st.inputs[i]||[];
-    it.f.forEach((f,k)=>{
-      const cls=st.checked[i]&&String(vals[k]??"").trim()!==""?(fieldOK(f,vals[k])?"ok":"no"):"";
-      body+=`<div class="field"><label for="f${k}">${f.l}</label><input id="f${k}" class="${cls}" inputmode="decimal" autocomplete="off" value="${esc(vals[k]??"")}" placeholder="Nhập kết quả">${f.u?`<span class="unit">${f.u}</span>`:""}</div>`;
-    });
-    body+=`<button class="btn green" id="checkBtn">Kiểm tra</button>`;
-    if(st.checked[i]){
-      const all=it.f.every((f,k)=>fieldOK(f,vals[k]));
-      const some=it.f.some((f,k)=>String(vals[k]??"").trim()!=="");
-      body+=all?`<p class="fb ok">✅ Đúng rồi, giỏi lắm! ${it.e}</p>`
-        :some?`<p class="fb no">Còn ô chưa đúng (ô viền đỏ). Em tính lại ô đó rồi bấm Kiểm tra nữa nhé.</p>`
-        :`<p class="fb no">Em nhập kết quả vào ô trước nhé!</p>`;
-    }
-    body+=hintsHTML(st,i,it);
+
+function inputBody(st,i,it){
+  const vals=st.inputs[i]||[];let body="";
+  it.f.forEach((f,k)=>{
+    const cls=st.checked[i]&&String(vals[k]??"").trim()!==""?(fieldOK(f,vals[k])?"ok":"no"):"";
+    body+=`<div class="field"><label for="f${k}">${f.l}</label><input id="f${k}" class="${cls}" inputmode="decimal" autocomplete="off" value="${esc(vals[k]??"")}" placeholder="Nhập kết quả">${f.u?`<span class="unit">${f.u}</span>`:""}</div>`;
+  });
+  body+=`<button class="btn green" id="checkBtn">Kiểm tra</button>`;
+  if(st.checked[i]){
+    const all=it.f.every((f,k)=>fieldOK(f,vals[k]));
+    const some=it.f.some((f,k)=>String(vals[k]??"").trim()!=="");
+    body+=all?`<p class="fb ok">✅ Đúng rồi, giỏi lắm! ${it.e}</p>`
+      :some?`<p class="fb no">Còn ô chưa đúng (ô viền đỏ). Em tính lại ô đó rồi bấm Kiểm tra nữa nhé.</p>`
+      :`<p class="fb no">Em nhập kết quả vào ô trước nhé!</p>`;
   }
-  app.innerHTML=head("⚡ Luyện nhanh Toán",i,QUICK.length,quickDone())
-    +`<section class="panel">${body}${navHTML(i,QUICK.length)}</section>`;
-  bindCommon(st,QUICK.length,"quick");
-  if(it.t==="mc")bindMC(st,i,it);
-  else{
-    it.f.forEach((f,k)=>{const el=document.getElementById("f"+k);
-      el.oninput=()=>{st.inputs[i]=st.inputs[i]||[];st.inputs[i][k]=el.value;save()};});
-    document.getElementById("checkBtn").onclick=()=>{st.checked[i]=true;save();render()};
-    bindHint(st,i);
-  }
+  return body+hintsHTML(st,i,it);
 }
-function renderQuickResult(){
-  const done=quickDone(),total=QUICK.length,st=S.quick;
+function bindInput(st,i,it){
+  it.f.forEach((f,k)=>{const el=document.getElementById("f"+k);
+    el.oninput=()=>{st.inputs[i]=st.inputs[i]||[];st.inputs[i][k]=el.value;save()};});
+  document.getElementById("checkBtn").onclick=()=>{st.checked[i]=true;save();render()};
+  bindHint(st,i);
+}
+function renderGeneric(kind){
+  const cfg={lang:{title:"🧩 Luyện từ và câu",items:LANG,st:S.lang},
+             challenge:{title:"🚀 Thử thách mở rộng",items:CHALLENGE,st:S.challenge}}[kind];
+  const st=cfg.st,i=Math.min(st.idx,cfg.items.length-1),it=cfg.items[i];
+  let body=(it.g?`<span class="group">${it.g}</span>`:"")+`<p class="q">Câu ${i+1}. ${it.q}</p>`;
+  if(kind==="challenge"&&i===0)body=`<p class="note">Phần này là luyện thêm tùy chọn, <b>không nằm trong lộ trình ôn kiểm tra chung</b> ngày 21–22/12.</p>`+body;
+  body+=it.t==="mc"?mcHTML(st,i,it):inputBody(st,i,it);
+  app.innerHTML=head(cfg.title,i,cfg.items.length,quizDone(cfg.items,st))
+    +`<section class="panel">${body}${navHTML(i,cfg.items.length)}</section>`;
+  bindCommon(st,cfg.items.length,kind);
+  if(it.t==="mc")bindMC(st,i,it);else bindInput(st,i,it);
+}
+function renderGenericResult(kind){
+  const cfg={lang:{title:"Luyện từ và câu",items:LANG,st:S.lang},
+             challenge:{title:"Thử thách mở rộng",items:CHALLENGE,st:S.challenge}}[kind];
+  const st=cfg.st,done=quizDone(cfg.items,st),total=cfg.items.length;
   const hints=Object.values(st.hints||{}).reduce((a,b)=>a+b,0);
-  const missing=QUICK.map((it,i)=>i).filter(i=>!(QUICK[i].t==="mc"?st.sel[i]===QUICK[i].a:(st.checked[i]&&QUICK[i].f.every((f,k)=>fieldOK(f,(st.inputs[i]||[])[k])))));
+  const missing=cfg.items.map((it,i)=>i).filter(i=>!itemDone(cfg.items[i],st,i));
   app.innerHTML=`<button class="back" id="homeBtn">← Khu lớp 5</button>
   <h1>${done===total?"🎉 Em làm xong hết rồi!":"🌱 Em đang làm rất tốt!"}</h1>
-  <section class="panel">
-  <p class="q">Đã xong ${done}/${total} câu · Đã dùng ${hints} gợi ý</p>
-  ${missing.length?`<p>Còn câu chưa xong: <b>${missing.map(i=>"Câu "+(i+1)).join(", ")}</b>. Em quay lại làm tiếp nhé, không cần vội.</p>`
-                  :`<p>Em đã hoàn thành tất cả các câu. Nghỉ một chút rồi luyện phần khác nhé!</p>`}
-  <div class="navrow"><button class="btn soft" id="againBtn">← Quay lại các câu</button>
+  <section class="panel"><p class="q">${cfg.title}: đúng/đã xong ${done}/${total} câu · Đã dùng ${hints} gợi ý</p>
+  ${missing.length?`<p>Câu cần xem lại: <b>${missing.map(i=>"Câu "+(i+1)).join(", ")}</b>.</p>`:`<p>Em đã hoàn thành tất cả các câu.</p>`}
+  <div class="navrow"><button class="btn soft" id="againBtn">← Làm lại câu chưa đúng</button>
+  <button class="btn" id="homeBtn2">Về trang đầu</button></div>
+  <p class="saved">Kết quả chỉ lưu trên máy này.</p></section>`;
+  document.getElementById("homeBtn").onclick=document.getElementById("homeBtn2").onclick=()=>{view="home";render()};
+  document.getElementById("againBtn").onclick=()=>{st.idx=missing.length?missing[0]:0;save();view=kind;render()};
+}
+function renderWord(){
+  const st=S.word,i=Math.min(st.idx,WORD.length-1),w=WORD[i],done=wordDoneOne(i);
+  const vals=st.inputs[i]||[];
+  let body=`<span class="group">${w.group}</span><p class="q">Bài ${i+1}. ${w.q}</p>
+  <p><b>✏️ Bài giải</b> — em tự điền số và dấu phép tính vào ô trắng. Đúng hết mới qua bài tiếp theo nhé.</p>`;
+  w.steps.forEach((step,k)=>{
+    const v=vals[k]||["","","",""];
+    const cell=(j,ph,cls)=>`<input class="${cls||""} ${st.checked[i]&&String(v[j]||"").trim()!==""?(wordStepOK(step,v)||String(v[j]).trim()===String([step.left,step.op,step.right,step.result][j])?"ok":"no"):""}" data-step="${k}" data-cell="${j}" value="${esc(v[j]||"")}" placeholder="${ph}" autocomplete="off" inputmode="${j===1?"text":"decimal"}">`;
+    body+=`<div class="wordstep"><b>Bước ${k+1}.</b> ${step.label}
+    <div class="expr">${cell(0,"số")}${cell(1,"dấu","op")}${cell(2,"số")}<span class="eq">=</span>${cell(3,"kết quả")}<span class="unit">${step.unit}</span></div></div>`;
+  });
+  body+=`<button class="btn green" id="wordCheck">Kiểm tra bài giải</button>`;
+  if(st.checked[i])body+=done?`<p class="fb ok">✅ Đúng hết rồi, giỏi lắm!</p><div class="solution"><b>Bài giải hoàn chỉnh</b><br>${w.solution.map((x,k)=>`<span class="${k%2?"solsent":"solcalc"}">${esc(x)}</span>`).join("")}<span class="copy">Em chép bài giải vào vở cho nhớ nhé!</span></div>`
+    :`<p class="fb no">Còn ô chưa đúng. Em xem lại từng bước, dùng gợi ý hoặc bảng nháp rồi kiểm tra nữa nhé.</p>`;
+  body+=hintsHTML(st,i,w);
+  body+=`<p><b>📝 Bảng nháp</b> (không chấm điểm)</p><textarea id="scratch" placeholder="Em nháp phép tính vào đây…">${esc(st.scratch[i]||"")}</textarea>`;
+  app.innerHTML=head("🧮 Bài toán có lời văn",i,WORD.length,wordDone())
+    +`<section class="panel">${body}
+    <div class="navrow"><button class="btn soft" id="prevBtn" ${i===0?"disabled":""}>← Bài trước</button>
+    <button class="btn" id="nextBtn" ${done?"":"disabled"}>${i>=WORD.length-1?"Xem kết quả →":"Bài tiếp theo →"}</button></div>
+    <p class="saved">Bài dở được lưu trên máy này. Chưa đúng hết thì chưa qua bài, em cứ sửa thong thả nhé!</p></section>`;
+  document.getElementById("homeBtn").onclick=()=>{view="home";render()};
+  document.querySelectorAll("[data-step]").forEach(el=>el.oninput=()=>{
+    const k=+el.dataset.step,j=+el.dataset.cell;
+    st.inputs[i]=st.inputs[i]||[];st.inputs[i][k]=st.inputs[i][k]||["","","",""];
+    st.inputs[i][k][j]=el.value;save();
+  });
+  document.getElementById("scratch").oninput=e=>{st.scratch[i]=e.target.value;save()};
+  document.getElementById("wordCheck").onclick=()=>{st.checked[i]=true;save();render()};
+  bindHint(st,i);
+  document.getElementById("prevBtn").onclick=()=>{st.idx=Math.max(0,i-1);save();window.scrollTo(0,0);render()};
+  document.getElementById("nextBtn").onclick=()=>{if(!done)return;if(i>=WORD.length-1)view="wordResult";else st.idx++;save();window.scrollTo(0,0);render()};
+}
+function renderWordResult(){
+  const done=wordDone(),missing=WORD.map((w,i)=>i).filter(i=>!wordDoneOne(i));
+  const hints=Object.values(S.word.hints||{}).reduce((a,b)=>a+b,0);
+  app.innerHTML=`<button class="back" id="homeBtn">← Khu lớp 5</button>
+  <h1>${done===WORD.length?"🎉 Em làm xong hết rồi!":"🌱 Em đang làm rất tốt!"}</h1>
+  <section class="panel"><p class="q">Bài toán có lời văn: đã xong ${done}/${WORD.length} bài · Đã dùng ${hints} gợi ý</p>
+  ${missing.length?`<p>Bài cần xem lại: <b>${missing.map(i=>"Bài "+(i+1)).join(", ")}</b>.</p>`:`<p>Em đã hoàn thành tất cả các bài.</p>`}
+  <div class="navrow"><button class="btn soft" id="againBtn">← Làm lại bài chưa xong</button>
+  <button class="btn" id="homeBtn2">Về trang đầu</button></div></section>`;
+  document.getElementById("homeBtn").onclick=document.getElementById("homeBtn2").onclick=()=>{view="home";render()};
+  document.getElementById("againBtn").onclick=()=>{S.word.idx=missing.length?missing[0]:0;save();view="word";render()};
+}
+function renderQuick(){
+  const set=S.quickSets.choice,items=QUICK_SETS[set],st=quickState(),i=Math.min(st.idx,items.length-1),it=items[i];
+  let body=`<div class="settabs">${["A","B","C"].map(k=>`<button class="settab ${k===set?"active":""}" data-set="${k}">Bộ ${k}<br>${quickDone(k)}/${QUICK_SETS[k].length}</button>`).join("")}</div>`;
+  body+=`<span class="group">${it.g}</span><p class="q">Câu ${i+1}. ${it.q}</p>`;
+  body+=it.t==="mc"?mcHTML(st,i,it):inputBody(st,i,it);
+  app.innerHTML=head("⚡ Luyện nhanh Toán · Bộ "+set,i,items.length,quickDone())
+    +`<section class="panel">${body}${navHTML(i,items.length)}</section>`;
+  bindCommon(st,items.length,"quick");
+  document.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>{S.quickSets.choice=b.dataset.set;save();window.scrollTo(0,0);render()});
+  if(it.t==="mc")bindMC(st,i,it);else bindInput(st,i,it);
+}
+function renderQuickResult(){
+  const set=S.quickSets.choice,items=QUICK_SETS[set],st=quickState(),done=quickDone(),total=items.length;
+  const hints=Object.values(st.hints||{}).reduce((a,b)=>a+b,0);
+  const missing=items.map((it,i)=>i).filter(i=>!itemDone(items[i],st,i));
+  app.innerHTML=`<button class="back" id="homeBtn">← Khu lớp 5</button>
+  <h1>${done===total?"🎉 Em làm xong hết rồi!":"🌱 Em đang làm rất tốt!"}</h1>
+  <section class="panel"><p class="q">Bộ ${set}: đúng/đã xong ${done}/${total} câu · Đã dùng ${hints} gợi ý</p>
+  <p>Tiến độ ba bộ: A ${quickDone("A")}/12 · B ${quickDone("B")}/12 · C ${quickDone("C")}/12</p>
+  ${missing.length?`<p>Câu cần xem lại: <b>${missing.map(i=>"Câu "+(i+1)).join(", ")}</b>.</p>`:`<p>Em đã hoàn thành tất cả các câu của bộ này.</p>`}
+  <div class="navrow"><button class="btn soft" id="againBtn">← Làm lại câu chưa đúng</button>
   <button class="btn" id="homeBtn2">Về trang đầu</button></div>
   <p class="saved">Kết quả chỉ lưu trên máy này.</p></section>`;
   document.getElementById("homeBtn").onclick=document.getElementById("homeBtn2").onclick=()=>{view="home";render()};
@@ -359,35 +1084,52 @@ function renderQuickResult(){
 }
 
 function renderHome(){
+  const readTotal=ARTICLES.reduce((a,x)=>a+x.qs.length,0);
+  const written=Object.values(S.write.texts||{}).filter(x=>String(x||"").trim()).length;
   app.innerHTML=`<a class="back" style="display:inline-block;text-decoration:none" href="../">← Ôn tập đặc biệt</a>
   <h1>⭐ Ôn tập đặc biệt</h1>
   <p><span class="badge" style="background:#7c4dbd;color:#fff;font-size:16px">KHU LỚP 5</span></p>
-  <p class="sub">Các phần luyện tập của lớp 5 cho kì kiểm tra cuối học kì 1. Em chọn một thẻ, làm thong thả và thật chăm nhé!</p>
-  <button class="card blue" data-go="read"><span class="badge">📖 TIẾNG VIỆT 5 · ĐỌC HIỂU</span>
-  <h2>Đọc hiểu</h2><p>1 bài đọc · 8 câu trắc nghiệm + 2 câu tự luận. Thời gian gợi ý 35 phút · Kiểm tra ngày 21/12/2026.</p>
-  <p class="go">Đã xong ${readDone()}/${READ.length} · Bắt đầu đọc →</p></button>
-  <a class="card green" href="../doc-hieu-noi-dap-an/?lop=5"><span class="badge">🧩 TIẾNG VIỆT 5 · BÀI MỚI MỖI NGÀY</span>
-  <h2>Đọc hiểu nối đáp án</h2><p>Bài đọc mới theo ngày cho lớp 5, nối 8 cặp đáp án, có đáp án thừa, gợi ý và lưu bài dở trên máy.</p>
+  <p class="sub">Nhiều dạng bài để em luyện thong thả. Bài dở được lưu trên máy này.</p>
+  <section class="route"><h2>🗓 Lộ trình ôn 2 ngày</h2>
+  <p><b>21/12 · Tiếng Việt:</b> Đọc hiểu 1–2 bài, nối đáp án, Luyện từ và câu, viết 1 đề (mỗi phần gợi ý 35 phút).</p>
+  <p><b>22/12 · Toán:</b> Toán tổng hợp, Bài toán có lời văn, Đặt tính và Luyện nhanh một bộ (mỗi phần gợi ý 35 phút).</p>
+  <p>Thử thách mở rộng là phần luyện thêm tùy chọn, không nằm trong lộ trình này.</p></section>
+  <h2 class="sec">📚 Tiếng Việt</h2>
+  <button class="card blue" data-go="read"><span class="badge">📖 ĐỌC HIỂU · 5 BÀI</span>
+  <h2>Đọc hiểu</h2><p>Truyện, khoa học, thơ và thư. Mỗi bài có trắc nghiệm và tự luận trả lời đủ 2 câu.</p>
+  <p class="go">Đã xong ${readDoneAll()}/${readTotal} câu · Chọn bài đọc →</p></button>
+  <a class="card green" href="../doc-hieu-noi-dap-an/?lop=5"><span class="badge">🧩 BÀI MỚI MỖI NGÀY</span>
+  <h2>Đọc hiểu nối đáp án</h2><p>Bài đọc mới theo ngày cho lớp 5, nối 8 cặp đáp án, có đáp án thừa, gợi ý và lưu bài dở.</p>
   <p class="go">Vào nối đáp án →</p></a>
-  <button class="card purple" data-go="write"><span class="badge">✏️ TIẾNG VIỆT 5 · VIẾT</span>
-  <h2>Viết</h2><p>2 lựa chọn luyện viết, có dàn ý và bảng tự rà soát. Thời gian gợi ý 35 phút · Kiểm tra ngày 21/12/2026.</p>
-  <p class="go">Vào luyện viết →</p></button>
-  <button class="card" data-go="math"><span class="badge">🔢 TOÁN 5</span>
-  <h2>Toán tổng hợp</h2><p>${MATH.length} câu: số thập phân, đổi đơn vị diện tích, hình học và bài toán có lời văn. Thời gian gợi ý 35 phút · Kiểm tra ngày 22/12/2026.</p>
+  <button class="card purple" data-go="lang"><span class="badge">🧩 LUYỆN TỪ VÀ CÂU</span>
+  <h2>Luyện từ và câu</h2><p>${LANG.length} câu ngắn: từ đồng nghĩa, trái nghĩa, nhiều nghĩa, quan hệ từ, thành phần câu và dấu câu.</p>
+  <p class="go">Đã xong ${quizDone(LANG,S.lang)}/${LANG.length} · Luyện ngay →</p></button>
+  <button class="card purple" data-go="write"><span class="badge">✏️ VIẾT · 4 ĐỀ</span>
+  <h2>Viết</h2><p>Tả cảnh, cảm xúc về thơ, tả người em quý mến, kể việc tốt hoặc trải nghiệm đáng nhớ. Có dàn ý và bảng tự rà soát.</p>
+  <p class="go">Đã viết ${written}/4 đề · Vào luyện viết →</p></button>
+  <h2 class="sec">🔢 Toán</h2>
+  <button class="card" data-go="math"><span class="badge">🔢 TOÁN TỔNG HỢP · 30 CÂU</span>
+  <h2>Toán tổng hợp</h2><p>Số thập phân, phân số, đo lường, hình học và bài toán có lời văn.</p>
   <p class="go">Đã xong ${mathDone()}/${MATH.length} · Bắt đầu làm →</p></button>
-  <a class="card green" href="dat-tinh/"><span class="badge">✍️ TOÁN 5 · ĐẶT TÍNH</span>
-  <h2>Đặt tính</h2><p>Điền từng chữ số ngay trong phép tính đặt tính dọc: cộng, trừ, nhân, chia số thập phân, mỗi phép 5 mức, 35 bài một mức. Bài dở được lưu trên máy này.</p>
+  <button class="card orange" data-go="word"><span class="badge">🧮 BÀI TOÁN CÓ LỜI VĂN · 12 BÀI</span>
+  <h2>Bài toán có lời văn</h2><p>Điền khuyết bài giải từng bước, tự nhập số và dấu phép tính, có bảng nháp.</p>
+  <p class="go">Đã xong ${wordDone()}/${WORD.length} bài · Giải bài →</p></button>
+  <a class="card green" href="dat-tinh/"><span class="badge">✍️ ĐẶT TÍNH</span>
+  <h2>Đặt tính</h2><p>Cộng, trừ, nhân, chia số thập phân; mỗi phép 5 mức, 35 bài một mức. Chia lớp 5 tự trừ, chỉ ghi kết quả.</p>
   <p class="go">${datTinhLine()} →</p></a>
-  <button class="card orange" data-go="quick"><span class="badge">⚡ TOÁN 5 · LUYỆN NHANH</span>
-  <h2>Luyện nhanh Toán</h2><p>${QUICK.length} câu ngắn: số thập phân, phân số, đổi đơn vị diện tích, hình học và bài toán có lời văn.</p>
-  <p class="go">Đã xong ${quickDone()}/${QUICK.length} · Luyện nhanh →</p></button>
-  <p class="note">Đây là <b>đề ôn luyện do thầy Nam soạn</b> để em luyện tập, không phải đề kiểm tra chính thức. Đồng hồ 35 phút chỉ để em tập canh giờ, hết giờ bài vẫn làm tiếp được. Bài dở chỉ lưu trên máy này thôi.</p>`;
+  <button class="card orange" data-go="quick"><span class="badge">⚡ LUYỆN NHANH · 3 BỘ</span>
+  <h2>Luyện nhanh Toán</h2><p>Bộ A, B, C — mỗi bộ 12 câu ngắn, Bộ C khó hơn một chút.</p>
+  <p class="go">A ${quickDone("A")}/12 · B ${quickDone("B")}/12 · C ${quickDone("C")}/12 · Luyện nhanh →</p></button>
+  <button class="card blue" data-go="challenge"><span class="badge">🚀 THỬ THÁCH MỞ RỘNG · TÙY CHỌN</span>
+  <h2>Thử thách mở rộng</h2><p>9 câu tỉ số phần trăm, thể tích và quãng đường – vận tốc – thời gian. Không nằm trong lộ trình ôn kiểm tra chung.</p>
+  <p class="go">Đã xong ${quizDone(CHALLENGE,S.challenge)}/${CHALLENGE.length} · Thử sức →</p></button>
+  <p class="note">Đây là <b>bài ôn luyện do thầy Nam soạn</b>, không phải đề kiểm tra chính thức. Đồng hồ 35 phút chỉ để tập canh giờ, hết giờ bài vẫn làm tiếp được.</p>`;
   document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{view=b.dataset.go;window.scrollTo(0,0);render()});
 }
 
 function renderMath(){
   const st=S.math,i=Math.min(st.idx,MATH.length-1),it=MATH[i];
-  let body=`<p class="q">Câu ${i+1}. ${it.q}</p>${it.calc||""}`;
+  let body=(it.g?`<span class="group">${it.g}</span>`:"")+`<p class="q">Câu ${i+1}. ${it.q}</p>${it.calc||""}`;
   if(it.t==="mc")body+=mcHTML(st,i,it);
   else{
     const vals=st.inputs[i]||[];
@@ -417,32 +1159,42 @@ function renderMath(){
   }
 }
 
+function articleTabs(){
+  return `<div class="articletabs">${ARTICLES.map((a,n)=>`<button class="articletab ${n===S.reading.choice?"active":""}" data-article="${n}">Bài ${n+1}<br>${readDone(n)}/${a.qs.length}</button>`).join("")}</div>`;
+}
+function bindArticleTabs(){
+  document.querySelectorAll("[data-article]").forEach(b=>b.onclick=()=>{
+    S.reading.choice=+b.dataset.article;save();window.scrollTo(0,0);render();
+  });
+}
 function renderRead(){
-  const st=S.read;
+  const art=ARTICLES[S.reading.choice],st=readState();
   if(st.idx<0)st.idx=0;
   if(st.showText===undefined)st.showText=true;
   if(st.showText){
     app.innerHTML=`<button class="back" id="homeBtn">← Khu lớp 5</button><h1>📖 Đọc hiểu lớp 5</h1>
-    <p class="sub">Em đọc kĩ bài văn dưới đây. Ý quan trọng được in nghiêng. Đọc xong, em bấm nút ở cuối để trả lời ${READ.length} câu hỏi.</p>
-    ${timerHTML()}<section class="panel">${TEXT}
+    ${articleTabs()}
+    <p class="sub"><b>${art.title}</b> · ${art.genre}. Em đọc kĩ, ý quan trọng được in nghiêng. Đọc xong bấm nút ở cuối để trả lời ${art.qs.length} câu.</p>
+    ${timerHTML()}<section class="panel"><div class="reading">${art.text}</div>
     <div class="navrow"><span></span><button class="btn" id="toQ">Em đọc xong, trả lời câu hỏi →</button></div></section>`;
-    bindTimer();
+    bindTimer();bindArticleTabs();
     document.getElementById("homeBtn").onclick=()=>{view="home";render()};
     document.getElementById("toQ").onclick=()=>{st.showText=false;save();window.scrollTo(0,0);render()};
     return;
   }
-  const i=Math.min(st.idx,READ.length-1),it=READ[i];
-  let body=`<details><summary>📖 Xem lại bài đọc</summary>${TEXT}</details><p class="q">Câu ${i+1}. ${it.q}</p>`;
+  const i=Math.min(st.idx,art.qs.length-1),it=art.qs[i];
+  let body=articleTabs()+`<details><summary>📖 Xem lại bài đọc: ${art.title}</summary><div class="reading">${art.text}</div></details><p class="q">Câu ${i+1}. ${it.q}</p>`;
   if(it.t==="mc")body+=mcHTML(st,i,it);
   else{
-    body+=`<textarea id="essay" placeholder="Em viết câu trả lời vào đây…">${esc(st.essays[i]||"")}</textarea>
+    body+=`<p class="note">Em trả lời <b>đủ 2 câu</b> nhé, không viết câu cụt.</p>
+    <textarea id="essay" placeholder="Em viết đủ 2 câu vào đây…">${esc(st.essays[i]||"")}</textarea>
     <p class="saved" id="essayCount"></p>
     <button class="hintbtn" id="critBtn">${st.showCriteria[i]?"Ẩn tiêu chí tự kiểm":"✅ Xem tiêu chí tự kiểm"}</button>`;
     if(st.showCriteria[i])body+=`<div class="hint"><b>Em tự kiểm lại bài của mình nhé:</b><ul>${it.c.map(c=>`<li>${c}</li>`).join("")}</ul></div>`;
   }
-  app.innerHTML=head("📖 Đọc hiểu lớp 5",i,READ.length,readDone())+timerHTML()
-    +`<section class="panel">${body}${navHTML(i,READ.length)}</section>`;
-  bindTimer();bindCommon(st,READ.length,"read");
+  app.innerHTML=head("📖 Đọc hiểu lớp 5",i,art.qs.length,readDone())+timerHTML()
+    +`<section class="panel">${body}${navHTML(i,art.qs.length)}</section>`;
+  bindTimer();bindCommon(st,art.qs.length,"read");bindArticleTabs();
   if(it.t==="mc")bindMC(st,i,it);
   else{
     const ta=document.getElementById("essay"),ct=document.getElementById("essayCount");
@@ -457,27 +1209,39 @@ const countSentences=s=>(String(s||"").match(/[.!?…]+(?=\s|$)/g)||[]).length;
 
 function renderWrite(){
   const st=S.write,c=st.choice,w=WRITE[c];
-  const checks=st.checks[c]||[];
+  const checks=st.checks[c]||[],outlines=st.outlines[c]||["","",""];
+  const labels=["Mở bài / Mở đoạn","Thân bài / Khai triển","Kết bài / Kết đoạn"];
   app.innerHTML=`<button class="back" id="homeBtn">← Khu lớp 5</button><h1>✏️ Viết lớp 5</h1>
-  <p class="sub">Em chọn <b>một</b> trong hai đề để luyện. Viết thong thả, bài dở được lưu trên máy này.</p>
+  <p class="sub">Em chọn <b>một</b> trong bốn đề. Lập dàn ý ngắn trước, rồi viết thong thả; bài dở được lưu trên máy này.</p>
   ${timerHTML()}
   <div class="tabs">
-    <button class="tab ${c==="A"?"active":""}" data-c="A">Đề A · Tả cảnh sân trường vào giờ ra chơi</button>
-    <button class="tab ${c==="B"?"active":""}" data-c="B">Đề B · Cảm xúc về một bài thơ thiên nhiên</button>
+    <button class="tab ${c==="A"?"active":""}" data-c="A">Đề A · Tả cảnh sân trường</button>
+    <button class="tab ${c==="B"?"active":""}" data-c="B">Đề B · Cảm xúc về bài thơ</button>
+    <button class="tab ${c==="C"?"active":""}" data-c="C">Đề C · Tả người em quý mến</button>
+    <button class="tab ${c==="D"?"active":""}" data-c="D">Đề D · Kể việc tốt / trải nghiệm</button>
   </div>
   <section class="panel">
     <p class="q">Đề ${c}: ${w.title}</p>
     <p><b>Dàn ý gợi ý:</b></p><ul>${w.outline.map(o=>`<li>${o}</li>`).join("")}</ul>
+    <p><b>✏️ Dàn ý của em</b> (ghi ngắn, lưu riêng cho đề này)</p>
+    ${labels.map((x,k)=>`<div class="field"><label for="outline${k}">${x}</label><textarea class="outline" id="outline${k}" data-outline="${k}" placeholder="Em ghi ý chính…">${esc(outlines[k]||"")}</textarea></div>`).join("")}
+    <button class="hintbtn" id="openingBtn">${st.showOpenings[c]?"Ẩn gợi ý mở đầu":"💡 Xem gợi ý mở đầu (tùy chọn)"}</button>
+    ${st.showOpenings[c]?`<div class="hint"><b>Em có thể bắt đầu bằng một câu như:</b><ul>${(w.openings||[]).map(o=>`<li>${esc(o)}</li>`).join("")}</ul>Em viết tiếp bằng lời của mình nhé.</div>`:""}
+    <p><b>Bài viết của em</b></p>
     <textarea class="big" id="essay" placeholder="Em viết bài của mình vào đây…">${esc(st.texts[c]||"")}</textarea>
     <p class="saved" id="essayCount"></p>
     <p><b>Viết xong, em tự rà lại và đánh dấu từng ý:</b></p>
     ${CHECKS.map((x,k)=>`<label class="check"><input type="checkbox" data-check="${k}" ${checks[k]?"checked":""}><span>${x}</span></label>`).join("")}
     <p class="progress" id="checkCount">Đã rà ${checks.filter(Boolean).length}/${CHECKS.length} ý</p>
-    <p class="note">Trang này không chấm điểm bài viết. Em đọc lại bài của mình, sửa cho hay hơn, rồi nhờ thầy cô hoặc ba mẹ đọc giúp nhé!</p>
+    <p class="note">Trang này không chấm điểm bài viết. Em đọc lại, sửa cho hay hơn, rồi nhờ thầy cô hoặc ba mẹ đọc giúp nhé!</p>
   </section>`;
   bindTimer();
   document.getElementById("homeBtn").onclick=()=>{view="home";render()};
   document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{st.choice=b.dataset.c;save();render()});
+  document.querySelectorAll("[data-outline]").forEach(el=>el.oninput=()=>{
+    st.outlines[c]=st.outlines[c]||["","",""];st.outlines[c][+el.dataset.outline]=el.value;save();
+  });
+  document.getElementById("openingBtn").onclick=()=>{st.showOpenings[c]=!st.showOpenings[c];save();render()};
   const ta=document.getElementById("essay"),ct=document.getElementById("essayCount");
   const upd=()=>{ct.textContent=`Đã lưu trên máy này · ${countWords(ta.value)} từ · ${countSentences(ta.value)} câu (đếm để tham khảo thôi)`};
   upd();ta.oninput=()=>{st.texts[c]=ta.value;save();upd()};
@@ -488,20 +1252,17 @@ function renderWrite(){
 }
 
 function renderResult(kind){
-  const isM=kind==="math",total=isM?MATH.length:READ.length,done=isM?mathDone():readDone();
-  const st=isM?S.math:S.read;
+  const isM=kind==="math",items=isM?MATH:ARTICLES[S.reading.choice].qs;
+  const total=items.length,done=isM?mathDone():readDone(),st=isM?S.math:readState();
   const hints=Object.values(st.hints||{}).reduce((a,b)=>a+b,0);
-  const items=isM?MATH:READ;
-  const missing=items.map((it,i)=>i).filter(i=>isM
-    ?!(MATH[i].t==="mc"?S.math.sel[i]===MATH[i].a:(S.math.checked[i]&&MATH[i].f.every((f,k)=>fieldOK(f,(S.math.inputs[i]||[])[k]))))
-    :!(READ[i].t==="mc"?S.read.sel[i]===READ[i].a:String(S.read.essays[i]||"").trim()));
+  const missing=items.map((it,i)=>i).filter(i=>!itemDone(items[i],st,i));
   app.innerHTML=`<button class="back" id="homeBtn">← Khu lớp 5</button>
   <h1>${done===total?"🎉 Em làm xong hết rồi!":"🌱 Em đang làm rất tốt!"}</h1>
   <section class="panel">
-  <p class="q">Đã xong ${done}/${total} câu · Đã dùng ${hints} gợi ý</p>
-  ${missing.length?`<p>Còn câu chưa xong: <b>${missing.map(i=>"Câu "+(i+1)).join(", ")}</b>. Em quay lại làm tiếp nhé, không cần vội.</p>`
-                  :`<p>Em đã hoàn thành tất cả các câu. Nghỉ một chút rồi luyện phần khác nhé!</p>`}
-  <div class="navrow"><button class="btn soft" id="againBtn">← Quay lại các câu</button>
+  <p class="q">${isM?"Toán tổng hợp":"Đọc hiểu · "+ARTICLES[S.reading.choice].title}: đúng/đã xong ${done}/${total} câu · Đã dùng ${hints} gợi ý</p>
+  ${missing.length?`<p>Câu cần xem lại: <b>${missing.map(i=>"Câu "+(i+1)).join(", ")}</b>.</p>`
+                  :`<p>Em đã hoàn thành tất cả các câu.</p>`}
+  <div class="navrow"><button class="btn soft" id="againBtn">← Làm lại câu chưa đúng</button>
   <button class="btn" id="homeBtn2">Về trang đầu</button></div>
   <p class="saved">Kết quả chỉ lưu trên máy này.</p></section>`;
   document.getElementById("homeBtn").onclick=document.getElementById("homeBtn2").onclick=()=>{view="home";render()};
@@ -523,6 +1284,12 @@ function render(){
   else if(view==="write")renderWrite();
   else if(view==="quick")renderQuick();
   else if(view==="quickResult")renderQuickResult();
+  else if(view==="lang")renderGeneric("lang");
+  else if(view==="langResult")renderGenericResult("lang");
+  else if(view==="challenge")renderGeneric("challenge");
+  else if(view==="challengeResult")renderGenericResult("challenge");
+  else if(view==="word")renderWord();
+  else if(view==="wordResult")renderWordResult();
   else if(view==="mathResult")renderResult("math");
   else if(view==="readResult")renderResult("read");
   else renderHome();
