@@ -20,8 +20,9 @@ input.correct{border-color:#3db85a;background:#e9f8eb}input.wrong{border-color:#
 .fb{min-height:28px;font-weight:900;line-height:1.45;margin:10px 0}.ok{color:#1e7a35}.no{color:#c62828}
 .hint{background:#fff7da;border-left:6px solid #ffd43b;padding:12px 15px;border-radius:12px;line-height:1.55;font-weight:700;margin:10px 0}
 .final{border-top:3px solid #ffd43b;background:#fffdf4;border-radius:16px;padding:18px;margin-top:18px}.final h2{margin:0 0 8px;font-size:22px}.final .note{font-weight:700;line-height:1.55;color:#5d5142}.fillstep{border-top:2px dashed #ead9ae;padding:14px 0}.fillstep h3{margin:0 0 10px;font-size:18px}.calc,.sentence{font-size:21px;line-height:2.15;font-weight:800}.calc input,.sentence input,.sentence select{width:92px;padding:7px 8px;font-size:20px;border-radius:11px}.sentence select{font:inherit;font-weight:900;border:2px solid #cbd5e1;background:#fff;text-align:center}.solution{background:#e9f8eb;border-left:6px solid #3db85a;padding:14px 16px;border-radius:12px;line-height:1.65;font-weight:700;margin-top:14px}
+.scratch{margin-top:18px;border:3px dashed #b7d7ff;background:#f7fbff;border-radius:18px;padding:18px}.scratch h2{margin:0 0 6px;font-size:22px}.scratch .note{font-weight:700;color:#5d5142;line-height:1.5}.scratchgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.scratchcard{background:#fff;border:2px solid #dbeafe;border-radius:16px;padding:16px;min-height:330px}.scratchcard h3{margin:0 0 14px;font-size:18px}.digits{display:grid;gap:5px;justify-content:center}.dcell{width:44px;height:50px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900}.dcell.op{justify-content:flex-end;padding-right:4px}input.dcell{padding:0;border:2px dashed #b7c9e2;border-radius:9px;background:#fffdf4}input.dcell:focus{outline:3px solid #ffd43b;border-color:#4d96ff}.carry input.dcell{height:30px;font-size:16px;border-color:#f2d492}.rule{height:4px;background:#302947;border-radius:99px;margin:5px 0}.divwrap{display:grid;grid-template-columns:auto auto;justify-content:center}.divleft{border-right:4px solid #302947;padding-right:10px}.divright{padding-left:10px}.divright .rule{margin:5px 0 8px}.clearbtn{margin-top:14px;background:#fff;color:#246bd1;border:2px solid #b7d7ff;border-radius:999px;padding:9px 15px;font:inherit;font-size:15px;font-weight:900;cursor:pointer;min-height:44px}
 .navrow{display:flex;justify-content:space-between;gap:10px;margin:18px 0;flex-wrap:wrap}.danger{background:#fff;color:#c62828;border:2px solid #ffb3b3}
-@media(max-width:480px){.panel{padding:17px}.problem{font-size:20px}input{width:150px}}
+@media(max-width:640px){.scratchgrid{grid-template-columns:1fr}}@media(max-width:480px){.panel{padding:17px}.problem{font-size:20px}input{width:150px}.dcell{width:40px;height:46px}input.dcell{width:40px}}
 </style></head><body><main>
 <nav class="topnav"><a class="back" href="../">← Ôn tập đặc biệt</a><a class="back" href="../../">Trang lớp 3</a></nav>
 <h1>🧮 Bài toán hai bước tính</h1>
@@ -51,7 +52,7 @@ const SENTENCES=[
 ["Đoạn dây thứ hai dài {v} cm.","Cả hai đoạn dây dài {v} cm."],
 ["Có tất cả {v} chai nước.","Mỗi lớp nhận được {v} chai nước."]];
 const KEY='toan-hai-buoc-tinh-v1';
-let state=JSON.parse(localStorage.getItem(KEY)||'{"cur":0,"done":{},"draft":{},"hints":{},"fill":{},"fillDone":{}}');state.fill=state.fill||{};state.fillDone=state.fillDone||{};
+let state=JSON.parse(localStorage.getItem(KEY)||'{"cur":0,"done":{},"draft":{},"hints":{},"fill":{},"fillDone":{}}');state.fill=state.fill||{};state.fillDone=state.fillDone||{};state.scratch=state.scratch||{};
 const app=document.getElementById('app');
 function save(){localStorage.setItem(KEY,JSON.stringify(state))}
 function bold(t){return t.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')}
@@ -61,9 +62,10 @@ function render(){
  document.getElementById('bar').style.width=(doneCount()/16*100)+'%';
  document.getElementById('progress').textContent=`Bài ${i+1}/16 · Đã xong ${doneCount()}/16`;
  document.getElementById('prev').disabled=i===0;const nextBtn=document.getElementById('next');nextBtn.disabled=i===15||!state.fillDone[i];nextBtn.textContent=i===15?'Bài cuối rồi':state.fillDone[i]?'Bài tiếp theo →':'🔒 Làm đúng bài này mới qua bài';
- const final=finalHTML(i);
+ const final=finalHTML(i)+scratchHTML(i);
  app.innerHTML=`<article class="panel"><span class="badge">BÀI ${i+1}</span><p class="problem">${bold(p.text)}</p>${final}</article>`;
  document.querySelectorAll('[data-fill]').forEach(el=>{el.addEventListener('input',()=>{state.fill[i]=state.fill[i]||{};state.fill[i][el.dataset.fill]=el.value.replace(/[^0-9]/g,'');el.value=state.fill[i][el.dataset.fill];if(state.fillDone[i]){delete state.fillDone[i];const nb=document.getElementById('next');nb.disabled=true;nb.textContent='🔒 Làm đúng bài này mới qua bài'}save()})});
+ document.querySelectorAll('[data-scratch]').forEach(el=>{el.addEventListener('input',()=>{state.scratch[i]=state.scratch[i]||{};state.scratch[i][el.dataset.scratch]=el.value.replace(/[^0-9]/g,'').slice(-1);el.value=state.scratch[i][el.dataset.scratch];save();if(el.value){const all=[...document.querySelectorAll('[data-scratch]')];const n=all[all.indexOf(el)+1];if(n&&n.closest('.scratchcard')===el.closest('.scratchcard'))n.focus()}})});
  document.querySelectorAll('[data-fill-select]').forEach(el=>{el.addEventListener('change',()=>{state.fill[i]=state.fill[i]||{};state.fill[i][el.dataset.fillSelect]=el.value;if(state.fillDone[i]){delete state.fillDone[i];const nb=document.getElementById('next');nb.disabled=true;nb.textContent='🔒 Làm đúng bài này mới qua bài'}save()})});
 }
 function s0(i){return PROBLEMS[i].steps[0].value}
@@ -86,6 +88,27 @@ function calcHTML(i,j){const e=parseExpr(PROBLEMS[i].steps[j].expr);
  const right=e.b===first&&e.a!==first?blank(i,'c1a','Điền số lấy từ bước 1 vào phép tính bước 2'):e.b;
  return `${left} ${e.op} ${right} = ${blank(i,'c1','Điền kết quả phép tính bước 2')}`}
 function finalHTML(i){const h=state.hints[i]||[0,0],p=PROBLEMS[i];return `<section class="final"><h2>✏️ Bài giải</h2><p class="note">Em điền số còn thiếu vào phép tính và lời giải. Mỗi bước làm phép tính trước, rồi điền câu trả lời sau nhé.</p>${[0,1].map(j=>{const hint=h[j]===1?`<div class="hint">Gợi ý: em cần tìm “${p.steps[j].label.replace(/ là:$/,'').toLowerCase()}” nhé.</div>`:h[j]>=2?`<div class="hint">Gợi ý phép tính: ${p.steps[j].expr.split('=')[0].trim()} = ?</div>`:'';return `<div class="fillstep"><h3>Bước ${j+1}</h3><div class="calc">${calcHTML(i,j)}</div><div class="sentence">${sentenceHTML(i,j)}</div><button class="hintbtn" onclick="hint(${j})">💡 Gợi ý bước ${j+1}</button>${hint}</div>`}).join('')}<div class="row"><button class="btn" onclick="checkFill()">Kiểm tra bài giải</button></div><p class="fb" id="fillfb">${state.fillDone[i]?'🎉 Đúng hết rồi!':''}</p></section>`}
+
+function opName(op){return {'+':'phép cộng','−':'phép trừ','×':'phép nhân',':':'phép chia'}[op]}
+function scratchInput(i,key,label,cls=''){const v=(state.scratch[i]||{})[key]||'';return `<input class="dcell ${cls}" data-scratch="${key}" inputmode="numeric" autocomplete="off" maxlength="1" value="${v}" aria-label="${label}">`}
+function digitCells(text,cols){const pad=cols-text.length;return Array.from({length:cols},(_,k)=>`<span class="dcell">${k<pad?'':text[k-pad]}</span>`).join('')}
+function blankCells(i,prefix,cols,label){return Array.from({length:cols},(_,k)=>scratchInput(i,prefix+k,label+' cột '+(k+1))).join('')}
+function scratchCard(i,j){const e=parseExpr(PROBLEMS[i].steps[j].expr),cols=Math.max(e.a.length,e.b.length,e.value.length);
+ let body='';
+ if(e.op===':'){
+  const leftCols=e.a.length;
+  const rows=Array.from({length:6},(_,r)=>`<div class="digits" style="grid-template-columns:repeat(${leftCols},44px)">${blankCells(i,`s${j}r${r}c`,leftCols,'Nháp chia dòng '+(r+1))}</div>${r%2===0?'<div class="rule"></div>':''}`).join('');
+  body=`<div class="divwrap"><div class="divleft"><div class="digits" style="grid-template-columns:repeat(${leftCols},44px)">${digitCells(e.a,leftCols)}</div>${rows}</div><div class="divright"><div class="digits" style="grid-template-columns:44px"><span class="dcell">${e.b}</span></div><div class="rule"></div><div class="digits" style="grid-template-columns:repeat(${e.value.length},44px)">${blankCells(i,`s${j}q`,e.value.length,'Thương nháp')}</div></div></div>`;
+ }else{
+  body=`<div class="digits carry" style="grid-template-columns:44px repeat(${cols},44px)"><span class="dcell"></span>${blankCells(i,`s${j}carry`,cols,'Số nhớ nháp')}</div>
+  <div class="digits" style="grid-template-columns:44px repeat(${cols},44px)"><span class="dcell"></span>${digitCells(e.a,cols)}</div>
+  <div class="digits" style="grid-template-columns:44px repeat(${cols},44px)"><span class="dcell op">${e.op}</span>${digitCells(e.b,cols)}</div>
+  <div class="rule"></div>
+  <div class="digits" style="grid-template-columns:44px repeat(${cols},44px)"><span class="dcell"></span>${blankCells(i,`s${j}result`,cols,'Kết quả nháp')}</div>`;
+ }
+ return `<section class="scratchcard"><h3>Bước ${j+1} · Nháp ${opName(e.op)}</h3>${body}<button class="clearbtn" onclick="clearScratch(${j})">Xóa nháp bước ${j+1}</button></section>`}
+function scratchHTML(i){return `<section class="scratch"><h2>📝 Bảng nháp</h2><p class="note">Em đặt tính dọc đúng cột vào ô nháp. Bảng nháp không chấm điểm, em cứ sửa thoải mái nhé.</p><div class="scratchgrid">${scratchCard(i,0)}${scratchCard(i,1)}</div></section>`}
+function clearScratch(j){const i=state.cur;state.scratch[i]=state.scratch[i]||{};Object.keys(state.scratch[i]).forEach(k=>{if(k.startsWith('s'+j))delete state.scratch[i][k]});save();render()}
 function fillHint(){const fb=document.getElementById('fillfb');fb.textContent='Gợi ý: số còn thiếu ở phép tính bước 2 là kết quả của phép tính bước 1.';fb.className='fb'}
 function checkFill(){const i=state.cur,f=state.fill[i]||{},p=PROBLEMS[i];
  const expected={c0:String(p.steps[0].value),v0:String(p.steps[0].value),c1a:String(p.steps[0].value),c1:String(p.steps[1].value),v1:String(p.steps[1].value)};
@@ -99,6 +122,6 @@ function checkFill(){const i=state.cur,f=state.fill[i]||{},p=PROBLEMS[i];
 function hint(j){const i=state.cur;state.hints[i]=state.hints[i]||[0,0];state.hints[i][j]=Math.min(2,state.hints[i][j]+1);save();render()}
 document.getElementById('prev').onclick=()=>{state.cur--;save();render()};
 document.getElementById('next').onclick=()=>{if(!state.fillDone[state.cur])return;state.cur++;save();render()};
-document.getElementById('reset').onclick=()=>{if(confirm('Xóa hết tiến độ và làm lại từ đầu?')){state={cur:0,done:{},draft:{},hints:{},fill:{},fillDone:{}};save();render()}};
+document.getElementById('reset').onclick=()=>{if(confirm('Xóa hết tiến độ và làm lại từ đầu?')){state={cur:0,done:{},draft:{},hints:{},fill:{},fillDone:{},scratch:{}};save();render()}};
 render();
 </script></body></html>
