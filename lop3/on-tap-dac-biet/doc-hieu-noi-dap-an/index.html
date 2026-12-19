@@ -131,7 +131,7 @@ function renderLesson(){
   answers.forEach((a,k)=>{
     const used=a.pair>=0&&usedPairs.has(a.pair);
     const wrong=lastWrong===k;
-    h+=`<button class="pick${used?' ok used':''}${wrong?' no':''}" data-answer="${k}" ${used?'disabled':''}><span class="num">${'ABCDEFGHIJKL'[k]||k+1}</span>${esc(a.text)}${used?' ✓':''}</button>`;
+    h+=`<button class="pick${used?' ok used':''}${wrong?' no':''}" data-answer="${k}" ${used?'disabled':''}><span class="num">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[k]||k+1}</span>${esc(a.text)}${used?' ✓':''}</button>`;
   });
   h+=`</div></div>`;
   if(feedback)h+=`<p class="fb ${feedback.ok?'ok':'no'}" role="status">${esc(feedback.text)}</p>`;
