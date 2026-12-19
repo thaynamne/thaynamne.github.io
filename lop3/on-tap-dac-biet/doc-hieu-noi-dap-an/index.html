@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff6e5"><title>Đọc hiểu nối đáp án — Ôn tập đặc biệt — Thầy Nam Nè</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Nunito','Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;background:#fff6e5;color:#302947;font-size:18px}
+main{max-width:860px;margin:0 auto;padding:18px 14px 48px}
+.topnav{display:flex;gap:10px;flex-wrap:wrap}
+.back{display:inline-block;font-weight:900;text-decoration:none;background:#fff;border:2px solid #e5d3ae;border-radius:999px;padding:10px 16px;color:#246bd1;min-height:46px;cursor:pointer;font:inherit}
+h1{font-size:clamp(28px,6vw,36px);margin:20px 0 6px;line-height:1.2}
+h2{line-height:1.3}
+.sub{font-size:18px;font-weight:700;color:#5d5142;margin:0 0 18px;line-height:1.55}
+.card{display:block;width:100%;text-align:left;text-decoration:none;color:inherit;background:#fff;border:3px solid #7c4dbd;border-radius:24px;padding:20px;box-shadow:0 6px 0 rgba(0,0,0,.10);margin:0 0 14px;cursor:pointer;font:inherit}
+.card.green{border-color:#3db85a}.card.blue{border-color:#4d96ff}
+.badge{display:inline-block;background:#ffd43b;color:#5b3a00;font-weight:900;letter-spacing:.4px;padding:6px 13px;border-radius:999px;font-size:14px;margin:0 6px 6px 0}
+.badge.new{background:#e53935;color:#fff}.badge.purple{background:#7c4dbd;color:#fff}.badge.done{background:#3db85a;color:#fff}
+.card h2{font-size:24px;margin:8px 0 6px}.card p{font-size:17px;line-height:1.5;margin:0;font-weight:700}
+.go{font-size:18px;font-weight:900;margin-top:10px!important;color:#1565c0}
+.datehead{font-size:21px;margin:26px 0 12px}
+.panel{background:#fff;border-radius:24px;padding:20px;margin:14px 0;box-shadow:0 8px 24px #503c7818}
+.reading{font-size:20px;line-height:1.75}.reading p{margin:0 0 12px}
+.note{font-size:16px;font-style:italic;color:#5d5142;background:#fff7da;border-left:6px solid #ffd43b;padding:10px 14px;border-radius:12px;line-height:1.5}
+.bar{height:14px;background:#eee3cb;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:#3db85a;transition:width .25s}
+.progress{font-weight:900;margin:8px 0 4px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.colhead{font-weight:900;font-size:17px;margin:0 0 10px;color:#493679}
+.pick{display:block;width:100%;text-align:left;background:#fff;border:2px solid #ded8ef;border-radius:14px;padding:13px 15px;font:inherit;font-weight:800;cursor:pointer;min-height:56px;color:#302947;line-height:1.4;margin:0 0 10px;overflow-wrap:anywhere}
+.pick.sel{border-color:#4d96ff;background:#e8f2ff;box-shadow:0 0 0 3px #bcd8ff}
+.pick.ok{background:#e9f8eb;border-color:#3db85a;cursor:default}
+.pick.no{background:#ffeded;border-color:#ff6b6b}
+.pick.used{opacity:.45;cursor:default}
+.pick .num{display:inline-block;background:#7c4dbd;color:#fff;border-radius:999px;min-width:30px;text-align:center;padding:2px 8px;margin-right:8px;font-size:15px}
+.pick.ok .num{background:#3db85a}
+.fb{min-height:28px;margin:10px 0 0;font-weight:900;line-height:1.45}
+.fb.ok{color:#1e7a35}.fb.no{color:#c62828}
+.btn{border:0;background:#4d96ff;color:#fff;border-radius:13px;padding:12px 18px;font:inherit;font-weight:900;cursor:pointer;min-height:52px}
+.btn.soft{background:#f1ecff;color:#493679}.btn.green{background:#3db85a}.btn:disabled{opacity:.45;cursor:not-allowed}
+.hintbtn{background:#fff0ce;color:#7a5200;border:0;border-radius:999px;padding:10px 16px;font:inherit;font-size:16px;font-weight:900;cursor:pointer;min-height:46px}
+.navrow{display:flex;justify-content:space-between;gap:10px;margin:18px 0;flex-wrap:wrap}
+.danger{background:#fff;color:#c62828;border:2px solid #ffb3b3}
+.evidence{background:#e9f8eb;border-left:6px solid #3db85a;border-radius:12px;padding:10px 14px;line-height:1.55;font-weight:700;margin:0 0 10px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.filters .btn[aria-pressed="true"]{background:#7c4dbd}
+@media(max-width:640px){.panel{padding:16px}.reading{font-size:19px}.match{grid-template-columns:1fr}.pick{min-height:54px}}
+</style></head><body><main>
+<nav class="topnav"><a class="back" href="../">← Ôn tập đặc biệt</a><a class="back" href="../lop-5/">Khu lớp 5</a></nav>
+<div id="app"></div>
+<p class="sub" style="margin-top:22px">Bài làm dở chỉ lưu trên máy này. Văn bản trong mục này là văn bản luyện tập tự soạn theo chủ đề.</p>
+</main>
+<script src="data.js"></script>
+<script>
+const LESSONS=(window.MATCH_LESSONS||[]).slice().sort((a,b)=>b.date.localeCompare(a.date)||a.grade-b.grade||a.title.localeCompare(b.title,'vi'));
+const KEY='thaynam-doc-hieu-noi-dap-an-v1';
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||null}catch(e){S=null}
+if(!S||typeof S!=='object'||!S.lessons)S={lessons:{}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const params=new URLSearchParams(location.search);
+let filter=[3,5].includes(+params.get('lop'))?+params.get('lop'):0;
+let curId=params.get('bai')||null;
+let selPrompt=null,lastWrong=null,feedback=null;
+function st(id){if(!S.lessons[id])S.lessons[id]={matched:[],wrong:0,hints:{},done:false};return S.lessons[id]}
+function shuffledAnswers(L){
+  const items=L.pairs.map((p,i)=>({text:p.answer,pair:i})).concat((L.distractors||[]).map(t=>({text:t,pair:-1})));
+  let seed=0;for(const ch of L.id)seed=(seed*31+ch.charCodeAt(0))>>>0;
+  const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+  for(let i=items.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[items[i],items[j]]=[items[j],items[i]]}
+  return items;
+}
+function fmtDate(d){const[a,b,c]=d.split('-');return `${+c}/${+b}/${a}`}
+function lessonProgress(L){const s=st(L.id);return{done:s.matched.length,total:L.pairs.length,complete:s.matched.length===L.pairs.length}}
+function renderList(){
+  curId=null;selPrompt=null;lastWrong=null;feedback=null;
+  const newest=LESSONS.length?LESSONS[0].date:null;
+  const shown=LESSONS.filter(L=>!filter||L.grade===filter);
+  let h=`<h1>📖 Đọc hiểu nối đáp án</h1>
+  <p class="sub">Mỗi ngày có bài mới cho lớp 3 và lớp 5. Em đọc văn bản, chạm một câu ở cột A rồi chạm đáp án đúng ở cột B. Sai thì sửa lại được, không tính giờ đâu nhé!</p>
+  <div class="filters" role="group" aria-label="Chọn lớp">
+    <button class="btn soft" data-filter="0" aria-pressed="${filter===0}">Tất cả</button>
+    <button class="btn soft" data-filter="3" aria-pressed="${filter===3}">Lớp 3</button>
+    <button class="btn soft" data-filter="5" aria-pressed="${filter===5}">Lớp 5</button>
+  </div>`;
+  let lastDate=null;
+  for(const L of shown){
+    if(L.date!==lastDate){lastDate=L.date;h+=`<h2 class="datehead">🗓 Bài ngày ${fmtDate(L.date)}${L.date===newest?' — mới nhất':''}</h2>`}
+    const p=lessonProgress(L);
+    h+=`<button class="card ${L.grade===5?'green':'blue'}" data-lesson="${esc(L.id)}">
+      <span class="badge purple">LỚP ${L.grade}</span>${L.date===newest?'<span class="badge new">MỚI</span>':''}${p.complete?'<span class="badge done">ĐÃ XONG ✓</span>':''}
+      <h2>${esc(L.title)}</h2>
+      <p>${esc(L.topic)} · Nối ${p.total} cặp · Có ${L.pairs.length+(L.distractors||[]).length} đáp án để chọn</p>
+      <p class="go">${p.complete?'Làm lại / xem lại':(p.done?'Làm tiếp':'Bắt đầu')} · Đã nối đúng ${p.done}/${p.total} →</p>
+    </button>`;
+  }
+  if(!shown.length)h+='<section class="panel"><p class="sub">Chưa có bài trong mục này.</p></section>';
+  document.getElementById('app').innerHTML=h;
+  document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=+b.dataset.filter;renderList()});
+  document.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>{curId=b.dataset.lesson;selPrompt=null;lastWrong=null;feedback=null;renderLesson();window.scrollTo(0,0)});
+}
+function speak(L){
+  if(!('speechSynthesis' in window)){alert('Máy này chưa hỗ trợ đọc thành tiếng. Em tự đọc bài nhé!');return}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(L.title+'. '+L.text.replace(/\n+/g,' '));
+  u.lang='vi-VN';u.rate=.92;
+  const v=speechSynthesis.getVoices().find(v=>/^vi/i.test(v.lang));if(v)u.voice=v;
+  speechSynthesis.speak(u);
+}
+function renderLesson(){
+  const L=LESSONS.find(x=>x.id===curId);
+  if(!L){renderList();return}
+  const s=st(L.id),p=lessonProgress(L),answers=shuffledAnswers(L);
+  const usedPairs=new Set(s.matched);
+  const hintCount=Object.values(s.hints||{}).reduce((a,b)=>a+b,0);
+  let h=`<button class="back" id="backList">← Danh sách bài</button>
+  <h1>${esc(L.title)}</h1>
+  <p><span class="badge purple">LỚP ${L.grade}</span><span class="badge">NGÀY ${fmtDate(L.date)}</span><span class="badge">${esc(L.topic)}</span></p>
+  <p class="note">${esc(L.sourceNote||'Văn bản luyện tập tự soạn theo chủ đề.')}</p>
+  <div class="bar"><i style="width:${p.total?p.done/p.total*100:0}%"></i></div>
+  <p class="progress">Đã nối đúng ${p.done}/${p.total} cặp</p>
+  <section class="panel"><h2>📚 Bài đọc</h2><div class="reading">${L.text.split(/\n\n+/).map(x=>`<p>${esc(x)}</p>`).join('')}</div>
+  <div class="navrow"><button class="btn soft" id="speakBtn">🔊 Nghe đọc bài</button><button class="btn soft" id="stopSpeak">⏹ Dừng nghe</button></div></section>
+  <section class="panel"><h2>🧩 Nối đáp án</h2>
+  <p class="sub">Bước 1: chạm một câu ở cột A. Bước 2: chạm đáp án đúng ở cột B. Cột B có đáp án thừa, em chọn kĩ nhé!</p>
+  <div class="match"><div><p class="colhead">Cột A — Câu hỏi / ý cần nối</p>`;
+  L.pairs.forEach((pair,i)=>{
+    const ok=usedPairs.has(i);
+    h+=`<button class="pick${ok?' ok':''}${selPrompt===i?' sel':''}" data-prompt="${i}" ${ok?'disabled':''} aria-pressed="${selPrompt===i}"><span class="num">${i+1}</span>${esc(pair.prompt)}${ok?' ✓':''}</button>`;
+    if(ok)h+=`<p class="evidence"><b>Căn cứ:</b> ${esc(pair.evidence)}</p>`;
+    else if((s.hints||{})[i])h+=`<p class="note"><b>Gợi ý:</b> ${esc(pair.hint)}</p>`;
+  });
+  h+=`</div><div><p class="colhead">Cột B — Đáp án để chọn</p>`;
+  answers.forEach((a,k)=>{
+    const used=a.pair>=0&&usedPairs.has(a.pair);
+    const wrong=lastWrong===k;
+    h+=`<button class="pick${used?' ok used':''}${wrong?' no':''}" data-answer="${k}" ${used?'disabled':''}><span class="num">${'ABCDEFGHIJKL'[k]||k+1}</span>${esc(a.text)}${used?' ✓':''}</button>`;
+  });
+  h+=`</div></div>`;
+  if(feedback)h+=`<p class="fb ${feedback.ok?'ok':'no'}" role="status">${esc(feedback.text)}</p>`;
+  else h+=`<p class="fb" role="status">${selPrompt===null?'Em chạm một câu ở cột A trước nhé!':'Đã chọn câu '+(selPrompt+1)+'. Giờ em chạm đáp án đúng ở cột B nhé!'}</p>`;
+  if(selPrompt!==null&&!usedPairs.has(selPrompt)&&!(s.hints||{})[selPrompt])
+    h+=`<button class="hintbtn" id="hintBtn">💡 Gợi ý câu ${selPrompt+1}</button>`;
+  h+=`</section>`;
+  if(p.complete){
+    const idx=LESSONS.indexOf(L),next=LESSONS[idx+1];
+    h+=`<section class="panel"><h2>🎉 Em đã nối đúng hết ${p.total}/${p.total} cặp!</h2>
+    <p class="sub">Số lần nối chưa đúng: ${s.wrong||0} · Số gợi ý đã dùng: ${hintCount}. Em đọc lại phần căn cứ màu xanh để nhớ bài kĩ hơn nhé.</p>
+    <div class="navrow"><button class="btn soft" id="backList2">← Danh sách bài</button>${next?`<button class="btn green" id="nextLesson">Bài tiếp theo: ${esc(next.title)} →</button>`:''}</div></section>`;
+  }
+  h+=`<div class="navrow"><button class="btn danger" id="resetLesson">Làm lại bài này</button></div>`;
+  document.getElementById('app').innerHTML=h;
+  const back=()=>{if('speechSynthesis' in window)speechSynthesis.cancel();renderList();window.scrollTo(0,0)};
+  document.getElementById('backList').onclick=back;
+  const b2=document.getElementById('backList2');if(b2)b2.onclick=back;
+  document.getElementById('speakBtn').onclick=()=>speak(L);
+  document.getElementById('stopSpeak').onclick=()=>{if('speechSynthesis' in window)speechSynthesis.cancel()};
+  document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>{selPrompt=+b.dataset.prompt;lastWrong=null;feedback=null;renderLesson()});
+  document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{
+    const a=answers[+b.dataset.answer];
+    if(selPrompt===null){feedback={ok:false,text:'Em chạm một câu ở cột A trước, rồi mới chọn đáp án ở cột B nhé!'};renderLesson();return}
+    if(a.pair===selPrompt){
+      if(!s.matched.includes(selPrompt))s.matched.push(selPrompt);
+      s.done=s.matched.length===L.pairs.length;save();
+      feedback={ok:true,text:`✓ Đúng rồi! Câu ${selPrompt+1} nối với đáp án “${a.text}”.`};
+      selPrompt=null;lastWrong=null;
+    }else{
+      s.wrong=(s.wrong||0)+1;save();lastWrong=+b.dataset.answer;
+      feedback={ok:false,text:'Chưa đúng rồi. Em đọc lại bài, chú ý ý căn cứ rồi chọn đáp án khác nhé!'};
+    }
+    renderLesson();
+  });
+  const hb=document.getElementById('hintBtn');
+  if(hb)hb.onclick=()=>{s.hints=s.hints||{};s.hints[selPrompt]=1;save();renderLesson()};
+  const nl=document.getElementById('nextLesson');
+  if(nl)nl.onclick=()=>{curId=LESSONS[LESSONS.indexOf(L)+1].id;selPrompt=null;lastWrong=null;feedback=null;renderLesson();window.scrollTo(0,0)};
+  document.getElementById('resetLesson').onclick=()=>{
+    if(!confirm('Làm lại bài này từ đầu? Tiến độ của riêng bài này trên máy sẽ bị xóa.'))return;
+    S.lessons[L.id]={matched:[],wrong:0,hints:{},done:false};save();
+    selPrompt=null;lastWrong=null;feedback=null;renderLesson();window.scrollTo(0,0);
+  };
+}
+if(curId&&LESSONS.some(L=>L.id===curId))renderLesson();else renderList();
+</script>
+</body></html>

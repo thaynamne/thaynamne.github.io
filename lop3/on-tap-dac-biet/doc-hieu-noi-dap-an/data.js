@@ -1,0 +1,772 @@
+// Dữ liệu bài đọc hiểu nối đáp án — thêm bài mới bằng cách thêm một object vào mảng này.
+// Mỗi bài: id, date (YYYY-MM-DD), grade (3 hoặc 5), title, topic, sourceNote, text,
+// pairs: [{prompt, answer, evidence, hint}], distractors: [đáp án nhiễu].
+window.MATCH_LESSONS=[
+ {
+  "id": "2026-12-18-lop3-bua-com-chieu-cua-nha-mai",
+  "date": "2026-12-18",
+  "grade": 3,
+  "title": "Bữa cơm chiều của nhà Mai",
+  "topic": "Gia đình",
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Chiều thứ bảy, nắng vàng còn vương trên mái hiên. Mẹ Mai đi chợ về, giỏ xách có cá tươi, cà chua đỏ và một bó rau muống xanh mướt. Mẹ nói tối nay cả nhà sẽ ăn canh chua cá, món mà bà nội rất thích. Ba Mai xắn tay áo, ngồi bên vòi nước rửa rau thật sạch. Mai xếp chén và đũa lên bàn, còn em Bo cẩn thận lấy từng chiếc muỗng đặt ngay ngắn bên cạnh.\n\nTrong lúc mẹ nấu canh, bà nội ngồi trên ghế kể chuyện ngày xưa bà theo ông đi chợ nổi. Mai vừa nghe vừa phụ mẹ nhặt rau thơm, mùi thơm bay nhẹ khắp gian bếp nhỏ. Khi nồi canh sôi, mẹ nêm thêm chút me chua và rắc hành lá lên trên. Cả nhà quây quần bên mâm cơm ấm cúng. Bo gắp miếng cá ngon nhất mời bà trước, rồi mới ăn phần của mình. Mai thấy bữa cơm nhà mình ngon hơn mọi ngày vì ai cũng góp một tay. Sau bữa ăn, hai chị em cùng rửa chén với ba, còn mẹ pha ấm trà nóng mời bà. Mai thầm nghĩ, hạnh phúc đôi khi chỉ là được ở bên gia đình và cùng nhau làm những việc nhỏ mỗi ngày.",
+  "pairs": [
+   {
+    "prompt": "Mẹ Mai đi chợ mua những gì để nấu bữa tối?",
+    "answer": "Cá tươi, cà chua đỏ và rau muống xanh",
+    "evidence": "giỏ xách có cá tươi, cà chua đỏ và một bó rau muống xanh mướt",
+    "hint": "Em tìm câu nói về giỏ xách của mẹ khi đi chợ về."
+   },
+   {
+    "prompt": "Ba Mai làm việc gì trước bữa cơm?",
+    "answer": "Rửa rau thật sạch bên vòi nước",
+    "evidence": "Ba Mai xắn tay áo, ngồi bên vòi nước rửa rau thật sạch",
+    "hint": "Em nhớ lại hình ảnh ba xắn tay áo trong bếp."
+   },
+   {
+    "prompt": "Mai phụ giúp việc gì khi dọn bàn ăn?",
+    "answer": "Xếp chén và đũa lên bàn",
+    "evidence": "Mai xếp chén và đũa lên bàn",
+    "hint": "Em tìm việc của Mai, khác với việc của em Bo."
+   },
+   {
+    "prompt": "Em Bo đặt thứ gì ngay ngắn bên cạnh chén?",
+    "answer": "Từng chiếc muỗng",
+    "evidence": "em Bo cẩn thận lấy từng chiếc muỗng đặt ngay ngắn",
+    "hint": "Đó là đồ dùng để múc canh trong bữa ăn."
+   },
+   {
+    "prompt": "Bà nội kể chuyện gì trong lúc mẹ nấu canh?",
+    "answer": "Chuyện ngày xưa bà theo ông đi chợ nổi",
+    "evidence": "bà nội ngồi trên ghế kể chuyện ngày xưa bà theo ông đi chợ nổi",
+    "hint": "Em tìm câu có chữ “kể chuyện” trong đoạn hai."
+   },
+   {
+    "prompt": "Sau bữa ăn, mẹ làm gì mời bà?",
+    "answer": "Pha ấm trà nóng",
+    "evidence": "mẹ pha ấm trà nóng mời bà",
+    "hint": "Việc này diễn ra sau khi cả nhà ăn xong."
+   }
+  ],
+  "distractors": [
+   "Mẹ nấu một nồi phở bò thật to",
+   "Ba lái xe đưa cả nhà đi tắm biển",
+   "Mai tưới cây ngoài sân trước nhà",
+   "Bo đá bóng cùng bạn ở công viên"
+  ]
+ },
+ {
+  "id": "2026-12-18-lop3-chiec-cau-que-kem-cua-hai-ban",
+  "date": "2026-12-18",
+  "grade": 3,
+  "title": "Chiếc cầu que kem của hai bạn",
+  "topic": "Bạn bè",
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Trong giờ Mỹ thuật, cô giáo giao cho mỗi nhóm làm một mô hình bằng que kem. An và Bình cùng một nhóm, hai bạn bàn nhau làm chiếc cầu bắc qua dòng sông. Bình khéo tay vẽ bản phác thảo lên giấy, còn An cẩn thận đếm và xếp các que kem thành từng bó nhỏ. Hai bạn chia việc rõ ràng nên ai cũng biết mình cần làm gì.\n\nKhi dán thanh cầu đầu tiên, chiếc cầu bị lệch sang một bên. An hơi lo lắng, nhưng Bình mỉm cười nói hai bạn cùng sửa lại từ từ. Bình giữ chặt hai đầu que, An bôi keo thật đều rồi ép nhẹ cho que dính chắc. Sau một lúc kiên nhẫn, chiếc cầu đứng vững trên mặt bàn. Hai bạn còn gắn thêm lá cờ nhỏ màu xanh trên đỉnh cầu và vẽ dòng sông bằng bút màu ở phía dưới.\n\nCuối giờ, cô giáo khen mô hình của An và Bình đẹp và chắc chắn. Cô nói điều đáng quý nhất là hai bạn biết lắng nghe và giúp đỡ nhau. An cảm ơn Bình vì đã động viên mình, Bình cũng cảm ơn An vì đã làm việc rất cẩn thận. Hai bạn cùng nhau cất mô hình lên kệ trưng bày của lớp, lòng vui như vừa xây xong một cây cầu thật.",
+  "pairs": [
+   {
+    "prompt": "Trong giờ Mỹ thuật, cô giáo giao cho mỗi nhóm làm gì?",
+    "answer": "Làm một mô hình bằng que kem",
+    "evidence": "cô giáo giao cho mỗi nhóm làm một mô hình bằng que kem",
+    "hint": "Em đọc câu đầu tiên của bài."
+   },
+   {
+    "prompt": "An và Bình bàn nhau làm mô hình gì?",
+    "answer": "Chiếc cầu bắc qua dòng sông",
+    "evidence": "hai bạn bàn nhau làm chiếc cầu bắc qua dòng sông",
+    "hint": "Mô hình này bắc qua mặt nước."
+   },
+   {
+    "prompt": "Bình làm việc gì đầu tiên khi bắt tay vào làm?",
+    "answer": "Vẽ bản phác thảo lên giấy",
+    "evidence": "Bình khéo tay vẽ bản phác thảo lên giấy",
+    "hint": "Việc của Bình khác với việc đếm que của An."
+   },
+   {
+    "prompt": "Khi chiếc cầu bị lệch, Bình nói điều gì với An?",
+    "answer": "Hai bạn cùng sửa lại từ từ",
+    "evidence": "Bình mỉm cười nói hai bạn cùng sửa lại từ từ",
+    "hint": "Em tìm câu có chữ “mỉm cười”."
+   },
+   {
+    "prompt": "Hai bạn gắn thêm gì trên đỉnh cầu?",
+    "answer": "Lá cờ nhỏ màu xanh",
+    "evidence": "gắn thêm lá cờ nhỏ màu xanh trên đỉnh cầu",
+    "hint": "Đó là vật nhỏ bay trên cao của chiếc cầu."
+   },
+   {
+    "prompt": "Cô giáo khen điều đáng quý nhất ở hai bạn là gì?",
+    "answer": "Biết lắng nghe và giúp đỡ nhau",
+    "evidence": "điều đáng quý nhất là hai bạn biết lắng nghe và giúp đỡ nhau",
+    "hint": "Em tìm lời khen của cô ở đoạn cuối."
+   }
+  ],
+  "distractors": [
+   "Hai bạn làm mô hình máy bay bằng giấy màu",
+   "An vẽ bản phác thảo, Bình đếm que kem",
+   "Cô giáo khen hai bạn làm nhanh nhất lớp",
+   "Hai bạn gắn đèn lồng đỏ trên đỉnh cầu"
+  ]
+ },
+ {
+  "id": "2026-12-18-lop3-con-duong-ve-que-ngoai",
+  "date": "2026-12-18",
+  "grade": 3,
+  "title": "Con đường về quê ngoại",
+  "topic": "Quê hương",
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Hè này, Linh được ba mẹ đưa về quê ngoại chơi mấy ngày. Chiếc xe buýt chạy qua cây cầu dài bắc ngang dòng sông rộng, nước sông lấp lánh dưới nắng. Hai bên đường là những cánh đồng lúa xanh mướt trải dài đến tận chân trời. Thỉnh thoảng, Linh thấy đàn vịt trắng bơi thành hàng trên con kênh nhỏ và mấy chú trâu thong thả gặm cỏ ven đê.\n\nXe dừng lại ở chợ quê, mẹ mua một ít bánh ít lá gai và trái cây tươi để biếu ngoại. Con đường đất dẫn vào nhà ngoại rợp bóng tre, tiếng lá tre xào xạc nghe êm tai. Nhà ngoại có mái ngói đỏ, trước sân trồng nhiều hoa mười giờ nở rực rỡ. Ngoại ra tận cổng đón, ôm Linh vào lòng và cười hiền hậu. Trong vườn, cây ổi sai quả, ngoại hái cho Linh mấy trái chín thơm phức.\n\nBuổi chiều, Linh theo ngoại ra bờ ao xem cá đớp mồi và nghe ngoại kể chuyện quê hương ngày trước. Khi trở về thành phố, Linh mang theo túi bánh ngoại gói và lời hứa sẽ học thật tốt. Cô bé thấy quê ngoại thật bình yên và luôn nhớ con đường rợp bóng tre ấy.",
+  "pairs": [
+   {
+    "prompt": "Chiếc xe buýt chạy qua nơi nào đầu tiên được nhắc đến?",
+    "answer": "Cây cầu dài bắc ngang dòng sông rộng",
+    "evidence": "xe buýt chạy qua cây cầu dài bắc ngang dòng sông rộng",
+    "hint": "Em đọc câu thứ hai của bài."
+   },
+   {
+    "prompt": "Hai bên đường về quê có cảnh gì?",
+    "answer": "Những cánh đồng lúa xanh mướt trải dài",
+    "evidence": "Hai bên đường là những cánh đồng lúa xanh mướt trải dài đến tận chân trời",
+    "hint": "Đó là cảnh ruộng đồng quen thuộc ở quê."
+   },
+   {
+    "prompt": "Ở chợ quê, mẹ mua gì để biếu ngoại?",
+    "answer": "Bánh ít lá gai và trái cây tươi",
+    "evidence": "mẹ mua một ít bánh ít lá gai và trái cây tươi để biếu ngoại",
+    "hint": "Em tìm câu có chữ “chợ quê”."
+   },
+   {
+    "prompt": "Con đường đất vào nhà ngoại có bóng của cây gì?",
+    "answer": "Bóng tre",
+    "evidence": "Con đường đất dẫn vào nhà ngoại rợp bóng tre",
+    "hint": "Tiếng lá của cây này xào xạc nghe êm tai."
+   },
+   {
+    "prompt": "Trước sân nhà ngoại trồng hoa gì?",
+    "answer": "Hoa mười giờ nở rực rỡ",
+    "evidence": "trước sân trồng nhiều hoa mười giờ nở rực rỡ",
+    "hint": "Tên hoa cũng là tên một giờ trong ngày."
+   },
+   {
+    "prompt": "Buổi chiều, Linh theo ngoại ra bờ ao để làm gì?",
+    "answer": "Xem cá đớp mồi và nghe ngoại kể chuyện",
+    "evidence": "Linh theo ngoại ra bờ ao xem cá đớp mồi và nghe ngoại kể chuyện quê hương ngày trước",
+    "hint": "Em đọc câu đầu của đoạn cuối."
+   }
+  ],
+  "distractors": [
+   "Xe buýt chạy qua một đường hầm dài dưới núi",
+   "Mẹ mua áo len ấm để biếu ngoại",
+   "Nhà ngoại nằm cạnh biển, nghe sóng vỗ",
+   "Linh theo ngoại đi hái cà phê trên đồi"
+  ]
+ },
+ {
+  "id": "2026-12-18-lop3-cay-xoai-sau-nha",
+  "date": "2026-12-18",
+  "grade": 3,
+  "title": "Cây xoài sau nhà",
+  "topic": "Thiên nhiên",
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Sau nhà của Khang có một cây xoài lớn do ông trồng từ nhiều năm trước. Thân cây to, vỏ sần sùi, tán lá xanh um che mát cả một góc sân. Mỗi buổi sáng, chim sẻ bay về đậu trên cành, ríu rít gọi nhau nghe thật vui tai. Khang thường ngồi dưới gốc cây đọc sách, gió thổi qua làm lá xoài xào xạc như đang trò chuyện.\n\nVào mùa xuân, cây xoài nở nhiều chùm hoa nhỏ màu vàng nhạt. Ong và bướm bay quanh hoa để hút mật, cánh bướm chập chờn trong nắng sớm. Ít lâu sau, những quả xoài non xanh mướt xuất hiện, treo lủng lẳng trên cành cao. Khang cùng ba tưới nước cho cây vào những ngày trời nắng gắt và nhặt lá khô rụng dưới sân bỏ vào thùng rác. Ba dặn Khang không bẻ cành, không khắc chữ lên thân cây vì cây cũng biết đau.\n\nĐến mùa hè, xoài chín vàng, mùi thơm ngọt lan khắp sân nhà. Mẹ hái xoài, rửa sạch rồi cắt thành từng miếng mời cả nhà cùng ăn. Khang để dành hai quả chín nhất biếu bác hàng xóm. Cậu bé thấy yêu cây xoài hơn vì cây cho bóng mát, cho quả ngọt và là nơi chim chóc trở về mỗi ngày.",
+  "pairs": [
+   {
+    "prompt": "Ai trồng cây xoài sau nhà của Khang?",
+    "answer": "Ông của Khang trồng từ nhiều năm trước",
+    "evidence": "cây xoài lớn do ông trồng từ nhiều năm trước",
+    "hint": "Em đọc câu đầu tiên, tìm người trồng cây."
+   },
+   {
+    "prompt": "Buổi sáng, loài chim nào đậu trên cành xoài?",
+    "answer": "Chim sẻ",
+    "evidence": "chim sẻ bay về đậu trên cành, ríu rít gọi nhau",
+    "hint": "Đó là loài chim nhỏ kêu ríu rít."
+   },
+   {
+    "prompt": "Vào mùa xuân, cây xoài nở hoa có màu gì?",
+    "answer": "Màu vàng nhạt",
+    "evidence": "cây xoài nở nhiều chùm hoa nhỏ màu vàng nhạt",
+    "hint": "Em tìm câu bắt đầu bằng “Vào mùa xuân”."
+   },
+   {
+    "prompt": "Khang cùng ba làm gì cho cây vào ngày nắng gắt?",
+    "answer": "Tưới nước cho cây",
+    "evidence": "Khang cùng ba tưới nước cho cây vào những ngày trời nắng gắt",
+    "hint": "Việc này giúp cây không bị khô khi trời nóng."
+   },
+   {
+    "prompt": "Ba dặn Khang không làm điều gì với cây?",
+    "answer": "Không bẻ cành, không khắc chữ lên thân cây",
+    "evidence": "Ba dặn Khang không bẻ cành, không khắc chữ lên thân cây",
+    "hint": "Em tìm lời dặn của ba ở cuối đoạn hai."
+   },
+   {
+    "prompt": "Khang để dành hai quả xoài chín nhất để làm gì?",
+    "answer": "Biếu bác hàng xóm",
+    "evidence": "Khang để dành hai quả chín nhất biếu bác hàng xóm",
+    "hint": "Em đọc gần cuối bài, sau khi mẹ cắt xoài."
+   }
+  ],
+  "distractors": [
+   "Cây xoài do mẹ Khang trồng năm ngoái",
+   "Chim bồ câu làm tổ trên mái nhà",
+   "Hoa xoài có màu đỏ tươi rực rỡ",
+   "Khang hái hết xoài xanh để bán ở chợ"
+  ]
+ },
+ {
+  "id": "2026-12-18-lop3-gio-ra-choi-o-thu-vien-nho",
+  "date": "2026-12-18",
+  "grade": 3,
+  "title": "Giờ ra chơi ở thư viện nhỏ",
+  "topic": "Trường học",
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Thư viện của trường em nằm ở cuối dãy nhà học, cạnh vườn hoa nhỏ. Giờ ra chơi, các bạn lớp 3 xếp hàng ngay ngắn trước cửa để vào đọc sách. Cô Lan thủ thư mỉm cười chào từng bạn và nhắc mọi người nói khẽ để không làm phiền người khác. Trên kệ gỗ có nhiều loại sách: truyện tranh, sách về cây cối, sách khám phá biển cả và cả những cuốn thơ thiếu nhi.\n\nTuấn chọn một cuốn sách nói về cách trồng rau sạch. Bạn ngồi ở bàn gần cửa sổ, vừa đọc vừa ghi lại tên các loại rau vào sổ tay. Hoa lại thích truyện tranh về chú thỏ con, bạn đọc chậm rãi từng trang và cười khúc khích khi thấy tranh vẽ ngộ nghĩnh. Khi mượn sách về nhà, các bạn ghi tên vào sổ của cô Lan và hứa trả sách vào thứ sáu. Cô dặn phải giữ sách sạch, không gấp góc trang và không vẽ bậy lên sách.\n\nChuông reo báo hết giờ ra chơi, mọi người nhẹ nhàng đặt sách về đúng kệ. Tuấn và Hoa cảm ơn cô Lan rồi cùng nhau về lớp. Hai bạn hẹn ngày mai sẽ quay lại thư viện để đọc tiếp những trang còn dang dở.",
+  "pairs": [
+   {
+    "prompt": "Thư viện của trường nằm ở vị trí nào?",
+    "answer": "Ở cuối dãy nhà học, cạnh vườn hoa nhỏ",
+    "evidence": "Thư viện của trường em nằm ở cuối dãy nhà học, cạnh vườn hoa nhỏ",
+    "hint": "Em đọc câu đầu tiên của bài."
+   },
+   {
+    "prompt": "Cô Lan nhắc các bạn điều gì khi vào thư viện?",
+    "answer": "Nói khẽ để không làm phiền người khác",
+    "evidence": "nhắc mọi người nói khẽ để không làm phiền người khác",
+    "hint": "Đó là lời nhắc giữ yên tĩnh trong thư viện."
+   },
+   {
+    "prompt": "Tuấn chọn đọc cuốn sách về điều gì?",
+    "answer": "Cách trồng rau sạch",
+    "evidence": "Tuấn chọn một cuốn sách nói về cách trồng rau sạch",
+    "hint": "Em tìm tên bạn Tuấn ở đoạn hai."
+   },
+   {
+    "prompt": "Hoa đọc loại sách nào trong thư viện?",
+    "answer": "Truyện tranh về chú thỏ con",
+    "evidence": "Hoa lại thích truyện tranh về chú thỏ con",
+    "hint": "Cuốn sách của Hoa có tranh vẽ ngộ nghĩnh."
+   },
+   {
+    "prompt": "Các bạn hứa trả sách mượn về nhà vào ngày nào?",
+    "answer": "Thứ sáu",
+    "evidence": "hứa trả sách vào thứ sáu",
+    "hint": "Em tìm câu nói về việc ghi tên vào sổ mượn sách."
+   },
+   {
+    "prompt": "Khi chuông reo, các bạn làm gì với sách đang đọc?",
+    "answer": "Nhẹ nhàng đặt sách về đúng kệ",
+    "evidence": "mọi người nhẹ nhàng đặt sách về đúng kệ",
+    "hint": "Việc này làm trước khi hai bạn về lớp."
+   }
+  ],
+  "distractors": [
+   "Thư viện nằm trên tầng cao nhất của trường",
+   "Tuấn mượn sách về các hành tinh xa xôi",
+   "Hoa đọc sách dạy bơi ở hồ bơi",
+   "Các bạn hứa trả sách vào sáng thứ hai"
+  ]
+ },
+ {
+  "id": "2026-12-18-lop5-bo-kenh-sach-tro-lai",
+  "date": "2026-12-18",
+  "grade": 5,
+  "title": "Bờ kênh sạch trở lại",
+  "topic": "Thiên nhiên và môi trường",
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Gần trường của Mai có một con kênh nhỏ chảy qua hàng cây xanh. Trước đây, mỗi lần đi học, Mai thường thấy túi ni lông, vỏ chai và hộp xốp mắc vào cỏ ven bờ. Nước kênh có chỗ nổi váng, bốc mùi khó chịu khi trời nắng gắt. Cô giáo chủ nhiệm nói nếu rác tiếp tục bị vứt xuống, cá và các loài sinh vật dưới nước sẽ khó sống, còn bờ kênh cũng mất đi vẻ đẹp vốn có.\n\nTrong buổi sinh hoạt lớp, Mai và các bạn quyết định làm dự án “Bờ kênh sạch”. Đầu tiên, cả lớp đi khảo sát và ghi lại những chỗ nhiều rác nhất. Sau đó, các bạn chia thành từng nhóm nhỏ: nhóm nhặt rác bằng kẹp gắp, nhóm phân loại rác tái chế, nhóm vẽ tranh và viết khẩu hiệu nhắc mọi người không xả rác. Tuấn, bạn khéo tay nhất lớp, còn cùng bác bảo vệ đóng hai thùng rác bằng gỗ đặt ở đầu cầu và cuối lối đi.\n\nCông việc không dễ như các bạn nghĩ. Có hôm mưa bất chợt khiến cỏ trơn và bùn bám đầy giày. Một số túi rác bị mắc sâu trong bụi cây, phải dùng gậy dài mới gắp được. Tuy mệt, không bạn nào bỏ cuộc, vì cô giáo nhắc rằng bảo vệ môi trường cần sự kiên trì chứ không chỉ làm cho xong một buổi. Sau mỗi lần dọn, các bạn đều rửa tay sạch, kiểm tra dụng cụ và ghi số túi rác đã thu gom vào sổ theo dõi của lớp.\n\nSau một tháng, bờ kênh thay đổi rõ rệt. Cỏ xanh hơn, mặt nước trong hơn và những chú chuồn chuồn lại bay là là trên mặt kênh. Người dân đi qua bắt đầu bỏ rác đúng thùng, có bác còn khen các bạn nhỏ đã làm một việc tốt. Mai hiểu rằng môi trường không tự sạch lại chỉ nhờ mong muốn. Khi mỗi người thay đổi một thói quen nhỏ và cùng nhau hành động đều đặn, nơi mình sống sẽ dần trở nên xanh, sạch và đáng yêu hơn.",
+  "pairs": [
+   {
+    "prompt": "Điều gì thường mắc vào cỏ ven bờ kênh trước đây?",
+    "answer": "Túi ni lông, vỏ chai và hộp xốp",
+    "evidence": "túi ni lông, vỏ chai và hộp xốp mắc vào cỏ",
+    "hint": "Đó là những thứ do con người thải ra."
+   },
+   {
+    "prompt": "Theo cô giáo, rác vứt xuống kênh gây hại gì cho sinh vật dưới nước?",
+    "answer": "Khiến cá và các loài sinh vật khó sống",
+    "evidence": "cá và các loài sinh vật dưới nước sẽ khó sống",
+    "hint": "Hãy tìm lời giải thích của cô giáo chủ nhiệm."
+   },
+   {
+    "prompt": "Việc đầu tiên cả lớp làm trong dự án là gì?",
+    "answer": "Đi khảo sát và ghi lại những chỗ nhiều rác nhất",
+    "evidence": "cả lớp đi khảo sát và ghi lại",
+    "hint": "Bước này diễn ra trước khi chia nhóm."
+   },
+   {
+    "prompt": "Nhóm vẽ tranh có nhiệm vụ gì?",
+    "answer": "Vẽ tranh và viết khẩu hiệu nhắc không xả rác",
+    "evidence": "vẽ tranh và viết khẩu hiệu nhắc mọi người",
+    "hint": "Nhiệm vụ này hướng tới việc nhắc nhở mọi người."
+   },
+   {
+    "prompt": "Tuấn cùng bác bảo vệ làm vật gì cho bờ kênh?",
+    "answer": "Hai thùng rác bằng gỗ",
+    "evidence": "đóng hai thùng rác bằng gỗ",
+    "hint": "Vật này được đặt ở đầu cầu và cuối lối đi."
+   },
+   {
+    "prompt": "Khó khăn nào khiến việc dọn rác vất vả hơn khi trời mưa?",
+    "answer": "Cỏ trơn và bùn bám đầy giày",
+    "evidence": "mưa bất chợt khiến cỏ trơn",
+    "hint": "Hãy chú ý hậu quả của cơn mưa bất chợt."
+   },
+   {
+    "prompt": "Sau mỗi lần dọn, các bạn ghi điều gì vào sổ theo dõi?",
+    "answer": "Số túi rác đã thu gom",
+    "evidence": "ghi số túi rác đã thu gom",
+    "hint": "Đó là con số giúp lớp theo dõi kết quả."
+   },
+   {
+    "prompt": "Mai rút ra bài học gì từ dự án?",
+    "answer": "Mỗi người cần thay đổi thói quen và cùng hành động đều đặn",
+    "evidence": "mỗi người thay đổi một thói quen nhỏ",
+    "hint": "Bài học nằm ở đoạn cuối, sau khi bờ kênh thay đổi."
+   }
+  ],
+  "distractors": [
+   "Cả lớp lấp con kênh để làm sân chơi mới",
+   "Mai thả cá xuống kênh ngay trong buổi khảo sát đầu tiên",
+   "Tuấn xây một cây cầu mới bắc qua con kênh",
+   "Người dân bị cấm đi qua lối ven bờ kênh",
+   "Cô giáo yêu cầu học sinh dùng tay không nhặt mọi loại rác"
+  ]
+ },
+ {
+  "id": "2026-12-18-lop5-buc-tranh-tren-tuong-thu-vien",
+  "date": "2026-12-18",
+  "grade": 5,
+  "title": "Bức tranh trên tường thư viện",
+  "topic": "Tình bạn và gia đình",
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Vy chuyển đến lớp 5B vào giữa học kì. Bạn ít nói, giờ ra chơi thường ngồi một mình ở góc lớp và ngại tham gia các trò chơi cùng bạn mới. Linh, lớp trưởng, nhiều lần mời Vy chơi nhảy dây nhưng Vy chỉ lắc đầu. Linh không giận, vì mẹ từng dặn rằng có người cần thêm thời gian để quen với môi trường mới, và sự thân thiện không nên biến thành ép buộc.\n\nMột hôm, cô thủ thư nhờ lớp trang trí lại bức tường trống trong thư viện. Các bạn bàn nhau vẽ một khu vườn đọc sách với cây xanh, chim chóc và những cuốn sách biết bay. Khi Linh hỏi ai có thể phác thảo hình chính, cả lớp im lặng. Bất ngờ, Vy giơ tay và nói nhỏ rằng bạn thích vẽ. Vy lấy trong cặp một cuốn sổ đầy tranh phong cảnh, nhân vật và những ngôi nhà nhỏ. Cả lớp trầm trồ, còn Linh vui vì cuối cùng cũng tìm thấy điều Vy tự tin nhất.\n\nTừ hôm đó, Vy phụ trách vẽ phác thảo, các bạn khác tô màu, cắt giấy trang trí và viết những câu khẩu hiệu về đọc sách. Trong lúc làm việc, Vy bắt đầu kể về trường cũ, về bà ngoại thường đọc truyện cho bạn nghe mỗi tối. Linh cũng chia sẻ rằng mình từng rất sợ phát biểu trước lớp. Nhờ lắng nghe nhau, hai bạn dần trở nên thân thiết. Khi một mảng màu bị tô lem, cả nhóm không trách nhau mà cùng tìm cách sửa thành một đám mây bồng bềnh.\n\nSau một tuần, bức tranh hoàn thành và thư viện trở nên tươi sáng hơn. Cô thủ thư khen lớp không chỉ vẽ đẹp mà còn biết hợp tác. Vy mỉm cười, lần đầu tiên chủ động rủ Linh và các bạn cùng đọc truyện vào giờ ra chơi. Linh hiểu tình bạn không bắt đầu bằng những lời nói lớn lao. Đôi khi, chỉ cần kiên nhẫn chờ đợi, trao cho bạn một cơ hội phù hợp và thật lòng lắng nghe, ta đã mở được cánh cửa để bước vào thế giới của nhau.",
+  "pairs": [
+   {
+    "prompt": "Vy có biểu hiện gì khi mới chuyển đến lớp 5B?",
+    "answer": "Ít nói và thường ngồi một mình giờ ra chơi",
+    "evidence": "giờ ra chơi thường ngồi một mình",
+    "hint": "Hãy tìm cách Vy ứng xử trong những ngày đầu."
+   },
+   {
+    "prompt": "Vì sao Linh không giận khi Vy từ chối chơi nhảy dây?",
+    "answer": "Vì mẹ dặn có người cần thời gian làm quen và không nên ép buộc",
+    "evidence": "có người cần thêm thời gian để quen",
+    "hint": "Lời dặn của mẹ Linh giải thích thái độ của bạn."
+   },
+   {
+    "prompt": "Cô thủ thư nhờ lớp làm việc gì?",
+    "answer": "Trang trí lại bức tường trống trong thư viện",
+    "evidence": "trang trí lại bức tường trống trong thư viện",
+    "hint": "Công việc này mở ra cơ hội cho Vy."
+   },
+   {
+    "prompt": "Cả lớp dự định vẽ hình ảnh gì trên tường?",
+    "answer": "Khu vườn đọc sách với cây, chim và sách biết bay",
+    "evidence": "một khu vườn đọc sách",
+    "hint": "Hình ảnh gồm cả thiên nhiên và sách."
+   },
+   {
+    "prompt": "Điều gì trong cặp của Vy khiến cả lớp trầm trồ?",
+    "answer": "Cuốn sổ đầy tranh phong cảnh, nhân vật và nhà nhỏ",
+    "evidence": "một cuốn sổ đầy tranh phong cảnh",
+    "hint": "Vật này cho thấy sở thích và khả năng của Vy."
+   },
+   {
+    "prompt": "Vy phụ trách phần việc nào trong nhóm?",
+    "answer": "Vẽ phác thảo bức tranh",
+    "evidence": "Vy phụ trách vẽ phác thảo",
+    "hint": "Các bạn khác đảm nhận những phần còn lại."
+   },
+   {
+    "prompt": "Cả nhóm xử lí mảng màu bị tô lem như thế nào?",
+    "answer": "Cùng sửa thành một đám mây bồng bềnh",
+    "evidence": "sửa thành một đám mây bồng bềnh",
+    "hint": "Nhóm chọn cách sửa thay vì trách nhau."
+   },
+   {
+    "prompt": "Linh rút ra bài học gì về tình bạn?",
+    "answer": "Cần kiên nhẫn, trao cơ hội phù hợp và lắng nghe thật lòng",
+    "evidence": "kiên nhẫn chờ đợi, trao cho bạn một cơ hội",
+    "hint": "Bài học được nêu ở cuối câu chuyện."
+   }
+  ],
+  "distractors": [
+   "Vy chuyển trường vì không thích đọc sách",
+   "Linh vẽ toàn bộ bức tranh một mình trong một buổi",
+   "Cô thủ thư đóng cửa thư viện sau khi tranh hoàn thành",
+   "Vy bị cả lớp trách vì mảng màu tô lem",
+   "Bức tranh bị xóa vì không có bạn nào thích"
+  ]
+ },
+ {
+  "id": "2026-12-18-lop5-chiec-may-loc-nuoc-nho",
+  "date": "2026-12-18",
+  "grade": 5,
+  "title": "Chiếc máy lọc nước nhỏ",
+  "topic": "Khoa học đời sống",
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Trong giờ Khoa học, thầy giáo giao cho mỗi nhóm tự làm một mô hình lọc nước đơn giản. Nhóm của Bình và Hà chuẩn bị một chai nhựa lớn cắt bỏ phần đáy, bông gòn, than củi đã rửa sạch, cát mịn và sỏi nhỏ. Các bạn úp ngược chai, lót bông ở miệng chai, rồi lần lượt cho than, cát và sỏi vào theo từng lớp. Hà ghi lại thứ tự các lớp vào vở để cả nhóm không bị nhầm khi trình bày.\n\nKhi Bình rót nước đục vào mô hình, nước chảy xuống chậm hơn các bạn dự đoán. Giọt nước đầu tiên còn hơi vàng, nhưng những giọt sau trong dần. Thầy giáo giải thích sỏi giữ lại cặn lớn, cát chặn các hạt nhỏ hơn, còn than giúp giảm một số chất gây mùi và màu. Bông gòn ở dưới cùng ngăn cát trôi theo nước ra ngoài. Nhờ các lớp vật liệu xếp đúng thứ tự, nước sau khi lọc trông sạch hơn rõ rệt.\n\nTuy vậy, thầy nhấn mạnh nước lọc bằng mô hình này vẫn không được uống trực tiếp. Nguyên nhân là mô hình chỉ loại bỏ một phần cặn bẩn nhìn thấy được, còn vi khuẩn và những chất rất nhỏ có thể vẫn tồn tại trong nước. Muốn có nước uống an toàn, cần những phương pháp xử lí và kiểm tra nghiêm ngặt hơn. Nghe vậy, Hà sửa lại tấm thẻ giới thiệu của nhóm, bỏ dòng chữ “nước uống được” và thay bằng “nước trong hơn sau khi lọc”.\n\nCuối buổi học, Bình đề xuất dùng nước rửa rau ở nhà để tưới cây thay vì đổ đi, còn Hà nhắc mọi người khóa vòi khi đánh răng. Thầy khen hai bạn vì đã biết nối bài học với đời sống hằng ngày. Bình nhận ra khoa học không chỉ nằm trong sách vở. Chỉ cần quan sát cẩn thận, thử nghiệm đúng cách và hiểu rõ giới hạn của mô hình, các em có thể tìm ra những việc nhỏ nhưng hữu ích để tiết kiệm và bảo vệ nguồn nước.",
+  "pairs": [
+   {
+    "prompt": "Nhóm của Bình và Hà được giao làm mô hình gì?",
+    "answer": "Một mô hình lọc nước đơn giản",
+    "evidence": "tự làm một mô hình lọc nước đơn giản",
+    "hint": "Nhiệm vụ được giao trong giờ Khoa học."
+   },
+   {
+    "prompt": "Vật liệu nào được lót ở miệng chai?",
+    "answer": "Bông gòn",
+    "evidence": "lót bông ở miệng chai",
+    "hint": "Đó là lớp nằm ở vị trí thấp nhất của mô hình."
+   },
+   {
+    "prompt": "Lớp sỏi trong mô hình có tác dụng gì?",
+    "answer": "Giữ lại cặn lớn",
+    "evidence": "sỏi giữ lại cặn lớn",
+    "hint": "Hãy tìm phần thầy giáo giải thích từng lớp."
+   },
+   {
+    "prompt": "Lớp than giúp xử lí điều gì trong nước?",
+    "answer": "Giảm một số chất gây mùi và màu",
+    "evidence": "than giúp giảm một số chất gây mùi và màu",
+    "hint": "Tác dụng của than khác với cát và sỏi."
+   },
+   {
+    "prompt": "Vì sao nước sau khi lọc vẫn không được uống trực tiếp?",
+    "answer": "Vì vi khuẩn và chất rất nhỏ có thể vẫn còn",
+    "evidence": "vi khuẩn và những chất rất nhỏ có thể vẫn tồn tại",
+    "hint": "Mô hình chỉ xử lí một phần cặn nhìn thấy được."
+   },
+   {
+    "prompt": "Hà sửa tấm thẻ giới thiệu của nhóm như thế nào?",
+    "answer": "Thay “nước uống được” bằng “nước trong hơn sau khi lọc”",
+    "evidence": "thay bằng “nước trong hơn sau khi lọc”",
+    "hint": "Việc sửa này diễn ra sau lời nhắc của thầy."
+   },
+   {
+    "prompt": "Bình đề xuất cách tiết kiệm nước nào ở nhà?",
+    "answer": "Dùng nước rửa rau để tưới cây",
+    "evidence": "dùng nước rửa rau ở nhà để tưới cây",
+    "hint": "Cách này tận dụng lại nước đã dùng một lần."
+   },
+   {
+    "prompt": "Bình nhận ra điều gì về khoa học?",
+    "answer": "Khoa học gắn với đời sống và cần hiểu giới hạn của mô hình",
+    "evidence": "khoa học không chỉ nằm trong sách vở",
+    "hint": "Nhận xét này nằm ở đoạn kết của bài."
+   }
+  ],
+  "distractors": [
+   "Nhóm dùng mô hình để lọc nước biển thành nước ngọt uống ngay",
+   "Hà cho đường vào nước để nước trong hơn",
+   "Thầy giáo yêu cầu cả lớp uống thử nước sau khi lọc",
+   "Bình dùng cát để đun sôi nước trong chai nhựa",
+   "Mô hình hoạt động nhờ một chiếc máy bơm điện"
+  ]
+ },
+ {
+  "id": "2026-12-18-lop5-cay-bang-dau-xom",
+  "date": "2026-12-18",
+  "grade": 5,
+  "title": "Cây bàng đầu xóm",
+  "topic": "Quê hương",
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Đầu mùa hè, An theo mẹ về thăm bà ngoại ở xóm nhỏ ven sông. Vừa xuống xe, em đã chạy đến cây bàng đầu xóm, nơi bà đang ngồi nhặt rau dưới bóng mát. Bà cười, xoa đầu An rồi kể cây bàng do chính bà trồng từ khi mẹ An còn là học sinh tiểu học. Ngày ấy, cây chỉ cao hơn đầu người một chút, vậy mà nay tán lá đã xòe rộng, che kín một khoảng sân đất.\n\nBuổi trưa, lũ trẻ trong xóm thường mang sách và chiếu ra ngồi dưới gốc bàng. Có em đọc truyện, có em chơi cờ, cũng có em nằm nghe tiếng ve râm ran trên cao. Bà không cho ai chặt cành thấp nhất của cây, vì cành ấy vừa là chỗ chim sẻ thường đậu, vừa giúp các em nhỏ dễ nhìn thấy những quả bàng chín vàng. Nhờ bóng mát và khoảng sân rộng, gốc bàng trở thành nơi mọi người gặp gỡ, trò chuyện sau giờ làm đồng.\n\nAn nhận thấy con đường vào xóm đã khác trước. Ngày An còn bé, đường đất gặp mưa thường lầy lội, đi lại rất khó khăn. Nay con đường đã được đổ bê tông phẳng phiu, xe đạp đi qua êm hơn nhiều. Thế nhưng hàng rào dâm bụt trước nhà bà vẫn đỏ rực những bông hoa quen thuộc. Mỗi sáng, An dậy sớm giúp bà tưới luống rau cải sau nhà, rồi nghe bà kể chuyện ngày xưa ông ngoại đào giếng, trồng cây và dạy trẻ con trong xóm học chữ.\n\nNgày trở về thành phố, An nhặt một chiếc lá bàng đỏ sẫm, ép cẩn thận vào cuốn sổ tay. Em hứa với bà sẽ chăm học và hè sau lại về thăm quê. Nhìn cây bàng nhỏ dần sau lưng, An hiểu quê hương không chỉ là một nơi chốn trên bản đồ. Quê hương còn là bóng cây che mát tuổi thơ, là vòng tay của bà và những câu chuyện khiến em luôn muốn quay về.",
+  "pairs": [
+   {
+    "prompt": "Ai là người trồng cây bàng đầu xóm?",
+    "answer": "Bà ngoại của An",
+    "evidence": "cây bàng do chính bà trồng",
+    "hint": "Hãy tìm người kể chuyện về cây khi An vừa đến."
+   },
+   {
+    "prompt": "Cây bàng được trồng vào thời gian nào?",
+    "answer": "Khi mẹ An còn là học sinh tiểu học",
+    "evidence": "từ khi mẹ An còn là học sinh tiểu học",
+    "hint": "Mốc thời gian gắn với tuổi của một người trong gia đình."
+   },
+   {
+    "prompt": "Vì sao gốc bàng trở thành nơi mọi người gặp gỡ?",
+    "answer": "Vì có bóng mát và khoảng sân rộng",
+    "evidence": "Nhờ bóng mát và khoảng sân rộng",
+    "hint": "Chú ý hai điều kiện thuận tiện dưới gốc cây."
+   },
+   {
+    "prompt": "Con đường vào xóm đã thay đổi như thế nào?",
+    "answer": "Từ đường đất lầy lội thành đường bê tông phẳng phiu",
+    "evidence": "Nay con đường đã được đổ bê tông phẳng phiu",
+    "hint": "So sánh con đường ngày An còn bé với hiện nay."
+   },
+   {
+    "prompt": "Điều gì trước nhà bà vẫn quen thuộc như trước?",
+    "answer": "Hàng rào dâm bụt đỏ rực hoa",
+    "evidence": "hàng rào dâm bụt trước nhà bà vẫn đỏ rực",
+    "hint": "Tìm hình ảnh được giới thiệu bằng từ “thế nhưng”."
+   },
+   {
+    "prompt": "Mỗi sáng, An giúp bà làm việc gì sau nhà?",
+    "answer": "Tưới luống rau cải",
+    "evidence": "giúp bà tưới luống rau cải sau nhà",
+    "hint": "Việc này diễn ra trước khi An nghe bà kể chuyện."
+   },
+   {
+    "prompt": "Vì sao bà không cho chặt cành thấp nhất của cây bàng?",
+    "answer": "Vì chim sẻ thường đậu ở đó và trẻ dễ nhìn quả chín",
+    "evidence": "cành ấy vừa là chỗ chim sẻ thường đậu",
+    "hint": "Cành cây có hai ích lợi được nêu trong bài."
+   },
+   {
+    "prompt": "An mang vật gì về thành phố để nhớ quê?",
+    "answer": "Một chiếc lá bàng đỏ sẫm ép trong sổ tay",
+    "evidence": "ép cẩn thận vào cuốn sổ tay",
+    "hint": "Vật ấy được nhặt vào ngày An rời quê."
+   }
+  ],
+  "distractors": [
+   "An chuyển hẳn về quê để học ở trường trong xóm",
+   "Cây bàng bị chặt để mở rộng con đường bê tông",
+   "Bà ngoại chuyển lên thành phố sống cùng gia đình An",
+   "An mang một quả bàng chín về trồng trong lớp học",
+   "Lũ trẻ bị cấm ngồi đọc sách dưới gốc bàng"
+  ]
+ },
+ {
+  "id": "2026-12-18-lop5-xuong-gom-cua-chu-tam",
+  "date": "2026-12-18",
+  "grade": 5,
+  "title": "Xưởng gốm của chú Tâm",
+  "topic": "Lịch sử và văn hóa",
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Chiều thứ bảy, lớp của Ngọc đến thăm xưởng gốm nhỏ của chú Tâm ở làng nghề gần trường. Ngay từ cổng, các bạn đã thấy những dãy bình, chậu và bát đất nung xếp ngay ngắn dưới mái hiên. Chú Tâm giới thiệu nghề làm gốm đã được gia đình chú truyền lại qua nhiều thế hệ. Mỗi sản phẩm tuy giản dị nhưng chứa đựng công sức của người thợ, từ khâu chọn đất đến lúc hoàn thành.\n\nĐầu tiên, đất sét được ngâm nước, lọc bỏ sỏi đá rồi nhào thật kĩ cho dẻo và mịn. Nếu đất còn lẫn bọt khí, sản phẩm khi nung có thể bị nứt. Sau đó, người thợ đặt khối đất lên bàn xoay, dùng hai tay khéo léo nâng, vuốt để tạo thành hình chiếc bình hoặc cái bát. Ngọc chăm chú nhìn đôi tay chú Tâm chuyển động nhịp nhàng. Chỉ trong ít phút, khối đất vô hình dáng ban đầu đã trở thành một chiếc lọ có miệng tròn đều.\n\nNhững sản phẩm tạo hình xong chưa được đưa ngay vào lò. Chúng phải phơi trong bóng râm cho khô dần, vì phơi nắng gắt có thể làm đất nứt. Khi bề mặt đã se lại, người thợ mới vẽ hoa văn hoặc tráng men. Cuối cùng, gốm được xếp vào lò và nung ở nhiệt độ cao trong nhiều giờ. Sau khi lò nguội, chú Tâm gõ nhẹ vào từng sản phẩm; tiếng kêu trong và đều cho thấy món đồ đạt chất lượng tốt.\n\nTrước khi ra về, Ngọc được thử vẽ một cành lá lên chiếc đĩa nhỏ. Nét vẽ còn run, nhưng chú Tâm động viên rằng người thợ giỏi cũng bắt đầu từ những lần tập đầu tiên. Ngọc hiểu giữ gìn nghề truyền thống không chỉ là làm ra đồ vật để bán. Đó còn là cách con người lưu giữ kĩ năng, sự kiên nhẫn và vẻ đẹp văn hóa của quê hương để truyền lại cho thế hệ sau.",
+  "pairs": [
+   {
+    "prompt": "Nghề làm gốm trong gia đình chú Tâm có đặc điểm gì?",
+    "answer": "Được truyền lại qua nhiều thế hệ",
+    "evidence": "truyền lại qua nhiều thế hệ",
+    "hint": "Chú Tâm giới thiệu điều này ngay đầu buổi thăm."
+   },
+   {
+    "prompt": "Vì sao đất sét phải được nhào thật kĩ?",
+    "answer": "Để đất dẻo, mịn và tránh bọt khí gây nứt khi nung",
+    "evidence": "Nếu đất còn lẫn bọt khí",
+    "hint": "Hãy nối khâu nhào đất với nguy cơ khi nung."
+   },
+   {
+    "prompt": "Người thợ dùng dụng cụ nào để tạo hình sản phẩm?",
+    "answer": "Bàn xoay",
+    "evidence": "đặt khối đất lên bàn xoay",
+    "hint": "Dụng cụ này giúp khối đất quay tròn khi vuốt."
+   },
+   {
+    "prompt": "Khối đất ban đầu được chú Tâm tạo thành vật gì trước mắt Ngọc?",
+    "answer": "Một chiếc lọ có miệng tròn đều",
+    "evidence": "trở thành một chiếc lọ có miệng tròn đều",
+    "hint": "Sản phẩm hoàn thành hình dáng chỉ trong ít phút."
+   },
+   {
+    "prompt": "Vì sao sản phẩm gốm phải phơi trong bóng râm?",
+    "answer": "Vì phơi nắng gắt có thể làm đất nứt",
+    "evidence": "phơi nắng gắt có thể làm đất nứt",
+    "hint": "Lý do nằm ngay sau yêu cầu phơi khô dần."
+   },
+   {
+    "prompt": "Khi nào người thợ vẽ hoa văn hoặc tráng men?",
+    "answer": "Khi bề mặt sản phẩm đã se lại",
+    "evidence": "Khi bề mặt đã se lại",
+    "hint": "Việc này diễn ra sau khi phơi và trước khi nung."
+   },
+   {
+    "prompt": "Chú Tâm kiểm tra chất lượng gốm sau khi nung bằng cách nào?",
+    "answer": "Gõ nhẹ và nghe tiếng kêu trong, đều",
+    "evidence": "gõ nhẹ vào từng sản phẩm",
+    "hint": "Cách kiểm tra dựa vào âm thanh của sản phẩm."
+   },
+   {
+    "prompt": "Ngọc hiểu ý nghĩa của việc giữ nghề truyền thống là gì?",
+    "answer": "Lưu giữ kĩ năng, sự kiên nhẫn và vẻ đẹp văn hóa quê hương",
+    "evidence": "lưu giữ kĩ năng, sự kiên nhẫn",
+    "hint": "Ý nghĩa này được nêu ở đoạn cuối bài."
+   }
+  ],
+  "distractors": [
+   "Chú Tâm mua sẵn mọi sản phẩm gốm từ nơi khác về bán",
+   "Ngọc nung chiếc đĩa của mình ngay trong buổi tham quan",
+   "Đất sét được trộn với xi măng để sản phẩm cứng hơn",
+   "Xưởng gốm chỉ sản xuất đồ chơi bằng nhựa cho trẻ em",
+   "Người thợ vẽ hoa văn trước khi nhào đất sét"
+  ]
+ },
+ {
+  "id": "2026-12-19-lop3-buoi-sang-xem-kien-tha-moi",
+  "date": "2026-12-19",
+  "grade": 3,
+  "title": "Buổi sáng xem kiến tha mồi",
+  "topic": "Khám phá",
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Sáng nay, trong giờ khám phá thiên nhiên, cô giáo dẫn lớp của Nhi ra sân trường quan sát đàn kiến. Dưới gốc cây phượng, một hàng kiến nhỏ đang nối đuôi nhau tha những vụn bánh về tổ. Nhi cầm kính lúp, cúi xuống nhìn thật kĩ và thấy mỗi chú kiến đều mang mồi lớn hơn cả đầu của mình. Cô giáo nhắc các bạn chỉ quan sát, không chạm tay vào kiến và không chắn lối đi của chúng.\n\nNhi ghi vào sổ tay những điều mình thấy: kiến đi thành hàng ngay ngắn, khi gặp nhau chúng chạm râu vào nhau như chào hỏi. Bạn Minh đếm được mười lăm chú kiến tha mồi trong một phút, còn bạn Hà vẽ lại đường đi của đàn kiến quanh gốc cây. Cả lớp ngạc nhiên khi thấy một chú kiến nhỏ hợp sức với bạn để kéo vụn bánh to qua khe đá.\n\nTrở vào lớp, cô giáo kể rằng kiến chăm chỉ và biết đoàn kết nên làm được việc lớn. Nhi vẽ tranh đàn kiến tha mồi và viết dưới tranh dòng chữ: “Nhỏ bé nhưng chăm chỉ”. Cô bé mong buổi khám phá sau sẽ được quan sát thêm nhiều loài vật nhỏ quanh trường để hiểu và yêu thiên nhiên hơn.",
+  "pairs": [
+   {
+    "prompt": "Cô giáo dẫn lớp của Nhi ra sân trường để quan sát gì?",
+    "answer": "Đàn kiến dưới gốc cây phượng",
+    "evidence": "cô giáo dẫn lớp của Nhi ra sân trường quan sát đàn kiến. Dưới gốc cây phượng",
+    "hint": "Em đọc hai câu đầu của bài."
+   },
+   {
+    "prompt": "Nhi dùng dụng cụ gì để nhìn kiến thật kĩ?",
+    "answer": "Kính lúp",
+    "evidence": "Nhi cầm kính lúp, cúi xuống nhìn thật kĩ",
+    "hint": "Dụng cụ này giúp nhìn vật nhỏ to hơn."
+   },
+   {
+    "prompt": "Cô giáo nhắc các bạn điều gì khi quan sát kiến?",
+    "answer": "Chỉ quan sát, không chạm tay vào kiến và không chắn lối đi của chúng",
+    "evidence": "chỉ quan sát, không chạm tay vào kiến và không chắn lối đi của chúng",
+    "hint": "Em tìm lời nhắc của cô ở cuối đoạn một."
+   },
+   {
+    "prompt": "Khi gặp nhau, kiến làm gì như chào hỏi?",
+    "answer": "Chạm râu vào nhau",
+    "evidence": "khi gặp nhau chúng chạm râu vào nhau như chào hỏi",
+    "hint": "Em tìm điều Nhi ghi trong sổ tay."
+   },
+   {
+    "prompt": "Bạn Minh đếm được bao nhiêu chú kiến tha mồi trong một phút?",
+    "answer": "Mười lăm chú kiến",
+    "evidence": "Bạn Minh đếm được mười lăm chú kiến tha mồi trong một phút",
+    "hint": "Em tìm câu có tên bạn Minh."
+   },
+   {
+    "prompt": "Nhi viết dòng chữ gì dưới tranh đàn kiến?",
+    "answer": "“Nhỏ bé nhưng chăm chỉ”",
+    "evidence": "viết dưới tranh dòng chữ: “Nhỏ bé nhưng chăm chỉ”",
+    "hint": "Em đọc gần cuối bài, sau khi Nhi vẽ tranh."
+   }
+  ],
+  "distractors": [
+   "Cả lớp ra sân quan sát đàn ong làm mật",
+   "Nhi dùng ống nhòm để nhìn kiến",
+   "Bạn Minh đếm được năm mươi chú kiến trong một phút",
+   "Nhi viết dòng chữ “Kiến rất to lớn” dưới tranh"
+  ]
+ },
+ {
+  "id": "2026-12-19-lop3-qua-duong-an-toan-truoc-cong-truong",
+  "date": "2026-12-19",
+  "grade": 3,
+  "title": "Qua đường an toàn trước cổng trường",
+  "topic": "An toàn",
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Mỗi buổi sáng, trước cổng trường của Đức luôn có chú bảo vệ đứng hướng dẫn các bạn qua đường. Chú mặc áo phản quang, tay cầm lá cờ nhỏ và mỉm cười chào học sinh. Đức được mẹ dặn phải đi trên vỉa hè, không chạy nhảy dưới lòng đường. Khi đến vạch trắng dành cho người đi bộ, Đức dừng lại, nhìn sang trái, nhìn sang phải rồi mới bước qua cùng các bạn.\n\nHôm nay, đèn dành cho người đi bộ bật màu xanh, chú bảo vệ giơ cờ ra hiệu cho xe dừng lại. Đức nắm tay bạn Thảo, hai bạn đi thẳng qua đường, mắt nhìn về phía trước và không đùa giỡn. Sang đến bên kia, Đức quay lại cảm ơn chú bảo vệ. Chú gật đầu và nhắc các bạn nhớ đội mũ bảo hiểm khi ngồi trên xe máy cùng ba mẹ, cài quai mũ thật chắc.\n\nVào lớp, cô giáo khen Đức và Thảo biết qua đường an toàn. Cô nhắc cả lớp không tự ý băng qua đường ở nơi không có vạch trắng, và khi trời mưa phải đi chậm, tránh chỗ trơn trượt. Đức ghi nhớ lời cô, tự hứa mỗi ngày đều đi học an toàn để ba mẹ yên lòng.",
+  "pairs": [
+   {
+    "prompt": "Ai đứng trước cổng trường hướng dẫn các bạn qua đường?",
+    "answer": "Chú bảo vệ",
+    "evidence": "trước cổng trường của Đức luôn có chú bảo vệ đứng hướng dẫn các bạn qua đường",
+    "hint": "Em đọc câu đầu tiên của bài."
+   },
+   {
+    "prompt": "Mẹ dặn Đức phải đi ở đâu khi đến trường?",
+    "answer": "Đi trên vỉa hè, không chạy nhảy dưới lòng đường",
+    "evidence": "Đức được mẹ dặn phải đi trên vỉa hè, không chạy nhảy dưới lòng đường",
+    "hint": "Em tìm lời dặn của mẹ ở đoạn một."
+   },
+   {
+    "prompt": "Khi đến vạch trắng, Đức làm gì trước khi bước qua đường?",
+    "answer": "Dừng lại, nhìn sang trái rồi nhìn sang phải",
+    "evidence": "Đức dừng lại, nhìn sang trái, nhìn sang phải rồi mới bước qua",
+    "hint": "Đức quan sát hai phía trước khi qua đường."
+   },
+   {
+    "prompt": "Đèn dành cho người đi bộ hôm nay bật màu gì?",
+    "answer": "Màu xanh",
+    "evidence": "đèn dành cho người đi bộ bật màu xanh",
+    "hint": "Đó là màu đèn báo được phép qua đường."
+   },
+   {
+    "prompt": "Chú bảo vệ nhắc các bạn nhớ làm gì khi ngồi xe máy?",
+    "answer": "Đội mũ bảo hiểm và cài quai mũ thật chắc",
+    "evidence": "nhớ đội mũ bảo hiểm khi ngồi trên xe máy cùng ba mẹ, cài quai mũ thật chắc",
+    "hint": "Em tìm lời nhắc của chú ở cuối đoạn hai."
+   },
+   {
+    "prompt": "Cô giáo nhắc cả lớp điều gì khi trời mưa?",
+    "answer": "Đi chậm và tránh chỗ trơn trượt",
+    "evidence": "khi trời mưa phải đi chậm, tránh chỗ trơn trượt",
+    "hint": "Em đọc lời nhắc của cô ở đoạn cuối."
+   }
+  ],
+  "distractors": [
+   "Cô y tá đứng trước cổng trường phát kẹo",
+   "Đức chạy nhanh băng qua đường một mình",
+   "Đèn dành cho người đi bộ bật màu đỏ",
+   "Khi trời mưa, các bạn nên chạy thật nhanh về nhà"
+  ]
+ },
+ {
+  "id": "2026-12-19-lop5-chiec-den-hoc-cua-thao",
+  "date": "2026-12-19",
+  "grade": 5,
+  "title": "Chiếc đèn học của Thảo",
+  "topic": "Ước mơ và nghề nghiệp",
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Thảo rất thích tháo lắp những chiếc đèn pin cũ và quan sát cách chúng phát sáng. Mỗi lần bóng đèn không sáng, em lại kiểm tra pin, dây nối và công tắc một cách cẩn thận. Bố thường nhắc Thảo chỉ được sửa đồ dùng điện nhỏ khi có người lớn bên cạnh, tuyệt đối không chạm vào ổ điện trong nhà. Nhờ thói quen quan sát và ghi chép, Thảo dần hiểu rằng muốn làm kĩ thuật tốt, trước hết phải cẩn thận và biết đặt câu hỏi.\n\nMột buổi chiều, lớp Thảo học về năng lượng mặt trời. Cô giáo chỉ lên tấm pin trên mái trường và giải thích tấm pin thu ánh sáng mặt trời để tạo ra điện. Thảo chợt nghĩ đến những bạn nhỏ ở nơi điện chưa ổn định, buổi tối khó học bài. Em mơ sau này trở thành kĩ sư năng lượng sạch, thiết kế những chiếc đèn bền, rẻ và dễ sửa để mọi trẻ em đều có ánh sáng học tập.\n\nĐể thử ý tưởng, Thảo cùng nhóm bạn làm mô hình đèn học dùng tấm pin mặt trời nhỏ. Lần đầu, đèn chỉ sáng yếu vì tấm pin đặt trong bóng râm và dây nối bị lỏng. Thay vì nản lòng, nhóm kiểm tra từng bộ phận, siết lại dây và đặt tấm pin hướng về phía nắng. Buổi tối hôm sau, chiếc đèn sáng rõ hơn, đủ để đọc một trang sách. Cả nhóm reo lên, còn Thảo ghi lại nguyên nhân thất bại và cách khắc phục vào sổ tay.\n\nCô giáo nói ước mơ chỉ trở thành nghề nghiệp khi ta kiên trì học tập và rèn luyện mỗi ngày. Thảo vì thế chú ý hơn đến môn Toán, Khoa học và tập trình bày ý tưởng rõ ràng trước lớp. Em biết con đường phía trước còn dài, nhưng chiếc đèn nhỏ đã thắp lên trong em một niềm tin lớn: nếu biết học hỏi từ sai lầm và dùng kiến thức để giúp đỡ người khác, ước mơ hôm nay có thể trở thành công việc có ích trong tương lai.",
+  "pairs": [
+   {
+    "prompt": "Thảo có sở thích gì liên quan đến đồ dùng điện nhỏ?",
+    "answer": "Tháo lắp đèn pin cũ và quan sát cách chúng phát sáng",
+    "evidence": "tháo lắp những chiếc đèn pin cũ",
+    "hint": "Sở thích này được giới thiệu ngay đầu bài."
+   },
+   {
+    "prompt": "Bố nhắc Thảo điều gì để bảo đảm an toàn?",
+    "answer": "Chỉ sửa đồ điện nhỏ khi có người lớn và không chạm ổ điện",
+    "evidence": "chỉ được sửa đồ dùng điện nhỏ khi có người lớn",
+    "hint": "Lời nhắc gồm cả điều được làm và điều cấm."
+   },
+   {
+    "prompt": "Tấm pin trên mái trường có chức năng gì?",
+    "answer": "Thu ánh sáng mặt trời để tạo ra điện",
+    "evidence": "thu ánh sáng mặt trời để tạo ra điện",
+    "hint": "Cô giáo giải thích điều này trong buổi học."
+   },
+   {
+    "prompt": "Thảo mơ sau này làm nghề gì?",
+    "answer": "Kĩ sư năng lượng sạch",
+    "evidence": "trở thành kĩ sư năng lượng sạch",
+    "hint": "Ước mơ nảy sinh sau bài học về năng lượng mặt trời."
+   },
+   {
+    "prompt": "Thảo muốn thiết kế loại đèn như thế nào?",
+    "answer": "Bền, rẻ và dễ sửa cho trẻ em học tập",
+    "evidence": "những chiếc đèn bền, rẻ và dễ sửa",
+    "hint": "Chiếc đèn hướng tới những bạn nơi điện chưa ổn định."
+   },
+   {
+    "prompt": "Vì sao mô hình đèn lần đầu chỉ sáng yếu?",
+    "answer": "Tấm pin ở bóng râm và dây nối bị lỏng",
+    "evidence": "tấm pin đặt trong bóng râm và dây nối bị lỏng",
+    "hint": "Có hai nguyên nhân cùng được nêu."
+   },
+   {
+    "prompt": "Nhóm của Thảo khắc phục mô hình bằng cách nào?",
+    "answer": "Siết lại dây và đặt tấm pin hướng về phía nắng",
+    "evidence": "siết lại dây và đặt tấm pin hướng về phía nắng",
+    "hint": "Cách sửa tương ứng với hai nguyên nhân thất bại."
+   },
+   {
+    "prompt": "Thảo rèn luyện điều gì để tiến gần ước mơ?",
+    "answer": "Học Toán, Khoa học và trình bày ý tưởng rõ ràng",
+    "evidence": "chú ý hơn đến môn Toán, Khoa học",
+    "hint": "Việc rèn luyện diễn ra sau lời khuyên của cô giáo."
+   }
+  ],
+  "distractors": [
+   "Thảo muốn trở thành phi công lái máy bay chở khách",
+   "Nhóm dùng ổ điện trong nhà để thử mô hình đèn",
+   "Cô giáo khuyên Thảo bỏ ước mơ vì mô hình từng sáng yếu",
+   "Chiếc đèn mô hình được bán cho toàn bộ học sinh trong trường",
+   "Thảo tháo tấm pin trên mái trường xuống để làm mô hình"
+  ]
+ }
+];
