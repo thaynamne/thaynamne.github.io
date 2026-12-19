@@ -362,10 +362,13 @@ function renderHome(){
   app.innerHTML=`<a class="back" style="display:inline-block;text-decoration:none" href="../">← Ôn tập đặc biệt</a>
   <h1>⭐ Ôn tập đặc biệt</h1>
   <p><span class="badge" style="background:#7c4dbd;color:#fff;font-size:16px">KHU LỚP 5</span></p>
-  <p class="sub">Năm phần luyện tập của lớp 5 cho kì kiểm tra cuối học kì 1. Em chọn một thẻ, làm thong thả và thật chăm nhé!</p>
+  <p class="sub">Các phần luyện tập của lớp 5 cho kì kiểm tra cuối học kì 1. Em chọn một thẻ, làm thong thả và thật chăm nhé!</p>
   <button class="card blue" data-go="read"><span class="badge">📖 TIẾNG VIỆT 5 · ĐỌC HIỂU</span>
   <h2>Đọc hiểu</h2><p>1 bài đọc · 8 câu trắc nghiệm + 2 câu tự luận. Thời gian gợi ý 35 phút · Kiểm tra ngày 21/12/2026.</p>
   <p class="go">Đã xong ${readDone()}/${READ.length} · Bắt đầu đọc →</p></button>
+  <a class="card green" href="../doc-hieu-noi-dap-an/?lop=5"><span class="badge">🧩 TIẾNG VIỆT 5 · BÀI MỚI MỖI NGÀY</span>
+  <h2>Đọc hiểu nối đáp án</h2><p>Bài đọc mới theo ngày cho lớp 5, nối 8 cặp đáp án, có đáp án thừa, gợi ý và lưu bài dở trên máy.</p>
+  <p class="go">Vào nối đáp án →</p></a>
   <button class="card purple" data-go="write"><span class="badge">✏️ TIẾNG VIỆT 5 · VIẾT</span>
   <h2>Viết</h2><p>2 lựa chọn luyện viết, có dàn ý và bảng tự rà soát. Thời gian gợi ý 35 phút · Kiểm tra ngày 21/12/2026.</p>
   <p class="go">Vào luyện viết →</p></button>
