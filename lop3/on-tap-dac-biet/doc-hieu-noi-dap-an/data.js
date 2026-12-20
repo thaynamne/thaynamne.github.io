@@ -953,5 +953,177 @@ window.MATCH_LESSONS=[
   "text": "Chiều cuối tuần, gió từ mặt sông thổi vào mát rượi. Bãi bồi sau làng trở nên nhộn nhịp khi lũ trẻ mang diều ra thả. Cánh diều của Tuấn làm bằng giấy báo cũ, khung tre chuốt mỏng và chiếc đuôi dài bằng những mảnh vải vụn mẹ may còn thừa. Diều của Mai nhỏ hơn, mặt diều vẽ hình mặt trời đỏ rực, hai bên gắn thêm đôi cánh giấy màu xanh.\n\nTuấn chạy ngược chiều gió, tay thả dây từ từ. Cánh diều chao nghiêng vài lần rồi vút lên cao, tiếng sáo tre gắn trên diều kêu vi vu như tiếng hát. Mai chưa thả được ngay vì dây bị rối. Thấy vậy, Tuấn hạ thấp diều của mình, chạy lại giúp bạn gỡ từng nút thắt. Cậu còn chỉ Mai cách giữ dây không quá căng, chờ gió đều rồi mới buông tay.\n\nÍt phút sau, cánh diều mặt trời cũng bay lên, lượn vòng bên cạnh diều của Tuấn. Hai đứa trẻ ngửa mặt nhìn theo, cười vang khi hai cánh diều như đang đuổi bắt nhau giữa bầu trời trong xanh. Ở phía xa, ông nội Tuấn ngồi trên bờ cỏ, tay phe phẩy chiếc quạt nan. Ông kể ngày xưa, trẻ con trong làng tự vót tre, dán giấy bằng hồ bột sắn để làm diều. Mỗi mùa gió, cả bãi bồi rợp bóng diều, tiếng sáo hòa với tiếng cười nói rộn ràng.\n\nKhi nắng nhạt dần, Tuấn và Mai thu dây, cẩn thận cuộn lại để diều không bị rách. Mai nói buổi chiều hôm nay vui hơn cả khi xem ti vi ở nhà. Tuấn gật đầu, hẹn cuối tuần sau hai bạn sẽ làm thêm một cánh diều hình con cá chép. Trên đường về, bóng hai đứa trẻ đổ dài trên bãi cỏ. Bầu trời vẫn còn lộng gió, như đang chờ những cánh diều mới mang theo ước mơ tuổi thơ bay cao, bay xa.",
   "title": "Những cánh diều trên bãi bồi",
   "topic": "Tuổi thơ và quê hương"
+ },
+ {
+  "id": "2026-12-21-lop3-chau-hoa-muoi-gio-cua-lop-em",
+  "date": "2026-12-21",
+  "grade": 3,
+  "title": "Chậu hoa mười giờ của lớp em",
+  "topic": "Thiên nhiên và trường học",
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Sáng thứ hai, cô giáo mang vào lớp một chậu hoa mười giờ nhỏ. Những chiếc lá xanh mọng nước chen nhau quanh miệng chậu, còn mấy nụ hoa hồng nhạt đang e ấp chờ nắng. Cô đặt chậu hoa bên cửa sổ và nói lớp mình sẽ cùng chăm sóc để góc lớp thêm đẹp.\n\nBạn tổ trưởng phân công mỗi tổ tưới cây vào một ngày trong tuần. Tổ của Nhi tưới vào thứ tư. Nhi dùng chiếc bình nhỏ, tưới nhẹ quanh gốc chứ không dội nước lên hoa. Bạn Khánh nhặt lá khô rơi trên mặt đất, còn bạn Trâm ghi vào sổ tay ngày cây ra nụ mới. Cuối tuần, cô nhắc cả lớp không bẻ cành, không hái hoa khi chưa được phép.\n\nMột buổi trưa nắng ấm, bông mười giờ đầu tiên nở rực rỡ. Cả lớp reo lên thích thú. Nhi nhận ra hoa mười giờ thường nở khi nắng đã lên cao, đúng như tên gọi của nó. Từ hôm ấy, các bạn càng chăm tưới cây đều đặn. Chậu hoa nhỏ không chỉ làm lớp học tươi hơn mà còn dạy các bạn biết kiên nhẫn chờ đợi và cùng nhau giữ gìn vẻ đẹp chung.",
+  "pairs": [
+   {
+    "prompt": "Cô giáo mang vào lớp thứ gì vào sáng thứ hai?",
+    "answer": "Một chậu hoa mười giờ nhỏ",
+    "evidence": "cô giáo mang vào lớp một chậu hoa mười giờ nhỏ",
+    "hint": "Em đọc câu đầu tiên của bài nhé."
+   },
+   {
+    "prompt": "Cô đặt chậu hoa ở đâu?",
+    "answer": "Bên cửa sổ lớp học",
+    "evidence": "Cô đặt chậu hoa bên cửa sổ",
+    "hint": "Đó là nơi có nhiều ánh nắng trong lớp."
+   },
+   {
+    "prompt": "Tổ của Nhi tưới cây vào thứ mấy?",
+    "answer": "Thứ tư",
+    "evidence": "Tổ của Nhi tưới vào thứ tư",
+    "hint": "Em tìm tên bạn Nhi ở đoạn hai."
+   },
+   {
+    "prompt": "Nhi tưới cây như thế nào cho đúng cách?",
+    "answer": "Tưới nhẹ quanh gốc, không dội nước lên hoa",
+    "evidence": "tưới nhẹ quanh gốc chứ không dội nước lên hoa",
+    "hint": "Em nhớ chiếc bình nhỏ của Nhi nhé."
+   },
+   {
+    "prompt": "Bạn Trâm ghi điều gì vào sổ tay?",
+    "answer": "Ngày cây ra nụ mới",
+    "evidence": "bạn Trâm ghi vào sổ tay ngày cây ra nụ mới",
+    "hint": "Việc của Trâm khác với việc nhặt lá khô của Khánh."
+   },
+   {
+    "prompt": "Hoa mười giờ thường nở vào lúc nào?",
+    "answer": "Khi nắng đã lên cao",
+    "evidence": "hoa mười giờ thường nở khi nắng đã lên cao",
+    "hint": "Em đọc đoạn cuối, sau khi bông hoa đầu tiên nở."
+   }
+  ],
+  "distractors": [
+   "Bên cổng trường",
+   "Thứ bảy",
+   "Dội thật mạnh lên cánh hoa",
+   "Số lá khô rơi trên sân"
+  ]
+ },
+ {
+  "id": "2026-12-21-lop3-chu-meo-muop-va-chiec-hop-giay",
+  "date": "2026-12-21",
+  "grade": 3,
+  "title": "Chú mèo Mướp và chiếc hộp giấy",
+  "topic": "Yêu thương động vật",
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Chiều mưa, trên đường đi học về, Tuấn nghe tiếng mèo kêu yếu ớt dưới gốc cây bàng. Cậu cúi xuống thì thấy một chú mèo con lông vằn xám đang run rẩy, bộ lông ướt sũng. Tuấn cởi chiếc khăn quàng, nhẹ nhàng quấn quanh mèo rồi ôm về nhà.\n\nMẹ Tuấn lấy khăn khô lau cho mèo, rồi pha một chén sữa ấm đặt trước mặt nó. Chú mèo uống từng ngụm nhỏ, đôi mắt tròn xoe nhìn mọi người. Tuấn đặt tên cho nó là Mướp vì bộ lông có những vằn xám như quả mướp. Cậu lót vải mềm vào một chiếc hộp giấy để Mướp có chỗ ngủ ấm áp. Ba dặn Tuấn không kéo đuôi hay bế mèo khi nó đang ăn. Buổi tối, Mướp cuộn tròn trong hộp giấy, ngủ ngon lành bên cạnh bàn học của Tuấn.\n\nVài ngày sau, Mướp đã khỏe và chạy nhảy khắp sân. Mỗi sáng, nó ngồi trước cửa chờ Tuấn đi học về. Tuấn hiểu rằng yêu thương động vật không chỉ là vuốt ve, mà còn là chăm sóc nhẹ nhàng và tôn trọng thói quen của chúng.",
+  "pairs": [
+   {
+    "prompt": "Tuấn nghe tiếng mèo kêu ở đâu?",
+    "answer": "Dưới gốc cây bàng",
+    "evidence": "tiếng mèo kêu yếu ớt dưới gốc cây bàng",
+    "hint": "Em đọc câu đầu tiên của bài nhé."
+   },
+   {
+    "prompt": "Tuấn dùng thứ gì quấn quanh chú mèo?",
+    "answer": "Chiếc khăn quàng của mình",
+    "evidence": "Tuấn cởi chiếc khăn quàng, nhẹ nhàng quấn quanh mèo",
+    "hint": "Đó là đồ Tuấn đang đeo trên cổ."
+   },
+   {
+    "prompt": "Mẹ Tuấn pha gì cho chú mèo uống?",
+    "answer": "Một chén sữa ấm",
+    "evidence": "pha một chén sữa ấm đặt trước mặt nó",
+    "hint": "Em tìm việc mẹ làm sau khi lau khô cho mèo."
+   },
+   {
+    "prompt": "Vì sao Tuấn đặt tên cho mèo là Mướp?",
+    "answer": "Vì lông mèo vằn xám như quả mướp",
+    "evidence": "đặt tên cho nó là Mướp vì bộ lông có những vằn xám như quả mướp",
+    "hint": "Em chú ý màu lông của chú mèo."
+   },
+   {
+    "prompt": "Tuấn lót vải mềm vào đâu để mèo ngủ?",
+    "answer": "Một chiếc hộp giấy",
+    "evidence": "lót vải mềm vào một chiếc hộp giấy",
+    "hint": "Chỗ ngủ này ở cạnh bàn học của Tuấn."
+   },
+   {
+    "prompt": "Ba dặn Tuấn điều gì khi chăm sóc mèo?",
+    "answer": "Không kéo đuôi hay bế mèo khi nó đang ăn",
+    "evidence": "Ba dặn Tuấn không kéo đuôi hay bế mèo khi nó đang ăn",
+    "hint": "Em đọc câu bắt đầu bằng “Ba dặn”."
+   }
+  ],
+  "distractors": [
+   "Dưới gầm bàn học",
+   "Chiếc áo mưa màu vàng",
+   "Một bát cháo cá nóng",
+   "Chiếc giỏ tre ngoài sân"
+  ]
+ },
+ {
+  "id": "2026-12-21-lop5-nguoi-gac-den-o-cua-bien",
+  "date": "2026-12-21",
+  "grade": 5,
+  "title": "Người gác đèn ở cửa biển",
+  "topic": "Biển đảo và nghề nghiệp",
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Ở cửa biển quê Linh có một ngọn hải đăng cao sừng sững, thân sơn hai màu trắng và đỏ. Mỗi khi hoàng hôn buông xuống, ngọn đèn trên đỉnh tháp lại sáng lên, quét những vệt sáng dài trên mặt nước tối. Người giữ cho ngọn đèn ấy không bao giờ tắt là bác Tư, một người đàn ông đã ngoài năm mươi tuổi với mái tóc điểm bạc và đôi bàn tay chai sần vì gió biển.\n\nCông việc của bác bắt đầu trước khi trời tối. Bác leo từng bậc thang xoắn ốc lên đỉnh tháp, kiểm tra bóng đèn, lau sạch mặt kính và ghi lại hướng gió, độ cao của sóng vào cuốn sổ trực. Bác bảo Linh rằng chỉ một vết mờ trên kính cũng làm ánh sáng yếu đi, khiến tàu thuyền khó nhận ra đường vào cảng. Vào những đêm mưa bão, bác gần như thức trắng, lắng nghe tiếng sóng đập vào chân tháp và sẵn sàng báo cho trạm cứu hộ nếu thấy tín hiệu cầu cứu.\n\nMột lần, chiếc thuyền đánh cá của chú Sáu bị hỏng máy giữa lúc biển động. Nhờ nhìn thấy ánh đèn hải đăng nhấp nháy đều đặn, chú Sáu giữ được hướng và chèo thuyền vào vùng nước lặng gần bờ. Sáng hôm sau, chú mang một giỏ cá tươi đến cảm ơn bác Tư. Bác chỉ cười hiền: “Đèn sáng là để mọi người về nhà an toàn, có gì đâu mà cảm ơn.”\n\nLinh thường hỏi bác có buồn không khi phải ở một mình trên tháp cao. Bác nhìn ra biển xa, nơi những con tàu đang chậm rãi qua lại, rồi nói niềm vui của bác là mỗi sáng thấy mọi con thuyền đều cập bến bình yên. Từ đó, Linh hiểu rằng có những công việc thầm lặng nhưng vô cùng quan trọng, và người làm việc tận tụy cũng là một người hùng giữa đời thường.",
+  "pairs": [
+   {
+    "prompt": "Thân ngọn hải đăng được sơn hai màu nào?",
+    "answer": "Trắng và đỏ",
+    "evidence": "thân sơn hai màu trắng và đỏ",
+    "hint": "Em đọc câu đầu tiên của bài."
+   },
+   {
+    "prompt": "Trước khi trời tối, bác Tư kiểm tra và lau sạch những gì?",
+    "answer": "Bóng đèn và mặt kính",
+    "evidence": "kiểm tra bóng đèn, lau sạch mặt kính",
+    "hint": "Hai việc này bác làm khi lên đỉnh tháp."
+   },
+   {
+    "prompt": "Bác Tư ghi điều gì vào cuốn sổ trực?",
+    "answer": "Hướng gió và độ cao của sóng",
+    "evidence": "ghi lại hướng gió, độ cao của sóng vào cuốn sổ trực",
+    "hint": "Đó là hai thông tin về thời tiết và mặt biển."
+   },
+   {
+    "prompt": "Một vết mờ trên mặt kính gây ra điều gì?",
+    "answer": "Ánh sáng yếu đi, tàu thuyền khó nhận ra đường vào cảng",
+    "evidence": "một vết mờ trên kính cũng làm ánh sáng yếu đi, khiến tàu thuyền khó nhận ra đường vào cảng",
+    "hint": "Em tìm lời bác Tư giải thích cho Linh."
+   },
+   {
+    "prompt": "Trong đêm mưa bão, bác Tư sẵn sàng làm gì?",
+    "answer": "Báo cho trạm cứu hộ nếu thấy tín hiệu cầu cứu",
+    "evidence": "sẵn sàng báo cho trạm cứu hộ nếu thấy tín hiệu cầu cứu",
+    "hint": "Bác gần như thức trắng trong những đêm ấy."
+   },
+   {
+    "prompt": "Thuyền đánh cá của chú Sáu gặp sự cố gì?",
+    "answer": "Hỏng máy giữa lúc biển động",
+    "evidence": "chiếc thuyền đánh cá của chú Sáu bị hỏng máy giữa lúc biển động",
+    "hint": "Sự cố xảy ra ở đoạn thứ ba."
+   },
+   {
+    "prompt": "Nhờ ánh đèn hải đăng, chú Sáu làm được điều gì?",
+    "answer": "Giữ được hướng và chèo thuyền vào vùng nước lặng gần bờ",
+    "evidence": "chú Sáu giữ được hướng và chèo thuyền vào vùng nước lặng gần bờ",
+    "hint": "Ánh đèn nhấp nháy đều đặn giúp chú định hướng."
+   },
+   {
+    "prompt": "Niềm vui của bác Tư là gì?",
+    "answer": "Mỗi sáng thấy mọi con thuyền cập bến bình yên",
+    "evidence": "niềm vui của bác là mỗi sáng thấy mọi con thuyền đều cập bến bình yên",
+    "hint": "Em đọc đoạn cuối của bài."
+   }
+  ],
+  "distractors": [
+   "Xanh và vàng",
+   "Số cá trong giỏ của chú Sáu",
+   "Tắt đèn khi trời mưa bão",
+   "Thuyền bị thủng đáy gần đảo xa",
+   "Đón khách du lịch lên tháp mỗi ngày"
+  ]
  }
 ];
