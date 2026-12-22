@@ -1125,191 +1125,362 @@ window.MATCH_LESSONS=[
    "Thuyền bị thủng đáy gần đảo xa",
    "Đón khách du lịch lên tháp mỗi ngày"
   ]
+ },
+ {
+  "date": "2026-12-22",
+  "distractors": [
+   "Sáng chủ nhật",
+   "Rổ tím",
+   "Gấp góc trang để đánh dấu cho nhanh",
+   "Cuốn truyện rách nhiều trang cũng được"
+  ],
+  "grade": 3,
+  "id": "2026-12-22-lop3-ngay-hoi-doi-sach-o-lop-em",
+  "pairs": [
+   {
+    "answer": "Sáng thứ sáu",
+    "evidence": "Sáng thứ sáu, lớp 3/2 tổ chức ngày hội đổi sách",
+    "hint": "Em đọc câu đầu tiên của bài nhé.",
+    "prompt": "Lớp 3/2 tổ chức ngày hội đổi sách vào lúc nào?"
+   },
+   {
+    "answer": "Đã đọc xong, còn sạch và không rách trang",
+    "evidence": "một cuốn truyện đã đọc xong, còn sạch và không rách trang",
+    "hint": "Em tìm điều kiện của cuốn truyện ở đoạn một.",
+    "prompt": "Mỗi bạn mang theo cuốn truyện như thế nào?"
+   },
+   {
+    "answer": "Rổ vàng",
+    "evidence": "truyện cổ tích vào rổ vàng",
+    "hint": "Ba chiếc rổ có màu xanh, vàng và đỏ.",
+    "prompt": "Truyện cổ tích được xếp vào rổ màu nào?"
+   },
+   {
+    "answer": "Chúc bạn đọc vui và nhớ giữ sách cẩn thận",
+    "evidence": "Chúc bạn đọc vui và nhớ giữ sách cẩn thận",
+    "hint": "Em đọc lời chúc trong dấu ngoặc kép.",
+    "prompt": "An viết gì trên tấm thiệp kẹp vào trang đầu?"
+   },
+   {
+    "answer": "Muốn biết vì sao chim én bay về phương nam vào mùa đông",
+    "evidence": "vì muốn biết vì sao chim én bay về phương nam vào mùa đông",
+    "hint": "Em tìm tên bạn Bình ở đoạn hai.",
+    "prompt": "Vì sao Bình chọn cuốn sách khám phá về các loài chim?"
+   },
+   {
+    "answer": "Đọc ở nơi đủ sáng, không gấp góc trang để đánh dấu",
+    "evidence": "đọc sách ở nơi đủ sáng, không gấp góc trang để đánh dấu",
+    "hint": "Em đọc đoạn cuối của bài.",
+    "prompt": "Cô Hằng nhắc cả lớp điều gì khi đọc sách?"
+   }
+  ],
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Sáng thứ sáu, lớp 3/2 tổ chức ngày hội đổi sách ngay tại góc thư viện nhỏ cuối lớp. Mỗi bạn mang theo một cuốn truyện đã đọc xong, còn sạch và không rách trang. Cô Hằng đặt ba chiếc rổ màu xanh, vàng và đỏ trên bàn, rồi hướng dẫn các bạn xếp truyện tranh vào rổ xanh, truyện cổ tích vào rổ vàng, sách khám phá vào rổ đỏ.\n\nAn mang cuốn truyện về chú thỏ con. Bạn ấy viết một tấm thiệp nhỏ kẹp vào trang đầu: “Chúc bạn đọc vui và nhớ giữ sách cẩn thận.” Bình chọn cuốn sách khám phá về các loài chim vì muốn biết vì sao chim én bay về phương nam vào mùa đông. Khi đổi sách, hai bạn cùng kiểm tra bìa và số trang, rồi mới ghi tên vào sổ mượn của lớp.\n\nCuối buổi, cô Hằng nhắc cả lớp đọc sách ở nơi đủ sáng, không gấp góc trang để đánh dấu. An ôm cuốn sách mới, hứa sẽ kể lại điều hay nhất cho tổ mình nghe vào sáng thứ hai. Ngày hội đổi sách giúp lớp em có thêm nhiều cuốn sách để đọc mà không cần mua mới, lại còn học được cách chia sẻ và giữ gìn sách chung.",
+  "title": "Ngày hội đổi sách ở lớp em",
+  "topic": "Trường học và thói quen đọc sách"
+ },
+ {
+  "date": "2026-12-22",
+  "distractors": [
+   "Hơn mười năm",
+   "Thay ngay mặt số mới cho sáng bóng",
+   "Tra thật nhiều dầu vào trục quay",
+   "Một buổi chiều",
+   "Bán đồng hồ cũ để mua điện thoại mới"
+  ],
+  "grade": 5,
+  "id": "2026-12-22-lop5-nguoi-tho-sua-dong-ho-o-pho-cu",
+  "pairs": [
+   {
+    "answer": "Ở góc phố cũ gần chợ",
+    "evidence": "Ở góc phố cũ gần chợ, có một tiệm sửa đồng hồ nhỏ",
+    "hint": "Em đọc câu đầu tiên của bài.",
+    "prompt": "Tiệm sửa đồng hồ của ông Bảy nằm ở đâu?"
+   },
+   {
+    "answer": "Hơn bốn mươi năm",
+    "evidence": "người thợ đã gắn bó với nghề hơn bốn mươi năm",
+    "hint": "Em tìm thông tin giới thiệu chủ tiệm ở đoạn một.",
+    "prompt": "Ông Bảy đã gắn bó với nghề sửa đồng hồ bao lâu?"
+   },
+   {
+    "answer": "Chụp ảnh vị trí các bánh răng, xếp từng con ốc vào khay có đánh số",
+    "evidence": "ông chụp ảnh vị trí các bánh răng, rồi xếp từng con ốc vào khay có đánh số",
+    "hint": "Hai việc này giúp ông lắp lại máy đúng vị trí.",
+    "prompt": "Trước khi tháo máy, ông Bảy làm những việc gì?"
+   },
+   {
+    "answer": "Kính lúp và chổi lông mềm",
+    "evidence": "Ông dùng kính lúp soi từng chi tiết, lau sạch bụi bằng chổi lông mềm",
+    "hint": "Em đọc đoạn hai, sau việc xếp ốc vào khay.",
+    "prompt": "Ông Bảy dùng dụng cụ nào để soi chi tiết và lau bụi?"
+   },
+   {
+    "answer": "Đừng thay mặt số vì đó là kỉ vật muốn giữ nguyên",
+    "evidence": "đừng thay mặt số, vì đó là kỉ vật chị muốn giữ nguyên",
+    "hint": "Mặt số của chiếc đồng hồ đã ngả vàng.",
+    "prompt": "Chị Mai dặn ông Bảy điều gì về chiếc đồng hồ của cha?"
+   },
+   {
+    "answer": "Ba ngày",
+    "evidence": "mất ba ngày mới tìm được sợi dây cót vừa khớp",
+    "hint": "Sợi dây cót nằm trong hộp linh kiện cũ.",
+    "prompt": "Ông Bảy mất bao lâu để tìm được sợi dây cót vừa khớp?"
+   },
+   {
+    "answer": "Chơi game trên điện thoại",
+    "evidence": "ban đầu chỉ thích chơi game trên điện thoại",
+    "hint": "Em đọc đoạn cuối, khi Tuấn xuất hiện.",
+    "prompt": "Ban đầu, Tuấn chỉ thích làm gì?"
+   },
+   {
+    "answer": "Giữ lại những câu chuyện và tình cảm gắn với vật ấy",
+    "evidence": "còn là giữ lại những câu chuyện và tình cảm gắn với vật ấy",
+    "hint": "Em tìm lời ông dạy Tuấn ở đoạn cuối.",
+    "prompt": "Theo ông Bảy, sửa một vật cũ còn có ý nghĩa gì?"
+   }
+  ],
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Ở góc phố cũ gần chợ, có một tiệm sửa đồng hồ nhỏ chỉ rộng bằng hai chiếc chiếu. Chủ tiệm là ông Bảy, người thợ đã gắn bó với nghề hơn bốn mươi năm. Trên bức tường gỗ treo đủ loại đồng hồ: đồng hồ quả lắc kêu tích tắc chậm rãi, đồng hồ báo thức hình con gà, và cả những chiếc đồng hồ đeo tay mặt kính đã xước. Khách đến tiệm không chỉ để sửa máy mà còn thích nghe ông kể chuyện về từng chiếc đồng hồ.\n\nÔng Bảy làm việc rất cẩn thận. Trước khi tháo máy, ông chụp ảnh vị trí các bánh răng, rồi xếp từng con ốc vào khay có đánh số. Ông dùng kính lúp soi từng chi tiết, lau sạch bụi bằng chổi lông mềm và chỉ tra một giọt dầu rất nhỏ vào trục quay. Ông thường nói: “Đồng hồ cũng như con người, phải được nghỉ ngơi và chăm sóc đúng lúc thì mới chạy bền.” Những chiếc đồng hồ tưởng như bỏ đi, qua tay ông lại kêu tích tắc đều đặn.\n\nMột hôm, chị Mai mang đến chiếc đồng hồ đeo tay của người cha quá cố. Kim giây đã ngừng chạy từ nhiều năm, mặt số ngả vàng. Chị dặn ông nếu không sửa được cũng đừng thay mặt số, vì đó là kỉ vật chị muốn giữ nguyên. Ông Bảy gật đầu, mất ba ngày mới tìm được sợi dây cót vừa khớp trong hộp linh kiện cũ. Khi tiếng tích tắc vang lên trở lại, chị Mai rưng rưng cảm ơn và hứa sẽ mang đồng hồ đến bảo dưỡng mỗi năm một lần.\n\nTuấn, cháu nội của ông, ban đầu chỉ thích chơi game trên điện thoại. Thấy ông kiên nhẫn với từng con ốc nhỏ xíu, Tuấn bắt đầu ngồi cạnh học cách phân loại linh kiện. Ông dạy Tuấn rằng sửa một vật cũ không chỉ là làm cho nó chạy lại, mà còn là giữ lại những câu chuyện và tình cảm gắn với vật ấy. Từ đó, mỗi cuối tuần, hai ông cháu lại cùng nhau mở tiệm, đón những vị khách mang theo thời gian của riêng mình.",
+  "title": "Người thợ sửa đồng hồ ở phố cũ",
+  "topic": "Nghề nghiệp và giá trị của kỉ vật"
+ },
+ {
+  "date": "2026-12-22",
+  "distractors": [
+   "Hơn ba trăm hộ",
+   "Tưới phun thật mạnh mỗi giờ",
+   "Đổ rác nhà bếp xuống sân chung cư",
+   "Bán toàn bộ rau cho siêu thị",
+   "Trồng cây lớn để che kín mái nhà"
+  ],
+  "grade": 5,
+  "id": "2026-12-22-lop5-khu-vuon-tren-mai-nha",
+  "pairs": [
+   {
+    "answer": "Bồn nước và dây phơi quần áo",
+    "evidence": "nơi trước đây chỉ có bồn nước và dây phơi quần áo",
+    "hint": "Em đọc câu đầu tiên của bài.",
+    "prompt": "Trước đây, trên mái nhà chung cư An Bình chỉ có những gì?"
+   },
+   {
+    "answer": "Cô Dung, một cư dân thích trồng rau",
+    "evidence": "Ý tưởng bắt đầu từ cô Dung, một cư dân thích trồng rau",
+    "hint": "Em tìm tên người đề xuất ở đoạn một.",
+    "prompt": "Ai là người đề xuất ý tưởng làm vườn trên mái nhà?"
+   },
+   {
+    "answer": "Có rau sạch và giúp tòa nhà mát hơn vào mùa hè",
+    "evidence": "trồng rau sạch cho các hộ gia đình, đồng thời giúp tòa nhà mát hơn vào mùa hè",
+    "hint": "Em đọc lời đề xuất của cô Dung.",
+    "prompt": "Khu vườn trên mái nhà mang lại hai lợi ích nào cho tòa nhà?"
+   },
+   {
+    "answer": "Hơn ba mươi hộ",
+    "evidence": "hơn ba mươi hộ đã đăng kí tham gia",
+    "hint": "Con số này xuất hiện sau cuộc họp cư dân.",
+    "prompt": "Có bao nhiêu hộ đăng kí tham gia làm vườn?"
+   },
+   {
+    "answer": "Hệ thống tưới nhỏ giọt",
+    "evidence": "lắp hệ thống tưới nhỏ giọt để tiết kiệm nước",
+    "hint": "Em đọc đoạn hai về cách làm vườn trên mái.",
+    "prompt": "Hệ thống tưới nào được lắp để tiết kiệm nước?"
+   },
+   {
+    "answer": "Ủ thành phân hữu cơ trong thùng kín",
+    "evidence": "được ủ thành phân hữu cơ trong thùng kín",
+    "hint": "Vỏ rau và bã cà phê là ví dụ trong bài.",
+    "prompt": "Rác nhà bếp được xử lí như thế nào?"
+   },
+   {
+    "answer": "Mang tặng bếp ăn từ thiện ở phường",
+    "evidence": "phần còn lại mang tặng bếp ăn từ thiện ở phường",
+    "hint": "Em đọc đoạn ba, sau lần thu hoạch đầu tiên.",
+    "prompt": "Phần rau còn lại sau khi chia cho các hộ được làm gì?"
+   },
+   {
+    "answer": "Gần gũi nhau hơn",
+    "evidence": "khu vườn không chỉ cho rau sạch mà còn giúp hàng xóm gần gũi nhau hơn",
+    "hint": "Em đọc câu đầu tiên của đoạn cuối.",
+    "prompt": "Ngoài rau sạch, khu vườn còn giúp hàng xóm điều gì?"
+   }
+  ],
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Trên mái nhà của chung cư An Bình, nơi trước đây chỉ có bồn nước và dây phơi quần áo, nay đã thành một khu vườn xanh mướt. Ý tưởng bắt đầu từ cô Dung, một cư dân thích trồng rau. Cô đề xuất với ban quản lí tận dụng khoảng mái trống để trồng rau sạch cho các hộ gia đình, đồng thời giúp tòa nhà mát hơn vào mùa hè. Sau cuộc họp cư dân, hơn ba mươi hộ đã đăng kí tham gia.\n\nViệc làm vườn trên mái nhà không hề đơn giản. Các hộ phải lót lớp chống thấm, đặt chậu nhẹ bằng nhựa tái chế và lắp hệ thống tưới nhỏ giọt để tiết kiệm nước. Chú Hòa, kĩ thuật viên của tòa nhà, kiểm tra sức chịu của mái và quy định mỗi mét vuông không đặt quá nặng. Rác nhà bếp như vỏ rau, bã cà phê được ủ thành phân hữu cơ trong thùng kín, không gây mùi cho các căn hộ phía dưới.\n\nMỗi cuối tuần, trẻ em trong chung cư lên vườn phụ người lớn nhổ cỏ, bắt sâu bằng tay và ghi lại chiều cao của cây vào bảng theo dõi. Bé Na, học sinh lớp 5, rất tự hào khi luống rau cải do nhóm của bé chăm sóc cho thu hoạch đầu tiên. Rau được chia đều cho các hộ tham gia, phần còn lại mang tặng bếp ăn từ thiện ở phường. Từ ngày có khu vườn, mái nhà bớt nóng, chim sẻ cũng bay về đậu trên giàn đậu rồng.\n\nCô Dung nói khu vườn không chỉ cho rau sạch mà còn giúp hàng xóm gần gũi nhau hơn. Những người trước đây ít gặp nhau nay cùng bàn chuyện sâu bệnh, chia nhau hạt giống và nhắc nhau tiết kiệm nước. Khu vườn nhỏ trên cao ấy chứng minh rằng, ngay giữa thành phố đông đúc, con người vẫn có thể tạo ra một khoảng xanh nếu biết hợp tác và chăm sóc thiên nhiên mỗi ngày.",
+  "title": "Khu vườn trên mái nhà",
+  "topic": "Môi trường đô thị và hợp tác cộng đồng"
+ },
+ {
+  "date": "2026-12-23",
+  "distractors": [
+   "Sáng thứ hai",
+   "Xe số 21",
+   "Trên chiếc ghế trống bên cạnh",
+   "Khi xe còn đang chạy chậm"
+  ],
+  "grade": 3,
+  "id": "2026-12-23-lop3-chuyen-xe-buyt-den-nha-di-ut",
+  "pairs": [
+   {
+    "answer": "Sáng chủ nhật",
+    "evidence": "Sáng chủ nhật, Khôi được mẹ cho tự đi xe buýt",
+    "hint": "Em đọc câu đầu tiên của bài nhé.",
+    "prompt": "Khôi tự đi xe buýt đến nhà dì Út vào lúc nào?"
+   },
+   {
+    "answer": "Xe số 12",
+    "evidence": "chỉ lên xe số 12",
+    "hint": "Em tìm lời dặn của mẹ ở đoạn một.",
+    "prompt": "Mẹ dặn Khôi chỉ lên xe buýt số mấy?"
+   },
+   {
+    "answer": "Dưới chân để không chắn lối đi",
+    "evidence": "đặt ba lô dưới chân để không chắn lối đi",
+    "hint": "Em đọc đoạn hai, sau khi Khôi cài dây an toàn.",
+    "prompt": "Khôi đặt ba lô ở đâu khi ngồi trên xe?"
+   },
+   {
+    "answer": "Hàng cây ven đường và tiệm bánh mì",
+    "evidence": "bạn thấy hàng cây ven đường và tiệm bánh mì thơm nức mùi bơ",
+    "hint": "Em tìm câu có chữ “cửa kính” nhé.",
+    "prompt": "Qua cửa kính xe buýt, Khôi nhìn thấy những gì?"
+   },
+   {
+    "answer": "Đứng dậy nhường ghế, dìu cụ ngồi xuống",
+    "evidence": "Khôi đứng dậy nhường ghế, dìu cụ ngồi xuống",
+    "hint": "Em đọc đoạn ba, ở trạm gần chợ.",
+    "prompt": "Khôi đã làm gì khi cụ già bước lên xe?"
+   },
+   {
+    "answer": "Khi xe đã dừng hẳn",
+    "evidence": "chờ xe dừng hẳn mới bước xuống",
+    "hint": "Em đọc câu gần cuối bài nhé.",
+    "prompt": "Khôi bước xuống xe vào lúc nào?"
+   }
+  ],
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Sáng chủ nhật, Khôi được mẹ cho tự đi xe buýt đến nhà dì Út ở cuối phố. Trước khi đi, mẹ dặn Khôi đứng chờ ở trạm có mái che màu xanh, chỉ lên xe số 12 và nhớ giữ chặt thẻ xe trong túi áo. Khôi gật đầu, đeo ba lô lên vai rồi đi bộ ra đầu ngõ.\n\nXe buýt dừng lại, cửa mở ra. Khôi bước lên, chào bác tài xế rồi đưa thẻ cho cô soát vé. Cô mỉm cười chỉ chỗ trống gần cửa sổ. Khôi ngồi xuống, cài dây an toàn và đặt ba lô dưới chân để không chắn lối đi. Qua cửa kính, bạn thấy hàng cây ven đường và tiệm bánh mì thơm nức mùi bơ.\n\nĐến trạm gần chợ, một cụ già chống gậy bước lên xe. Khôi đứng dậy nhường ghế, dìu cụ ngồi xuống rồi mới nắm thanh vịn đứng bên cạnh. Cụ xoa đầu Khôi và nói lời cảm ơn. Khi loa báo sắp đến trạm cuối phố, Khôi bấm chuông, chờ xe dừng hẳn mới bước xuống. Dì Út đang vẫy tay ở cổng. Khôi chạy lại khoe: “Con tự đi xe buýt được rồi dì ơi!”",
+  "title": "Chuyến xe buýt đến nhà dì Út",
+  "topic": "Tự lập và an toàn giao thông"
+ },
+ {
+  "date": "2026-12-23",
+  "distractors": [
+   "Chạy thật nhanh quanh luống hoa",
+   "Bắt ong bỏ vào hộp để xem cho gần",
+   "Ong đốt bất cứ ai đứng gần hoa",
+   "Hái hết hoa cúc mang về lớp"
+  ],
+  "grade": 3,
+  "id": "2026-12-23-lop3-dan-ong-trong-vuon-hoa-cua-truong",
+  "pairs": [
+   {
+    "answer": "Đi nhẹ, nói khẽ và không thò tay bắt ong",
+    "evidence": "Cô dặn cả lớp đi nhẹ, nói khẽ và không thò tay bắt ong",
+    "hint": "Em đọc đoạn một nhé.",
+    "prompt": "Cô Lan dặn cả lớp điều gì khi ra vườn hoa?"
+   },
+   {
+    "answer": "Phấn hoa",
+    "evidence": "chân dính đầy phấn hoa",
+    "hint": "Em tìm hình ảnh đàn ong trên luống hoa cúc vàng.",
+    "prompt": "Chân của những chú ong dính đầy thứ gì?"
+   },
+   {
+    "answer": "Đứng ở xa, chụp bằng máy ảnh của lớp",
+    "evidence": "Minh đứng ở xa, giơ máy ảnh của lớp chụp lại cảnh ong đậu trên bông hoa",
+    "hint": "Em đọc câu cuối đoạn một nhé.",
+    "prompt": "Minh làm gì để ghi lại cảnh ong đậu trên hoa?"
+   },
+   {
+    "answer": "Mang phấn hoa sang bông khác để cây kết trái, cho hạt giống mới",
+    "evidence": "mang phấn hoa từ bông này sang bông khác. Nhờ vậy, cây kết trái và cho hạt giống mới",
+    "hint": "Em đọc lời giải thích của cô Lan ở đoạn hai.",
+    "prompt": "Ong giúp cây cối như thế nào?"
+   },
+   {
+    "answer": "Khi bị đe dọa",
+    "evidence": "ong chỉ đốt khi bị đe dọa",
+    "hint": "Em tìm câu trả lời cho câu hỏi của Ngọc.",
+    "prompt": "Khi nào ong mới đốt người?"
+   },
+   {
+    "answer": "Hãy để ong yên, hoa sẽ nở đẹp hơn",
+    "evidence": "“Hãy để ong yên, hoa sẽ nở đẹp hơn.”",
+    "hint": "Em đọc phần trong dấu ngoặc kép ở đoạn cuối.",
+    "prompt": "Tấm bảng tổ của Minh treo cạnh luống hoa viết gì?"
+   }
+  ],
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Sau giờ ra chơi, lớp 3/1 theo cô Lan ra vườn hoa sau trường để quan sát côn trùng. Cô dặn cả lớp đi nhẹ, nói khẽ và không thò tay bắt ong. Trên luống hoa cúc vàng, từng chú ong nhỏ bay vòng quanh, chân dính đầy phấn hoa. Minh đứng ở xa, giơ máy ảnh của lớp chụp lại cảnh ong đậu trên bông hoa.\n\nCô Lan giải thích ong hút mật hoa để làm thức ăn, đồng thời mang phấn hoa từ bông này sang bông khác. Nhờ vậy, cây kết trái và cho hạt giống mới. Ngọc hỏi vì sao ong không đốt người. Cô cười, bảo ong chỉ đốt khi bị đe dọa, nên mình cứ ngắm từ xa và không xua tay mạnh.\n\nCuối buổi, tổ của Minh treo một tấm bảng nhỏ cạnh luống hoa: “Hãy để ong yên, hoa sẽ nở đẹp hơn.” Cả lớp còn đặt một đĩa nước cạn có mấy viên sỏi để ong đậu uống nước. Trên đường về lớp, Ngọc nói bạn sẽ kể cho mẹ nghe rằng chú ong bé xíu cũng giúp cả khu vườn sinh sôi.",
+  "title": "Đàn ong trong vườn hoa của trường",
+  "topic": "Thiên nhiên và khám phá"
+ },
+ {
+  "date": "2026-12-23",
+  "distractors": [
+   "Sáu giờ sáng, khi mặt trời đã lên cao",
+   "Một máy ảnh và một đèn flash thật sáng",
+   "Hai bạn đoạt giải cuộc thi bơi của trường",
+   "Hơn hai mươi con chim di cư đang kiếm ăn",
+   "Thả đoạn lưới xuống lạch để cá có chỗ trú"
+  ],
+  "grade": 5,
+  "id": "2026-12-23-lop5-doi-khao-sat-chim-o-rung-ngap-man",
+  "pairs": [
+   {
+    "answer": "Bốn giờ rưỡi sáng, khi mặt trời chưa ló dạng",
+    "evidence": "Bốn giờ rưỡi sáng, khi mặt trời chưa ló dạng, đội khảo sát chim",
+    "hint": "Em đọc câu đầu tiên của bài.",
+    "prompt": "Đội khảo sát chim bắt đầu chèo thuyền vào lạch lúc nào?"
+   },
+   {
+    "answer": "Một ống nhòm và một cuốn sổ chống nước",
+    "evidence": "phát cho mỗi thành viên một ống nhòm và một cuốn sổ chống nước",
+    "hint": "Em tìm tên chị Hạnh ở đoạn một.",
+    "prompt": "Chị Hạnh phát cho mỗi thành viên những dụng cụ gì?"
+   },
+   {
+    "answer": "Hai bạn đoạt giải cuộc thi vẽ tranh bảo vệ môi trường",
+    "evidence": "sau khi đoạt giải cuộc thi vẽ tranh bảo vệ môi trường",
+    "hint": "Em đọc câu cuối đoạn một nhé.",
+    "prompt": "Vì sao An và Bảo được tham gia chuyến khảo sát?"
+   },
+   {
+    "answer": "Ánh sáng mạnh làm chim hoảng sợ bỏ tổ",
+    "evidence": "không dùng đèn flash khi chụp ảnh vì ánh sáng mạnh làm chim hoảng sợ bỏ tổ",
+    "hint": "Em đọc lời dặn của chị Hạnh ở đoạn hai.",
+    "prompt": "Vì sao cả đội không được dùng đèn flash khi chụp ảnh?"
+   },
+   {
+    "answer": "Mực nước và độ mặn của lạch",
+    "evidence": "Bảo dùng máy đo ghi lại mực nước và độ mặn của lạch",
+    "hint": "Em phân biệt việc của An và việc của Bảo nhé.",
+    "prompt": "Bảo dùng máy đo để ghi lại những số liệu nào?"
+   },
+   {
+    "answer": "Cò thìa với chiếc mỏ dẹt như cái thìa",
+    "evidence": "loài cò thìa quý hiếm với chiếc mỏ dẹt như cái thìa",
+    "hint": "Em đọc câu cuối đoạn hai.",
+    "prompt": "Loài chim quý hiếm cả đội gặp ở bãi bùn có đặc điểm gì?"
+   },
+   {
+    "answer": "Lưới đánh cá bỏ quên, là mối nguy lớn đối với chim và cá",
+    "evidence": "lưới bỏ quên, gọi là lưới ma, là mối nguy lớn đối với chim và cá",
+    "hint": "Em đọc đoạn ba, sau khi đội gỡ lưới cho chim bói cá.",
+    "prompt": "“Lưới ma” trong bài là gì và gây nguy hiểm cho những loài nào?"
+   },
+   {
+    "answer": "Gửi ban quản lí khu bảo tồn để lên kế hoạch bảo vệ bãi kiếm ăn của chim di cư",
+    "evidence": "số liệu sẽ được gửi cho ban quản lí khu bảo tồn để lên kế hoạch bảo vệ bãi kiếm ăn của chim di cư",
+    "hint": "Em đọc đoạn cuối của bài.",
+    "prompt": "Số liệu khảo sát được gửi cho ai và để làm gì?"
+   }
+  ],
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Bốn giờ rưỡi sáng, khi mặt trời chưa ló dạng, đội khảo sát chim của khu bảo tồn rừng ngập mặn đã chèo thuyền vào lạch nhỏ. Chị Hạnh, cán bộ nghiên cứu, phát cho mỗi thành viên một ống nhòm và một cuốn sổ chống nước. Đội gồm sáu người, trong đó có hai học sinh lớp 5 là An và Bảo được tham gia chuyến đi học tập đặc biệt này sau khi đoạt giải cuộc thi vẽ tranh bảo vệ môi trường.\n\nChị Hạnh dặn cả đội giữ im lặng, không dùng đèn flash khi chụp ảnh vì ánh sáng mạnh làm chim hoảng sợ bỏ tổ. Thuyền trôi chậm qua những gốc đước chằng chịt. An ghi vào sổ số lượng cò trắng đậu trên ngọn cây, còn Bảo dùng máy đo ghi lại mực nước và độ mặn của lạch. Đến bãi bùn trống, cả đội đếm được hơn hai trăm con chim di cư đang kiếm ăn, trong đó có loài cò thìa quý hiếm với chiếc mỏ dẹt như cái thìa.\n\nGiữa buổi, đội phát hiện một đoạn lưới đánh cá bỏ quên mắc trên rễ đước, làm một con chim bói cá bị vướng cánh. Chị Hạnh và chú Tư, người lái thuyền, nhẹ nhàng gỡ lưới, kiểm tra cánh chim rồi thả nó bay về phía rừng. Chị giải thích lưới bỏ quên, gọi là lưới ma, là mối nguy lớn đối với chim và cá trong rừng ngập mặn. Cả đội thu gom đoạn lưới mang về bờ để tiêu hủy đúng cách.\n\nCuối chuyến đi, chị Hạnh tổng kết số liệu sẽ được gửi cho ban quản lí khu bảo tồn để lên kế hoạch bảo vệ bãi kiếm ăn của chim di cư. An nói bạn hiểu rằng đếm chim không chỉ là ghi những con số, mà là cách con người lắng nghe xem khu rừng đang khỏe hay đang yếu. Trên đường về, nắng sớm chiếu qua tán đước, đàn cò trắng bay lên thành một dải lụa dài trên mặt nước.",
+  "title": "Đội khảo sát chim ở rừng ngập mặn",
+  "topic": "Môi trường và khoa học"
  }
-,
-{
- "date": "2026-12-22",
- "distractors": [
-  "Sáng chủ nhật",
-  "Rổ tím",
-  "Gấp góc trang để đánh dấu cho nhanh",
-  "Cuốn truyện rách nhiều trang cũng được"
- ],
- "grade": 3,
- "id": "2026-12-22-lop3-ngay-hoi-doi-sach-o-lop-em",
- "pairs": [
-  {
-   "answer": "Sáng thứ sáu",
-   "evidence": "Sáng thứ sáu, lớp 3/2 tổ chức ngày hội đổi sách",
-   "hint": "Em đọc câu đầu tiên của bài nhé.",
-   "prompt": "Lớp 3/2 tổ chức ngày hội đổi sách vào lúc nào?"
-  },
-  {
-   "answer": "Đã đọc xong, còn sạch và không rách trang",
-   "evidence": "một cuốn truyện đã đọc xong, còn sạch và không rách trang",
-   "hint": "Em tìm điều kiện của cuốn truyện ở đoạn một.",
-   "prompt": "Mỗi bạn mang theo cuốn truyện như thế nào?"
-  },
-  {
-   "answer": "Rổ vàng",
-   "evidence": "truyện cổ tích vào rổ vàng",
-   "hint": "Ba chiếc rổ có màu xanh, vàng và đỏ.",
-   "prompt": "Truyện cổ tích được xếp vào rổ màu nào?"
-  },
-  {
-   "answer": "Chúc bạn đọc vui và nhớ giữ sách cẩn thận",
-   "evidence": "Chúc bạn đọc vui và nhớ giữ sách cẩn thận",
-   "hint": "Em đọc lời chúc trong dấu ngoặc kép.",
-   "prompt": "An viết gì trên tấm thiệp kẹp vào trang đầu?"
-  },
-  {
-   "answer": "Muốn biết vì sao chim én bay về phương nam vào mùa đông",
-   "evidence": "vì muốn biết vì sao chim én bay về phương nam vào mùa đông",
-   "hint": "Em tìm tên bạn Bình ở đoạn hai.",
-   "prompt": "Vì sao Bình chọn cuốn sách khám phá về các loài chim?"
-  },
-  {
-   "answer": "Đọc ở nơi đủ sáng, không gấp góc trang để đánh dấu",
-   "evidence": "đọc sách ở nơi đủ sáng, không gấp góc trang để đánh dấu",
-   "hint": "Em đọc đoạn cuối của bài.",
-   "prompt": "Cô Hằng nhắc cả lớp điều gì khi đọc sách?"
-  }
- ],
- "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
- "text": "Sáng thứ sáu, lớp 3/2 tổ chức ngày hội đổi sách ngay tại góc thư viện nhỏ cuối lớp. Mỗi bạn mang theo một cuốn truyện đã đọc xong, còn sạch và không rách trang. Cô Hằng đặt ba chiếc rổ màu xanh, vàng và đỏ trên bàn, rồi hướng dẫn các bạn xếp truyện tranh vào rổ xanh, truyện cổ tích vào rổ vàng, sách khám phá vào rổ đỏ.\n\nAn mang cuốn truyện về chú thỏ con. Bạn ấy viết một tấm thiệp nhỏ kẹp vào trang đầu: “Chúc bạn đọc vui và nhớ giữ sách cẩn thận.” Bình chọn cuốn sách khám phá về các loài chim vì muốn biết vì sao chim én bay về phương nam vào mùa đông. Khi đổi sách, hai bạn cùng kiểm tra bìa và số trang, rồi mới ghi tên vào sổ mượn của lớp.\n\nCuối buổi, cô Hằng nhắc cả lớp đọc sách ở nơi đủ sáng, không gấp góc trang để đánh dấu. An ôm cuốn sách mới, hứa sẽ kể lại điều hay nhất cho tổ mình nghe vào sáng thứ hai. Ngày hội đổi sách giúp lớp em có thêm nhiều cuốn sách để đọc mà không cần mua mới, lại còn học được cách chia sẻ và giữ gìn sách chung.",
- "title": "Ngày hội đổi sách ở lớp em",
- "topic": "Trường học và thói quen đọc sách"
-},
-{
- "date": "2026-12-22",
- "distractors": [
-  "Hơn mười năm",
-  "Thay ngay mặt số mới cho sáng bóng",
-  "Tra thật nhiều dầu vào trục quay",
-  "Một buổi chiều",
-  "Bán đồng hồ cũ để mua điện thoại mới"
- ],
- "grade": 5,
- "id": "2026-12-22-lop5-nguoi-tho-sua-dong-ho-o-pho-cu",
- "pairs": [
-  {
-   "answer": "Ở góc phố cũ gần chợ",
-   "evidence": "Ở góc phố cũ gần chợ, có một tiệm sửa đồng hồ nhỏ",
-   "hint": "Em đọc câu đầu tiên của bài.",
-   "prompt": "Tiệm sửa đồng hồ của ông Bảy nằm ở đâu?"
-  },
-  {
-   "answer": "Hơn bốn mươi năm",
-   "evidence": "người thợ đã gắn bó với nghề hơn bốn mươi năm",
-   "hint": "Em tìm thông tin giới thiệu chủ tiệm ở đoạn một.",
-   "prompt": "Ông Bảy đã gắn bó với nghề sửa đồng hồ bao lâu?"
-  },
-  {
-   "answer": "Chụp ảnh vị trí các bánh răng, xếp từng con ốc vào khay có đánh số",
-   "evidence": "ông chụp ảnh vị trí các bánh răng, rồi xếp từng con ốc vào khay có đánh số",
-   "hint": "Hai việc này giúp ông lắp lại máy đúng vị trí.",
-   "prompt": "Trước khi tháo máy, ông Bảy làm những việc gì?"
-  },
-  {
-   "answer": "Kính lúp và chổi lông mềm",
-   "evidence": "Ông dùng kính lúp soi từng chi tiết, lau sạch bụi bằng chổi lông mềm",
-   "hint": "Em đọc đoạn hai, sau việc xếp ốc vào khay.",
-   "prompt": "Ông Bảy dùng dụng cụ nào để soi chi tiết và lau bụi?"
-  },
-  {
-   "answer": "Đừng thay mặt số vì đó là kỉ vật muốn giữ nguyên",
-   "evidence": "đừng thay mặt số, vì đó là kỉ vật chị muốn giữ nguyên",
-   "hint": "Mặt số của chiếc đồng hồ đã ngả vàng.",
-   "prompt": "Chị Mai dặn ông Bảy điều gì về chiếc đồng hồ của cha?"
-  },
-  {
-   "answer": "Ba ngày",
-   "evidence": "mất ba ngày mới tìm được sợi dây cót vừa khớp",
-   "hint": "Sợi dây cót nằm trong hộp linh kiện cũ.",
-   "prompt": "Ông Bảy mất bao lâu để tìm được sợi dây cót vừa khớp?"
-  },
-  {
-   "answer": "Chơi game trên điện thoại",
-   "evidence": "ban đầu chỉ thích chơi game trên điện thoại",
-   "hint": "Em đọc đoạn cuối, khi Tuấn xuất hiện.",
-   "prompt": "Ban đầu, Tuấn chỉ thích làm gì?"
-  },
-  {
-   "answer": "Giữ lại những câu chuyện và tình cảm gắn với vật ấy",
-   "evidence": "còn là giữ lại những câu chuyện và tình cảm gắn với vật ấy",
-   "hint": "Em tìm lời ông dạy Tuấn ở đoạn cuối.",
-   "prompt": "Theo ông Bảy, sửa một vật cũ còn có ý nghĩa gì?"
-  }
- ],
- "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
- "text": "Ở góc phố cũ gần chợ, có một tiệm sửa đồng hồ nhỏ chỉ rộng bằng hai chiếc chiếu. Chủ tiệm là ông Bảy, người thợ đã gắn bó với nghề hơn bốn mươi năm. Trên bức tường gỗ treo đủ loại đồng hồ: đồng hồ quả lắc kêu tích tắc chậm rãi, đồng hồ báo thức hình con gà, và cả những chiếc đồng hồ đeo tay mặt kính đã xước. Khách đến tiệm không chỉ để sửa máy mà còn thích nghe ông kể chuyện về từng chiếc đồng hồ.\n\nÔng Bảy làm việc rất cẩn thận. Trước khi tháo máy, ông chụp ảnh vị trí các bánh răng, rồi xếp từng con ốc vào khay có đánh số. Ông dùng kính lúp soi từng chi tiết, lau sạch bụi bằng chổi lông mềm và chỉ tra một giọt dầu rất nhỏ vào trục quay. Ông thường nói: “Đồng hồ cũng như con người, phải được nghỉ ngơi và chăm sóc đúng lúc thì mới chạy bền.” Những chiếc đồng hồ tưởng như bỏ đi, qua tay ông lại kêu tích tắc đều đặn.\n\nMột hôm, chị Mai mang đến chiếc đồng hồ đeo tay của người cha quá cố. Kim giây đã ngừng chạy từ nhiều năm, mặt số ngả vàng. Chị dặn ông nếu không sửa được cũng đừng thay mặt số, vì đó là kỉ vật chị muốn giữ nguyên. Ông Bảy gật đầu, mất ba ngày mới tìm được sợi dây cót vừa khớp trong hộp linh kiện cũ. Khi tiếng tích tắc vang lên trở lại, chị Mai rưng rưng cảm ơn và hứa sẽ mang đồng hồ đến bảo dưỡng mỗi năm một lần.\n\nTuấn, cháu nội của ông, ban đầu chỉ thích chơi game trên điện thoại. Thấy ông kiên nhẫn với từng con ốc nhỏ xíu, Tuấn bắt đầu ngồi cạnh học cách phân loại linh kiện. Ông dạy Tuấn rằng sửa một vật cũ không chỉ là làm cho nó chạy lại, mà còn là giữ lại những câu chuyện và tình cảm gắn với vật ấy. Từ đó, mỗi cuối tuần, hai ông cháu lại cùng nhau mở tiệm, đón những vị khách mang theo thời gian của riêng mình.",
- "title": "Người thợ sửa đồng hồ ở phố cũ",
- "topic": "Nghề nghiệp và giá trị của kỉ vật"
-},
-{
- "date": "2026-12-22",
- "distractors": [
-  "Hơn ba trăm hộ",
-  "Tưới phun thật mạnh mỗi giờ",
-  "Đổ rác nhà bếp xuống sân chung cư",
-  "Bán toàn bộ rau cho siêu thị",
-  "Trồng cây lớn để che kín mái nhà"
- ],
- "grade": 5,
- "id": "2026-12-22-lop5-khu-vuon-tren-mai-nha",
- "pairs": [
-  {
-   "answer": "Bồn nước và dây phơi quần áo",
-   "evidence": "nơi trước đây chỉ có bồn nước và dây phơi quần áo",
-   "hint": "Em đọc câu đầu tiên của bài.",
-   "prompt": "Trước đây, trên mái nhà chung cư An Bình chỉ có những gì?"
-  },
-  {
-   "answer": "Cô Dung, một cư dân thích trồng rau",
-   "evidence": "Ý tưởng bắt đầu từ cô Dung, một cư dân thích trồng rau",
-   "hint": "Em tìm tên người đề xuất ở đoạn một.",
-   "prompt": "Ai là người đề xuất ý tưởng làm vườn trên mái nhà?"
-  },
-  {
-   "answer": "Có rau sạch và giúp tòa nhà mát hơn vào mùa hè",
-   "evidence": "trồng rau sạch cho các hộ gia đình, đồng thời giúp tòa nhà mát hơn vào mùa hè",
-   "hint": "Em đọc lời đề xuất của cô Dung.",
-   "prompt": "Khu vườn trên mái nhà mang lại hai lợi ích nào cho tòa nhà?"
-  },
-  {
-   "answer": "Hơn ba mươi hộ",
-   "evidence": "hơn ba mươi hộ đã đăng kí tham gia",
-   "hint": "Con số này xuất hiện sau cuộc họp cư dân.",
-   "prompt": "Có bao nhiêu hộ đăng kí tham gia làm vườn?"
-  },
-  {
-   "answer": "Hệ thống tưới nhỏ giọt",
-   "evidence": "lắp hệ thống tưới nhỏ giọt để tiết kiệm nước",
-   "hint": "Em đọc đoạn hai về cách làm vườn trên mái.",
-   "prompt": "Hệ thống tưới nào được lắp để tiết kiệm nước?"
-  },
-  {
-   "answer": "Ủ thành phân hữu cơ trong thùng kín",
-   "evidence": "được ủ thành phân hữu cơ trong thùng kín",
-   "hint": "Vỏ rau và bã cà phê là ví dụ trong bài.",
-   "prompt": "Rác nhà bếp được xử lí như thế nào?"
-  },
-  {
-   "answer": "Mang tặng bếp ăn từ thiện ở phường",
-   "evidence": "phần còn lại mang tặng bếp ăn từ thiện ở phường",
-   "hint": "Em đọc đoạn ba, sau lần thu hoạch đầu tiên.",
-   "prompt": "Phần rau còn lại sau khi chia cho các hộ được làm gì?"
-  },
-  {
-   "answer": "Gần gũi nhau hơn",
-   "evidence": "khu vườn không chỉ cho rau sạch mà còn giúp hàng xóm gần gũi nhau hơn",
-   "hint": "Em đọc câu đầu tiên của đoạn cuối.",
-   "prompt": "Ngoài rau sạch, khu vườn còn giúp hàng xóm điều gì?"
-  }
- ],
- "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
- "text": "Trên mái nhà của chung cư An Bình, nơi trước đây chỉ có bồn nước và dây phơi quần áo, nay đã thành một khu vườn xanh mướt. Ý tưởng bắt đầu từ cô Dung, một cư dân thích trồng rau. Cô đề xuất với ban quản lí tận dụng khoảng mái trống để trồng rau sạch cho các hộ gia đình, đồng thời giúp tòa nhà mát hơn vào mùa hè. Sau cuộc họp cư dân, hơn ba mươi hộ đã đăng kí tham gia.\n\nViệc làm vườn trên mái nhà không hề đơn giản. Các hộ phải lót lớp chống thấm, đặt chậu nhẹ bằng nhựa tái chế và lắp hệ thống tưới nhỏ giọt để tiết kiệm nước. Chú Hòa, kĩ thuật viên của tòa nhà, kiểm tra sức chịu của mái và quy định mỗi mét vuông không đặt quá nặng. Rác nhà bếp như vỏ rau, bã cà phê được ủ thành phân hữu cơ trong thùng kín, không gây mùi cho các căn hộ phía dưới.\n\nMỗi cuối tuần, trẻ em trong chung cư lên vườn phụ người lớn nhổ cỏ, bắt sâu bằng tay và ghi lại chiều cao của cây vào bảng theo dõi. Bé Na, học sinh lớp 5, rất tự hào khi luống rau cải do nhóm của bé chăm sóc cho thu hoạch đầu tiên. Rau được chia đều cho các hộ tham gia, phần còn lại mang tặng bếp ăn từ thiện ở phường. Từ ngày có khu vườn, mái nhà bớt nóng, chim sẻ cũng bay về đậu trên giàn đậu rồng.\n\nCô Dung nói khu vườn không chỉ cho rau sạch mà còn giúp hàng xóm gần gũi nhau hơn. Những người trước đây ít gặp nhau nay cùng bàn chuyện sâu bệnh, chia nhau hạt giống và nhắc nhau tiết kiệm nước. Khu vườn nhỏ trên cao ấy chứng minh rằng, ngay giữa thành phố đông đúc, con người vẫn có thể tạo ra một khoảng xanh nếu biết hợp tác và chăm sóc thiên nhiên mỗi ngày.",
- "title": "Khu vườn trên mái nhà",
- "topic": "Môi trường đô thị và hợp tác cộng đồng"
-}
 ];
