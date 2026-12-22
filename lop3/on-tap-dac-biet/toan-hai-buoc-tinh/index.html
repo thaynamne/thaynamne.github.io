@@ -97,7 +97,7 @@ function fillHint(){const fb=document.getElementById('fillfb');fb.textContent='G
 function checkFill(){const i=state.cur,f=state.fill[i]||{},p=PROBLEMS[i];
  const e0=parseExpr(p.steps[0].expr),e1=parseExpr(p.steps[1].expr);
  const expected={a0:e0.a,op0:e0.op,b0:e0.b,c0:String(p.steps[0].value),v0:String(p.steps[0].value),a1:e1.a,op1:e1.op,b1:e1.b,c1:String(p.steps[1].value),v1:String(p.steps[1].value)};
- if(i===3)expected.s0='3/2';
+ if(SENTENCES[i][0].includes('{s}'))expected.s0='3/2';
  let all=true;
  document.querySelectorAll('[data-fill]').forEach(el=>{const ok=el.value===expected[el.dataset.fill];el.className=ok?'correct':'wrong';if(!ok)all=false});
  document.querySelectorAll('[data-fill-select]').forEach(el=>{const ok=el.value===expected[el.dataset.fillSelect];el.style.borderColor=ok?'#3db85a':'#ff6b6b';el.style.background=ok?'#e9f8eb':'#ffeded';if(!ok)all=false});
