@@ -96,6 +96,7 @@
     values: {},
     selected: null,
     mistakes: 0,
+    errorKinds: {},
     hintTier: 0,
     maxHintTier: 0,
     tried: {},
@@ -247,6 +248,8 @@
       state.values[k] = String(d);
       state.tried[k] = true;
       state.mistakes += 1;
+      var ek = (open.mark === 'phay' ? 'phay' : (open.mark ? 'nho' : (cell.kind || open.kind || 'viet')));
+      state.errorKinds[ek] = (state.errorKinds[ek] || 0) + 1;
       state.waitingWrong = true;
       sndBad();
       var wrongCell = open.mark === 'phay' ? { kind: 'phay', value: ',' } : (open.mark ? { kind: 'nho', value: 1 } : cell);
@@ -296,16 +299,43 @@
     return t;
   }
 
+  var KIND_LABEL = { chia: 'tìm thương', tru: 'tự trừ tìm số dư', ha: 'hạ số xuống', nhan: 'nhân', nho: 'nhớ sang hàng bên', phay: 'đặt dấu phẩy', viet: 'viết đúng cột' };
+  function maybeInsertChallenge() {
+    if (!state.mistakes || state.tab.isChallenge) return null;
+    var top = null, topN = 0;
+    Object.keys(state.errorKinds).forEach(function (k) {
+      if (state.errorKinds[k] > topN) { topN = state.errorKinds[k]; top = k; }
+    });
+    if (!top) return null;
+    var pool = [];
+    try { pool = T.generateLevel(cfg.grade, state.op, state.level, 8) || []; } catch (e) { pool = []; }
+    var pick = null;
+    for (var i = 0; i < pool.length; i++) {
+      var t = pool[i];
+      if (t.prompt === state.tab.prompt) continue;
+      var has = (t.order || []).some(function (o) { return o.kind === top || (top === 'nho' && o.mark); });
+      if (has) { pick = t; break; }
+      if (!pick) pick = t;
+    }
+    if (!pick) return null;
+    pick.isChallenge = true;
+    pick.challengeKind = top;
+    state.problems.splice(state.index + 1, 0, pick);
+    return top;
+  }
+
   function completeProblem() {
     state.doneProblem = true;
+    var challengeKind = maybeInsertChallenge();
     var s = starsForProblem();
     state.stars[state.index] = s;
     var extra = state.tab.checkLine ? ' · ' + state.tab.checkLine : '';
     $('result-line').textContent = starString(s) + '  ' + state.tab.resultText;
     $('btn-next').classList.add('on');
-    $('btn-next').textContent = state.index + 1 >= state.problems.length ? 'Xem kết quả 🎉' : 'Bài tiếp theo →';
+    $('btn-next').textContent = challengeKind ? 'Thử thách nhớ lâu →' : (state.index + 1 >= state.problems.length ? 'Xem kết quả 🎉' : 'Bài tiếp theo →');
     var check = state.tab.checkLine ? '<br>' + escapeHtml(state.tab.checkLine) : '';
-    $('hint-text').innerHTML = '<strong>Giỏi lắm!</strong> ' + escapeHtml(state.tab.resultText) + check;
+    $('hint-text').innerHTML = '<strong>Giỏi lắm!</strong> ' + escapeHtml(state.tab.resultText) + check +
+      (challengeKind ? '<br>🎯 Em vừa sai bước <strong>' + escapeHtml(KIND_LABEL[challengeKind] || challengeKind) + '</strong>. Làm thêm 1 bài thử thách giống vậy để nhớ lâu nhé!' : '');
     updateScore();
     sndWin();
     if (window.GameArt) GameArt.flashOk();
@@ -539,6 +569,7 @@
     state.values = {};
     state.selected = null;
     state.mistakes = 0;
+    state.errorKinds = {};
     state.hintTier = 0;
     state.maxHintTier = 0;
     state.tried = {};
@@ -546,7 +577,7 @@
     state.waitingWrong = false;
     $('result-line').textContent = '';
     $('btn-next').classList.remove('on');
-    $('prompt').innerHTML = 'Đặt tính: <span>' + escapeHtml(state.tab.prompt) + '</span>';
+    $('prompt').innerHTML = (state.tab.isChallenge ? '🎯 Thử thách nhớ lâu: ' : 'Đặt tính: ') + '<span>' + escapeHtml(state.tab.prompt) + '</span>';
     var meta = LEVEL_TEXT[cfg.grade][state.op][state.level];
     $('lv-name').textContent = OP_META[state.op].name + ' · ' + meta.name;
     var rw = $('rewrite');
@@ -604,6 +635,10 @@
       state.problems = tabs.slice(0, n);
     } else {
       state.problems = T.generateLevel(cfg.grade, op, state.level, n);
+    }
+    for (var si2 = state.problems.length - 1; si2 > 0; si2--) {
+      var sj = Math.floor(Math.random() * (si2 + 1));
+      var tmpP = state.problems[si2]; state.problems[si2] = state.problems[sj]; state.problems[sj] = tmpP;
     }
     showScreen('play');
     loadProblem(0);
