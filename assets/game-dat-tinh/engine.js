@@ -6,6 +6,7 @@
 */
 (function (root) {
   'use strict';
+  var DIV_SHORT=false;
 
   function digitsOf(n) {
     return String(n).split('').map(Number);
@@ -960,7 +961,7 @@
     var colsLeft = n;
     var colsRight = Math.max(qLen, 1);
     var cols = colsLeft + colsRight;
-    var rows = 1 + 2 * steps.length;
+    var rows = DIV_SHORT ? 1 + steps.length : 1 + 2 * steps.length;
     var grid = emptyGrid(rows, cols);
     function placeNum(r, value, endCol, role, stepIndex, hint) {
       var ds = digitsOf(value);
@@ -980,21 +981,23 @@
     var order = [];
     steps.forEach(function (st, si) {
       var productRow = si === 0 ? 1 : 2 * si + 1;
-      var remRow = productRow + 1;
+      var remRow = DIV_SHORT ? si + 1 : productRow + 1;
       var chiaHint = st.q === 0
         ? (st.partial + ' chia ' + divisor + ' được 0, viết 0 vào thương. Nhớ viết 0, không được bỏ qua nhé!')
         : (st.partial + ' chia ' + divisor + ' được ' + st.q + ', viết ' + st.q + ' vào thương.');
       var nhanHint = st.q + ' nhân ' + divisor + ' bằng ' + st.product + ', viết ' + st.product + '.';
-      var truHint = st.partial + ' trừ ' + st.product + ' bằng ' + st.remainder + ', viết ' + st.remainder + '.';
+      var truHint = DIV_SHORT ? ('Em tự nhân, tự trừ trong đầu: ' + st.partial + ' trừ ' + st.product + ' bằng ' + st.remainder + ', viết ' + st.remainder + '.') : (st.partial + ' trừ ' + st.product + ' bằng ' + st.remainder + ', viết ' + st.remainder + '.');
       var haHint = st.bringDown != null ? ('Hạ ' + st.bringDown + ' xuống, viết ' + st.bringDown + ', được ' + (st.remainder * 10 + st.bringDown) + '.') : '';
       var qCol = colsLeft + si + (colsRight - qLen);
       place(grid, 1, qCol, { value: st.q, role: 'quotient', stepIndex: si, hint: chiaHint, given: false, fill: true, kind: 'chia' });
       order.push({ r: 1, c: qCol, kind: 'chia' });
-      placeNum(productRow, st.product, st.endIndex, 'product', si, nhanHint);
-      digitsOf(st.product).forEach(function (_, i) {
-        var c = st.endIndex - (digitsOf(st.product).length - 1) + i;
-        if (grid[productRow][c]) { grid[productRow][c].kind = 'nhan'; order.push({ r: productRow, c: c, kind: 'nhan' }); }
-      });
+      if (!DIV_SHORT) {
+        placeNum(productRow, st.product, st.endIndex, 'product', si, nhanHint);
+        digitsOf(st.product).forEach(function (_, i) {
+          var c = st.endIndex - (digitsOf(st.product).length - 1) + i;
+          if (grid[productRow][c]) { grid[productRow][c].kind = 'nhan'; order.push({ r: productRow, c: c, kind: 'nhan' }); }
+        });
+      }
       placeNum(remRow, st.remainder, st.endIndex, 'remainder', si, truHint);
       digitsOf(st.remainder).forEach(function (_, i) {
         var c = st.endIndex - (digitsOf(st.remainder).length - 1) + i;
@@ -1151,7 +1154,7 @@
     var qGlyphs = qstr.split('');
     var colsRight = Math.max(qGlyphs.length, String(N).length);
     var cols = colsLeft + colsRight;
-    var rows = 1 + 2 * steps.length;
+    var rows = DIV_SHORT ? 1 + steps.length : 1 + 2 * steps.length;
     var grid = emptyGrid(rows, cols);
 
     // Row 0 dividend | divisor
@@ -1192,12 +1195,12 @@
 
     steps.forEach(function (st, si) {
       var productRow = si === 0 ? 1 : 2 * si + 1;
-      var remRow = productRow + 1;
+      var remRow = DIV_SHORT ? si + 1 : productRow + 1;
       var chiaHint = st.q === 0
         ? (st.partial + ' chia ' + N + ' được 0, viết 0 vào thương.')
         : (st.partial + ' chia ' + N + ' được ' + st.q + ', viết ' + st.q + ' vào thương.');
       var nhanHint = st.q + ' nhân ' + N + ' bằng ' + st.product + ', viết ' + st.product + '.';
-      var truHint = st.partial + ' trừ ' + st.product + ' bằng ' + st.remainder + ', viết ' + st.remainder + '.';
+      var truHint = DIV_SHORT ? ('Em tự nhân, tự trừ trong đầu: ' + st.partial + ' trừ ' + st.product + ' bằng ' + st.remainder + ', viết ' + st.remainder + '.') : (st.partial + ' trừ ' + st.product + ' bằng ' + st.remainder + ', viết ' + st.remainder + '.');
 
       // Quotient digit column: align under the current endCol on the RIGHT side
       // All quotient glyphs sit on row 1, starting at colsLeft, left-aligned
@@ -1252,7 +1255,7 @@
     var commaInserted = false;
     steps.forEach(function (st, si) {
       var productRow = si === 0 ? 1 : 2 * si + 1;
-      var remRow = productRow + 1;
+      var remRow = DIV_SHORT ? si + 1 : productRow + 1;
       var isFrac = st.endIndex >= intLen;
 
       if (isFrac && !commaInserted && qGlyphs.indexOf(',') >= 0) {
@@ -1277,7 +1280,7 @@
       }
 
       var nhanHint = st.q + ' nhân ' + N + ' bằng ' + st.product + ', viết ' + st.product + '.';
-      var truHint = st.partial + ' trừ ' + st.product + ' bằng ' + st.remainder + ', viết ' + st.remainder + '.';
+      var truHint = DIV_SHORT ? ('Em tự nhân, tự trừ trong đầu: ' + st.partial + ' trừ ' + st.product + ' bằng ' + st.remainder + ', viết ' + st.remainder + '.') : (st.partial + ' trừ ' + st.product + ' bằng ' + st.remainder + ', viết ' + st.remainder + '.');
       var used = placeNum(productRow, st.product, st.endIndex, 'product', nhanHint, 'nhan');
       used.forEach(function (u) { if (u.c >= 0) order.push({ r: productRow, c: u.c, kind: 'nhan' }); });
       var usedR = placeNum(remRow, st.remainder, st.endIndex, 'remainder', truHint, 'tru');
@@ -2050,6 +2053,7 @@
     buildAdd: function (a, b) { return enrichHints(buildAdd(a, b)); },
     buildSub: function (a, b, c) { return enrichHints(buildSub(a, b, c)); },
     buildMul: function (a, b, c) { return enrichHints(buildMul(a, b, c)); },
+    setDivShort: function (v) { DIV_SHORT = !!v; },
     buildDivInt: function (a, b) { return enrichHints(buildDivInt(a, b)); },
     buildDivDec: function (a, b, c) { return enrichHints(buildDivDec(a, b, c)); },
     generateLevel: function (g, o, l, n) {
