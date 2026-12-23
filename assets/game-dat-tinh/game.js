@@ -299,6 +299,47 @@
     return t;
   }
 
+
+  var REPORT_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfl3YydJExoNa3cT35ontf9uV6AQrRfT4BNaNULh1vPwdheTA/formResponse';
+  function studentName() { try { return localStorage.getItem('thaynam-student-name') || ''; } catch (e) { return ''; } }
+  function ensureNameBar() {
+    if (document.getElementById('name-bar')) return;
+    var bar = document.createElement('div');
+    bar.id = 'name-bar';
+    bar.style.cssText = 'display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:10px auto;padding:10px 14px;max-width:560px;background:#fff8e1;border:2px solid #ffd54f;border-radius:14px;font-weight:700';
+    bar.innerHTML = '<label for="student-name">✏️ Họ tên của em:</label>' +
+      '<input id="student-name" type="text" placeholder="Nhập họ tên" autocomplete="name" style="flex:1;min-width:160px;padding:9px 12px;border:2px solid #ffb300;border-radius:10px;font-size:16px">' +
+      '<button id="save-name" type="button" style="padding:9px 16px;border:0;border-radius:10px;background:#fb8c00;color:#fff;font-weight:800;cursor:pointer">Lưu tên</button>' +
+      '<span id="name-ok" style="color:#2e7d32"></span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+    var input = bar.querySelector('#student-name');
+    input.value = studentName();
+    if (input.value) bar.querySelector('#name-ok').textContent = '✓ Đã lưu';
+    bar.querySelector('#save-name').addEventListener('click', function () {
+      try { localStorage.setItem('thaynam-student-name', input.value.trim()); } catch (e) {}
+      bar.querySelector('#name-ok').textContent = input.value.trim() ? '✓ Đã lưu' : '';
+    });
+    input.addEventListener('change', function () {
+      try { localStorage.setItem('thaynam-student-name', input.value.trim()); } catch (e) {}
+    });
+  }
+  function reportProgress(challengeKind) {
+    var name = studentName();
+    if (!name) return;
+    var errs = Object.keys(state.errorKinds).map(function (k) {
+      return (KIND_LABEL[k] || k) + ' (' + state.errorKinds[k] + ' lần)';
+    }).join(', ');
+    var body = new URLSearchParams();
+    body.set('entry.218189538', name);
+    body.set('entry.558903488', OP_META[state.op].name);
+    body.set('entry.1165619971', 'Mức ' + state.level + ' · Bài ' + (state.index + 1) + '/' + state.problems.length);
+    body.set('entry.505696044', state.tab.resultText || state.tab.prompt);
+    body.set('entry.1120161044', 'Hoàn thành · ' + starsForProblem() + ' sao · sai ' + state.mistakes + ' lần');
+    body.set('entry.1700426167', errs || 'Không sai bước nào');
+    body.set('entry.1197702857', state.tab.isChallenge ? 'Bài thử thách nhớ lâu' : (challengeKind ? 'Có thêm bài thử thách: ' + (KIND_LABEL[challengeKind] || challengeKind) : 'Không'));
+    try { fetch(REPORT_URL, { method: 'POST', mode: 'no-cors', body: body }); } catch (e) {}
+  }
+
   var KIND_LABEL = { chia: 'tìm thương', tru: 'tự trừ tìm số dư', ha: 'hạ số xuống', nhan: 'nhân', nho: 'nhớ sang hàng bên', phay: 'đặt dấu phẩy', viet: 'viết đúng cột' };
   function maybeInsertChallenge() {
     if (!state.mistakes || state.tab.isChallenge) return null;
@@ -327,6 +368,7 @@
   function completeProblem() {
     state.doneProblem = true;
     var challengeKind = maybeInsertChallenge();
+    reportProgress(challengeKind);
     var s = starsForProblem();
     state.stars[state.index] = s;
     var extra = state.tab.checkLine ? ' · ' + state.tab.checkLine : '';
@@ -757,6 +799,7 @@
     if (playRoot && side && side.parentElement !== playRoot) playRoot.appendChild(side);
 
     cfg = Object.assign({}, DEFAULTS, options || {});
+    ensureNameBar();
     if (cfg.grade === 5) cfg.padComma = true;
     if (T.setDivShort) T.setDivShort(!!cfg.divShort);
     document.title = cfg.title + ' — Thầy Nam Nè!';
