@@ -49,7 +49,10 @@ h2{line-height:1.3}
 </main>
 <script src="data.js"></script>
 <script>
-const LESSONS=(window.MATCH_LESSONS||[]).slice().sort((a,b)=>b.date.localeCompare(a.date)||a.grade-b.grade||a.title.localeCompare(b.title,'vi'));
+const _hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+const _g3=(window.MATCH_LESSONS||[]).filter(L=>L.grade===3).sort((a,b)=>_hash(a.id)-_hash(b.id));
+const _g5=(window.MATCH_LESSONS||[]).filter(L=>L.grade===5).sort((a,b)=>_hash(a.id)-_hash(b.id));
+const LESSONS=[];for(let i=0;i<Math.max(_g3.length,_g5.length);i++){if(_g3[i])LESSONS.push(_g3[i]);if(_g5[i])LESSONS.push(_g5[i])}
 const KEY='thaynam-doc-hieu-noi-dap-an-v1';
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||null}catch(e){S=null}
 if(!S||typeof S!=='object'||!S.lessons)S={lessons:{}};
@@ -71,7 +74,7 @@ function fmtDate(d){const[a,b,c]=d.split('-');return `${+c}/${+b}/${a}`}
 function lessonProgress(L){const s=st(L.id);return{done:s.matched.length,total:L.pairs.length,complete:s.matched.length===L.pairs.length}}
 function renderList(){
   curId=null;selPrompt=null;lastWrong=null;feedback=null;
-  const newest=LESSONS.length?LESSONS[0].date:null;
+  const newest=LESSONS.length?LESSONS.map(L=>L.date).sort().pop():null;
   const shown=LESSONS.filter(L=>!filter||L.grade===filter);
   let h=`<h1>📖 Đọc hiểu nối đáp án</h1>
   <p class="sub">Mỗi ngày có bài mới cho lớp 3 và lớp 5. Em đọc văn bản, chạm một câu ở cột A rồi chạm đáp án đúng ở cột B. Sai thì sửa lại được, không tính giờ đâu nhé!</p>
@@ -82,7 +85,7 @@ function renderList(){
   </div>`;
   let lastDate=null;
   for(const L of shown){
-    if(L.date!==lastDate){lastDate=L.date;h+=`<h2 class="datehead">🗓 Bài ngày ${fmtDate(L.date)}${L.date===newest?' — mới nhất':''}</h2>`}
+    lastDate=L.date;
     const p=lessonProgress(L);
     h+=`<button class="card ${L.grade===5?'green':'blue'}" data-lesson="${esc(L.id)}">
       <span class="badge purple">LỚP ${L.grade}</span>${L.date===newest?'<span class="badge new">MỚI</span>':''}${p.complete?'<span class="badge done">ĐÃ XONG ✓</span>':''}
