@@ -109,4 +109,5 @@ document.getElementById('prev').onclick=()=>{state.cur--;save();render()};
 document.getElementById('next').onclick=()=>{if(!state.fillDone[state.cur])return;state.cur++;save();render()};
 document.getElementById('reset').onclick=()=>{if(confirm('Xóa hết tiến độ và làm lại từ đầu?')){state={cur:0,done:{},draft:{},hints:{},fill:{},fillDone:{},scratch:{}};save();render()}};
 render();
-</script></body></html>
+</script><script src="../../../assets/ten-hoc-sinh.js"></script>
+</body></html>
