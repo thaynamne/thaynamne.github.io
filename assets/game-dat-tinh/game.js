@@ -723,6 +723,7 @@
 
     cfg = Object.assign({}, DEFAULTS, options || {});
     if (cfg.grade === 5) cfg.padComma = true;
+    if (T.setDivShort) T.setDivShort(!!cfg.divShort);
     document.title = cfg.title + ' — Thầy Nam Nè!';
     $('home-title').textContent = cfg.title;
     $('home-sub').innerHTML = escapeHtml(cfg.subtitle);
