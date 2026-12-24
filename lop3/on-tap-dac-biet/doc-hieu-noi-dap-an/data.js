@@ -1667,5 +1667,177 @@ window.MATCH_LESSONS=[
  "text": "Trong căn nhà gỗ nhỏ ở cuối làng ven sông, bà Sáu giữ một chiếc tủ nhiều ngăn, mỗi ngăn đựng một loại hạt giống được gói trong lá chuối khô và buộc bằng sợi lạt. Trên mỗi gói, bà ghi tên giống, vụ gieo và năm thu hoạch bằng nét chữ chậm rãi. Người trong làng gọi vui đó là “thư viện hạt giống”, bởi ai cần trồng lại giống lúa thơm, đậu đen hay bí đỏ cổ đều có thể đến mượn một ít.\n\nBà Sáu kể, ngày trước nhiều gia đình bỏ giống cũ để trồng giống mới cho năng suất cao. Đến một mùa nước mặn tràn vào đồng, nhiều ruộng lúa giống mới bị cháy lá, trong khi giống lúa chịu mặn của ông bà để lại vẫn đứng xanh trên thửa ruộng cao. Từ hôm ấy, bà bắt đầu xin mỗi nhà một nắm hạt tốt nhất sau vụ gặt, phơi khô, sàng sạch rồi cất riêng. Bà còn ghi lại cách từng giống chịu hạn, chịu mặn và thời điểm trổ bông để con cháu không phải học lại từ đầu.\n\nMùa xuân năm nay, nhóm học sinh lớp 5 của trường làng đến phụ bà kiểm tra kho hạt. Các bạn dùng cân nhỏ chia hạt thành từng gói, thử gieo mười hạt đậu lên khăn ẩm để xem tỉ lệ nảy mầm, rồi dán nhãn mới cho những gói đã mờ chữ. Ai mượn hạt cũng kí vào sổ và hứa sau vụ thu hoạch sẽ trả lại gấp đôi số hạt tốt nhất, để kho không bao giờ cạn.\n\nKhi nắng chiều rọi qua khe cửa, bà Sáu cầm nắm thóc vàng óng nói với các bạn nhỏ rằng hạt giống bé xíu nhưng chứa cả trí nhớ của ruộng đồng. Giữ được hạt giống của quê hương cũng là giữ cho mai sau còn quyền lựa chọn cách gieo trồng trước nắng hạn và nước mặn.",
  "title": "Thư viện hạt giống của bà Sáu",
  "topic": "Quê hương và bảo tồn giống cây"
+},
+{
+ "date": "2026-12-25",
+ "distractors": [
+  "Một chiếc xe đạp màu xanh dựng trước cửa lớp",
+  "Cảm ơn bạn vì đã cho mượn quả bóng đá",
+  "Vẽ một ngôi sao để cảm ơn bác đầu bếp",
+  "Lời cảm ơn phải thật dài mới được bỏ vào hộp"
+ ],
+ "grade": 3,
+ "id": "2026-12-25-lop3-chiec-hop-thu-cam-on-truoc-cua-lop",
+ "pairs": [
+  {
+   "answer": "Hộp thư cảm ơn — em hãy gửi một lời cảm ơn tới người đã giúp mình",
+   "evidence": "Trên nắp hộp, cô Lan viết: “Hộp thư cảm ơn — em hãy gửi một lời cảm ơn tới người đã giúp mình.”",
+   "hint": "Em đọc đoạn một, câu có chữ “Trên nắp hộp” nhé.",
+   "prompt": "Trên nắp chiếc hộp giấy màu vàng, cô Lan viết điều gì?"
+  },
+  {
+   "answer": "Xấp giấy nhỏ hình chiếc lá và một cây bút chì buộc bằng sợi dây đỏ",
+   "evidence": "Bên cạnh hộp là xấp giấy nhỏ hình chiếc lá và một cây bút chì được buộc bằng sợi dây đỏ",
+   "hint": "Em tìm câu cuối của đoạn một nhé.",
+   "prompt": "Bên cạnh hộp thư có những đồ vật nào?"
+  },
+  {
+   "answer": "Vì hôm mưa, bác đã che ô đưa Minh qua sân trường",
+   "evidence": "Bạn cảm ơn bác bảo vệ vì hôm mưa, bác đã che ô đưa Minh qua sân trường",
+   "hint": "Em đọc phần viết về Minh ở đoạn hai nhé.",
+   "prompt": "Vì sao Minh cảm ơn bác bảo vệ?"
+  },
+  {
+   "answer": "Bạn Phúc đã nhặt giúp chiếc thước kẻ lăn xuống gầm bàn",
+   "evidence": "Hà viết lời cảm ơn bạn Phúc vì bạn đã nhặt giúp chiếc thước kẻ lăn xuống gầm bàn",
+   "hint": "Em tìm câu có tên Hà và Phúc nhé.",
+   "prompt": "Hà cảm ơn bạn Phúc vì việc gì?"
+  },
+  {
+   "answer": "Một mặt trời nhỏ",
+   "evidence": "Tuấn vẽ một mặt trời nhỏ để cảm ơn cô lao công luôn lau sạch bảng phấn trước giờ học",
+   "hint": "Em đọc câu cuối của đoạn hai nhé.",
+   "prompt": "Tuấn vẽ hình gì để cảm ơn cô lao công?"
+  },
+  {
+   "answer": "Không cần dài, chỉ cần thật lòng và nói đúng việc người kia đã làm",
+   "evidence": "Cô nói lời cảm ơn không cần dài, chỉ cần thật lòng và nói đúng việc người kia đã làm",
+   "hint": "Em đọc đoạn ba, sau khi cô mở hộp thư nhé.",
+   "prompt": "Theo cô Lan, một lời cảm ơn cần có điều gì?"
+  }
+ ],
+ "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+ "text": "Sáng thứ hai, trước cửa lớp 3/4 xuất hiện một chiếc hộp giấy màu vàng. Trên nắp hộp, cô Lan viết: “Hộp thư cảm ơn — em hãy gửi một lời cảm ơn tới người đã giúp mình.” Bên cạnh hộp là xấp giấy nhỏ hình chiếc lá và một cây bút chì được buộc bằng sợi dây đỏ.\n\nGiờ ra chơi, Minh lấy một chiếc lá giấy. Bạn cảm ơn bác bảo vệ vì hôm mưa, bác đã che ô đưa Minh qua sân trường. Hà viết lời cảm ơn bạn Phúc vì bạn đã nhặt giúp chiếc thước kẻ lăn xuống gầm bàn. Còn Tuấn vẽ một mặt trời nhỏ để cảm ơn cô lao công luôn lau sạch bảng phấn trước giờ học.\n\nChiều thứ sáu, cô Lan mở hộp và đọc từng lá thư trước lớp. Mỗi khi nghe tên mình, các bạn lại mỉm cười, có bạn còn đỏ mặt vì bất ngờ. Cô nói lời cảm ơn không cần dài, chỉ cần thật lòng và nói đúng việc người kia đã làm. Từ hôm ấy, chiếc hộp vàng vẫn ở trước cửa lớp, nhắc mọi người đừng quên những điều tốt đẹp nhỏ bé quanh mình.",
+ "title": "Chiếc hộp thư cảm ơn trước cửa lớp",
+ "topic": "Trường học và lòng biết ơn"
+},
+{
+ "date": "2026-12-25",
+ "distractors": [
+  "Giọt sương vỡ tan ngay khi Na chạm vào lá",
+  "Một con cá nhỏ bơi quanh chiếc lá sen",
+  "Vì lá sen hút hết nước vào trong thân cây",
+  "Na hái chiếc lá sen mang về lớp học"
+ ],
+ "grade": 3,
+ "id": "2026-12-25-lop3-giot-suong-tren-la-sen",
+ "pairs": [
+  {
+   "answer": "Ra ao sen sau nhà",
+   "evidence": "Sáng sớm, bé Na theo bà ra ao sen sau nhà",
+   "hint": "Em đọc câu đầu tiên của bài nhé.",
+   "prompt": "Bé Na theo bà đi đâu vào sáng sớm?"
+  },
+  {
+   "answer": "Một hạt ngọc nhỏ",
+   "evidence": "một giọt sương tròn xoe nằm yên, long lanh như hạt ngọc nhỏ",
+   "hint": "Em tìm chữ “long lanh như” ở đoạn một nhé.",
+   "prompt": "Giọt sương trên lá sen được so sánh với gì?"
+  },
+  {
+   "answer": "Lăn một vòng rồi dừng lại ở giữa lá mà không vỡ ra",
+   "evidence": "giọt sương lăn một vòng rồi dừng lại ở giữa lá mà không vỡ ra",
+   "hint": "Em đọc đoạn hai, sau khi Na chạm ngón tay nhé.",
+   "prompt": "Khi Na chạm vào mép lá, giọt sương thế nào?"
+  },
+  {
+   "answer": "Vì mặt lá có lớp lông mịn và chất sáp nên nước khó thấm vào lá",
+   "evidence": "mặt lá sen có lớp lông mịn và chất sáp, nên nước khó thấm vào lá mà tụ thành giọt tròn",
+   "hint": "Em tìm lời giải thích của bà ở đoạn hai nhé.",
+   "prompt": "Vì sao nước tụ thành giọt tròn trên lá sen?"
+  },
+  {
+   "answer": "Bầu trời hồng và một chú chuồn chuồn đậu trên búp sen",
+   "evidence": "trong giọt sương còn in bóng bầu trời hồng và một chú chuồn chuồn đang đậu trên búp sen",
+   "hint": "Em đọc câu cuối của đoạn hai nhé.",
+   "prompt": "Trong giọt sương, Na nhìn thấy bóng của những gì?"
+  },
+  {
+   "answer": "Nước đã bốc hơi, bay lên trời, sau này có thể tụ thành mây rồi rơi xuống thành mưa",
+   "evidence": "Bà nói nước đã bốc hơi, bay lên trời, sau này có thể tụ thành mây rồi rơi xuống thành mưa",
+   "hint": "Em đọc đoạn ba, phần bà trả lời Na nhé.",
+   "prompt": "Bà giải thích giọt sương biến mất vì sao?"
+  }
+ ],
+ "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+ "text": "Sáng sớm, bé Na theo bà ra ao sen sau nhà. Mặt trời còn núp sau rặng tre, hơi nước bay là là trên mặt ao. Trên chiếc lá sen to nhất, một giọt sương tròn xoe nằm yên, long lanh như hạt ngọc nhỏ.\n\nNa khẽ chạm ngón tay vào mép lá. Chiếc lá nghiêng đi, giọt sương lăn một vòng rồi dừng lại ở giữa lá mà không vỡ ra. Bà mỉm cười giải thích rằng mặt lá sen có lớp lông mịn và chất sáp, nên nước khó thấm vào lá mà tụ thành giọt tròn. Na cúi xuống nhìn kĩ: trong giọt sương còn in bóng bầu trời hồng và một chú chuồn chuồn đang đậu trên búp sen.\n\nKhi nắng lên cao, giọt sương nhỏ dần rồi biến mất. Na hỏi giọt sương đã đi đâu. Bà nói nước đã bốc hơi, bay lên trời, sau này có thể tụ thành mây rồi rơi xuống thành mưa. Na vẫy tay chào chiếc lá sen và hứa sáng mai sẽ dậy sớm để xem “hạt ngọc” của ao sen một lần nữa.",
+ "title": "Giọt sương trên lá sen",
+ "topic": "Thiên nhiên và quan sát"
+},
+{
+ "date": "2026-12-25",
+ "distractors": [
+  "Đánh dấu những quán ăn ngon nhất trong khu phố",
+  "Chỉ cần nghe một lần là kết luận được ngay",
+  "Sân thư viện là nơi ồn nhất vì nhiều trẻ em cười đùa",
+  "Loa quảng cáo giúp học sinh nghe bài rõ hơn",
+  "Trồng cây xanh để che hết biển tên đường"
+ ],
+ "grade": 5,
+ "id": "2026-12-25-lop5-ban-do-am-thanh-cua-khu-pho-em",
+ "pairs": [
+  {
+   "answer": "Những nơi thường có tiếng ồn lớn và những góc yên tĩnh trong khu phố",
+   "evidence": "các bạn đánh dấu những nơi thường có tiếng ồn lớn và những góc yên tĩnh",
+   "hint": "Em đọc đoạn một, câu thứ hai của bài nhé.",
+   "prompt": "Nhóm của Linh lập “bản đồ âm thanh” để đánh dấu những gì?"
+  },
+  {
+   "answer": "Thời gian, vị trí và nguồn phát ra âm thanh, quan sát vào cùng một khung giờ",
+   "evidence": "Cô giáo dặn mỗi nhóm phải quan sát vào cùng một khung giờ, ghi rõ thời gian, vị trí và nguồn phát ra âm thanh",
+   "hint": "Em tìm lời dặn của cô giáo ở cuối đoạn một nhé.",
+   "prompt": "Cô giáo dặn các nhóm phải ghi lại những thông tin nào khi quan sát?"
+  },
+  {
+   "answer": "Đầu hẻm, nơi tiếng xe máy qua lại liên tục",
+   "evidence": "Tiếng xe máy qua lại liên tục khiến máy đo trên điện thoại của cô giáo hiện mức cao nhất trong buổi sáng",
+   "hint": "Em đọc đoạn hai, phần nhóm bắt đầu ở đầu hẻm nhé.",
+   "prompt": "Nơi nào có mức âm thanh cao nhất trong buổi sáng nhóm quan sát?"
+  },
+  {
+   "answer": "Vì ở đó yên tĩnh, chỉ nghe tiếng lá xào xạc và tiếng lật trang sách",
+   "evidence": "trong sân thư viện phường, chỉ nghe tiếng lá xào xạc và tiếng lật trang sách; các bạn đánh dấu nơi này bằng một vòng tròn xanh",
+   "hint": "Em tìm câu có chữ “vòng tròn xanh” nhé.",
+   "prompt": "Vì sao nhóm đánh dấu sân thư viện phường bằng vòng tròn xanh?"
+  },
+  {
+   "answer": "Chiếc loa quảng cáo đặt sát ngã tư phát nhạc quá lớn",
+   "evidence": "Một chiếc loa quảng cáo đặt sát ngã tư phát nhạc quá lớn",
+   "hint": "Em đọc đoạn ba, sau câu “tiếng ồn không chỉ do xe cộ” nhé.",
+   "prompt": "Nhóm nhận ra tiếng ồn trong khu phố còn do nguồn nào ngoài xe cộ?"
+  },
+  {
+   "answer": "Chủ động giảm âm lượng vào giờ học sinh tan trường",
+   "evidence": "quán nước gần trường đã chủ động giảm âm lượng vào giờ học sinh tan trường",
+   "hint": "Em tìm phần viết về quán nước ở đoạn ba nhé.",
+   "prompt": "Quán nước gần trường đã làm gì để giảm tiếng ồn?"
+  },
+  {
+   "answer": "Hàng cây rậm có thể giúp giảm bớt tiếng ồn và tạo bóng mát",
+   "evidence": "hàng cây rậm có thể giúp giảm bớt tiếng ồn và tạo bóng mát",
+   "hint": "Em đọc câu cuối của đoạn ba nhé.",
+   "prompt": "Linh đề xuất trồng thêm cây xanh vì lợi ích gì?"
+  },
+  {
+   "answer": "Vì âm thanh sáng chủ nhật khác với giờ cao điểm ngày thường",
+   "evidence": "cần đo thêm vào ngày thường, vì âm thanh sáng chủ nhật khác với giờ cao điểm",
+   "hint": "Em đọc đoạn cuối, phần góp ý của các bác nhé.",
+   "prompt": "Vì sao tổ dân phố góp ý nhóm cần đo thêm vào ngày thường?"
+  }
+ ],
+ "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+ "text": "Để chuẩn bị cho buổi sinh hoạt khoa học, nhóm của Linh quyết định lập một “bản đồ âm thanh” của khu phố. Thay vì chỉ ghi tên đường, các bạn đánh dấu những nơi thường có tiếng ồn lớn và những góc yên tĩnh. Cô giáo dặn mỗi nhóm phải quan sát vào cùng một khung giờ, ghi rõ thời gian, vị trí và nguồn phát ra âm thanh, tránh kết luận vội khi mới nghe một lần.\n\nSáng chủ nhật, nhóm bắt đầu ở đầu hẻm. Tiếng xe máy qua lại liên tục khiến máy đo trên điện thoại của cô giáo hiện mức cao nhất trong buổi sáng. Trước cổng chợ, tiếng rao hàng, tiếng cân điện tử bíp bíp và tiếng kéo xe đẩy hòa vào nhau. Ngược lại, trong sân thư viện phường, chỉ nghe tiếng lá xào xạc và tiếng lật trang sách; các bạn đánh dấu nơi này bằng một vòng tròn xanh. Ở công viên nhỏ, tiếng trẻ em cười đùa vang rõ nhưng không chói tai, còn dưới tán cây cổ thụ là góc yên nhất để đọc sách.\n\nKhi ghép các ghi chép lại, nhóm nhận ra tiếng ồn không chỉ do xe cộ. Một chiếc loa quảng cáo đặt sát ngã tư phát nhạc quá lớn, trong khi quán nước gần trường đã chủ động giảm âm lượng vào giờ học sinh tan trường. Linh đề xuất vẽ thêm mũi tên chỉ hướng âm thanh lan truyền và ghi chú những nơi cần trồng thêm cây xanh, vì hàng cây rậm có thể giúp giảm bớt tiếng ồn và tạo bóng mát.\n\nBuổi chiều, nhóm trình bày bản đồ trước tổ dân phố. Các bác khen cách làm cẩn thận nhưng góp ý rằng cần đo thêm vào ngày thường, vì âm thanh sáng chủ nhật khác với giờ cao điểm. Nhóm hẹn tuần sau sẽ quay lại đúng những vị trí cũ để so sánh. Linh hiểu rằng một bản đồ tốt không chỉ đẹp mắt; nó phải dựa trên quan sát lặp lại, số liệu rõ ràng và sự lắng nghe ý kiến của người sống quanh đó.",
+ "title": "Bản đồ âm thanh của khu phố em",
+ "topic": "Khoa học và đời sống cộng đồng"
 }
 ];
