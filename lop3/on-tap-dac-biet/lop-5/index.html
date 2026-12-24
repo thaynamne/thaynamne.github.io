@@ -60,6 +60,12 @@ ul{line-height:1.65;font-weight:600;padding-left:22px}
 .expr input.op{width:58px}.expr input.ok{border-color:#3db85a;background:#e9f8eb}.expr input.no{border-color:#ff6b6b;background:#ffeded}
 .expr .eq{font-size:24px;font-weight:900}
 .solution{background:#e9f8eb;border-left:6px solid #3db85a;border-radius:12px;padding:12px 16px;line-height:1.65;font-weight:700}.solution .solcalc{display:block;text-align:center;margin-top:4px}.solution .solsent{display:block}.solution .copy{display:block;margin-top:6px;font-weight:600}
+.tlvgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tlvgrid .card{margin:0}
+.filterrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border-radius:16px;padding:12px 14px;margin:12px 0;font-weight:800}
+.filterrow select{font:inherit;font-weight:800;padding:11px 12px;border:2px solid #c9bfe8;border-radius:12px;background:#fff;color:#302947;min-height:52px;max-width:100%}
+.planfields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.planfields .field textarea{min-height:64px}
+table.data{border-collapse:collapse;margin:10px 0;background:#fffdf4}table.data th,table.data td{border:2px solid #e5d3ae;padding:8px 14px;text-align:center;font-weight:700}
+@media(max-width:640px){.tlvgrid,.planfields{grid-template-columns:1fr}}
 @media(max-width:480px){.panel{padding:16px}.reading{font-size:19px}.calc,.divbox{font-size:27px}.tabs{grid-template-columns:1fr}.articletabs{grid-template-columns:repeat(2,1fr)}.expr input{width:78px}}
 </style></head><body><main id="app"></main>
 <script>
@@ -86,6 +92,11 @@ S.quickSets.choice=S.quickSets.choice||"A";
 S.lang=S.lang||freshQuiz();
 S.challenge=S.challenge||freshQuiz();
 S.word=S.word||{idx:0,inputs:{},checked:{},hints:{},scratch:{}};
+S.word.inputs=S.word.inputs||{};S.word.checked=S.word.checked||{};S.word.hints=S.word.hints||{};S.word.scratch=S.word.scratch||{};
+S.word.filter=S.word.filter||"Tất cả";
+S.tlv=S.tlv||{type:"taNguoi",prompt:{},texts:{},outlines:{},checks:{},showOpenings:{},plan:{}};
+["prompt","texts","outlines","checks","showOpenings","plan"].forEach(k=>{S.tlv[k]=S.tlv[k]||{}});
+S.tlv.type=S.tlv.type||"taNguoi";
 let view="home";
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const app=document.getElementById("app");
@@ -641,7 +652,7 @@ const CHALLENGE=[
  e:"Chặng đầu đi 12 × 2 = 24 km, chặng sau đi 10 × 1,5 = 15 km. Cả quãng đường là 24 + 15 = 39 km."}
 ];
 
-const WORD = [
+const WORD_OLD = [
   {
     "title": "Hộp bút",
     "group": "Rút về đơn vị",
@@ -873,6 +884,674 @@ const WORD = [
 ];
 
 
+/* Bài toán có lời văn HK2 — 18 bài mới tự soạn (24/12/2026), bản nháp chờ duyệt */
+const WORD_NEW = [
+  {
+    "title": "Sách truyện trong thư viện",
+    "group": "Tỉ số phần trăm",
+    "q": "Thư viện lớp có 240 quyển sách, trong đó 25% là sách truyện. Hỏi thư viện lớp có bao nhiêu quyển sách truyện?",
+    "steps": [
+      {
+        "label": "240 nhân với 25 được … .",
+        "left": 240,
+        "op": "×",
+        "right": 25,
+        "result": 6000,
+        "unit": "",
+        "sentence": "240 nhân với 25 được … ."
+      },
+      {
+        "label": "Thư viện lớp có … quyển sách truyện.",
+        "left": 6000,
+        "op": ":",
+        "right": 100,
+        "result": 60,
+        "unit": "quyển sách",
+        "sentence": "Thư viện lớp có … quyển sách truyện."
+      }
+    ],
+    "h": [
+      "Muốn tìm 25% của 240 quyển sách, em tính như tìm một phần của 240 theo tỉ số phần trăm.",
+      "Nhân 240 với 25 rồi chia kết quả cho 100."
+    ],
+    "solution": [
+      "240 × 25 = 6000",
+      "240 nhân với 25 được 6000.",
+      "6000 : 100 = 60",
+      "Thư viện lớp có 60 quyển sách truyện."
+    ]
+  },
+  {
+    "title": "Học sinh tham gia câu lạc bộ",
+    "group": "Tỉ số phần trăm",
+    "q": "30% số học sinh của một khối lớp tham gia câu lạc bộ cờ vua là 90 học sinh. Hỏi khối lớp đó có bao nhiêu học sinh?",
+    "steps": [
+      {
+        "label": "1% số học sinh của khối lớp là … học sinh.",
+        "left": 90,
+        "op": ":",
+        "right": 30,
+        "result": 3,
+        "unit": "học sinh",
+        "sentence": "1% số học sinh của khối lớp là … học sinh."
+      },
+      {
+        "label": "Khối lớp đó có … học sinh.",
+        "left": 3,
+        "op": "×",
+        "right": 100,
+        "result": 300,
+        "unit": "học sinh",
+        "sentence": "Khối lớp đó có … học sinh."
+      }
+    ],
+    "h": [
+      "90 học sinh ứng với 30 phần bằng nhau. Trước hết em tìm số học sinh ứng với 1%.",
+      "Chia 90 cho 30 để được 1%, rồi nhân với 100 để được toàn bộ số học sinh."
+    ],
+    "solution": [
+      "90 : 30 = 3",
+      "1% số học sinh của khối lớp là 3 học sinh.",
+      "3 × 100 = 300",
+      "Khối lớp đó có 300 học sinh."
+    ]
+  },
+  {
+    "title": "Học sinh nữ của lớp",
+    "group": "Tỉ số phần trăm",
+    "q": "Một lớp có 40 học sinh, trong đó có 18 học sinh nữ. Hỏi số học sinh nữ chiếm bao nhiêu phần trăm số học sinh của lớp?",
+    "steps": [
+      {
+        "label": "Tỉ số của số học sinh nữ và số học sinh của lớp là … .",
+        "left": 18,
+        "op": ":",
+        "right": 40,
+        "result": 0.45,
+        "unit": "",
+        "sentence": "Tỉ số của số học sinh nữ và số học sinh của lớp là … ."
+      },
+      {
+        "label": "Số học sinh nữ chiếm … % số học sinh của lớp.",
+        "left": 0.45,
+        "op": "×",
+        "right": 100,
+        "result": 45,
+        "unit": "%",
+        "sentence": "Số học sinh nữ chiếm … % số học sinh của lớp."
+      }
+    ],
+    "h": [
+      "Trước hết em tìm tỉ số của 18 học sinh nữ so với 40 học sinh của lớp.",
+      "Chia 18 cho 40, rồi nhân thương với 100 và viết thêm kí hiệu % vào kết quả."
+    ],
+    "solution": [
+      "18 : 40 = 0,45",
+      "Tỉ số của số học sinh nữ và số học sinh của lớp là 0,45.",
+      "0,45 × 100 = 45",
+      "Số học sinh nữ chiếm 45% số học sinh của lớp."
+    ]
+  },
+  {
+    "title": "Ba lô được giảm giá",
+    "group": "Tỉ số phần trăm",
+    "q": "Một chiếc ba lô có giá 250 000 đồng. Cửa hàng giảm giá 20% giá ban đầu. Hỏi sau khi giảm giá, chiếc ba lô có giá bao nhiêu tiền?",
+    "steps": [
+      {
+        "label": "250 000 nhân với 20 được … .",
+        "left": 250000,
+        "op": "×",
+        "right": 20,
+        "result": 5000000,
+        "unit": "",
+        "sentence": "250 000 nhân với 20 được … ."
+      },
+      {
+        "label": "Số tiền được giảm là … đồng.",
+        "left": 5000000,
+        "op": ":",
+        "right": 100,
+        "result": 50000,
+        "unit": "đồng",
+        "sentence": "Số tiền được giảm là … đồng."
+      },
+      {
+        "label": "Sau khi giảm giá, chiếc ba lô có giá … đồng.",
+        "left": 250000,
+        "op": "-",
+        "right": 50000,
+        "result": 200000,
+        "unit": "đồng",
+        "sentence": "Sau khi giảm giá, chiếc ba lô có giá … đồng."
+      }
+    ],
+    "h": [
+      "Trước hết em tìm số tiền được giảm, tức là 20% của 250 000 đồng.",
+      "Nhân 250 000 với 20, chia cho 100 để được tiền giảm; sau đó lấy giá ban đầu trừ đi tiền giảm."
+    ],
+    "solution": [
+      "250 000 × 20 = 5 000 000",
+      "250 000 nhân với 20 được 5 000 000.",
+      "5 000 000 : 100 = 50 000",
+      "Số tiền được giảm là 50 000 đồng.",
+      "250 000 − 50 000 = 200 000",
+      "Sau khi giảm giá, chiếc ba lô có giá 200 000 đồng."
+    ]
+  },
+  {
+    "title": "Hộp quà hình hộp chữ nhật",
+    "group": "Hình hộp chữ nhật và hình lập phương",
+    "q": "Một hộp quà hình hộp chữ nhật có chiều dài 8 cm, chiều rộng 5 cm, chiều cao 4 cm. Tính diện tích xung quanh của hộp quà.",
+    "steps": [
+      {
+        "label": "Tổng chiều dài và chiều rộng của hộp quà là … cm.",
+        "left": 8,
+        "op": "+",
+        "right": 5,
+        "result": 13,
+        "unit": "cm",
+        "sentence": "Tổng chiều dài và chiều rộng của hộp quà là … cm."
+      },
+      {
+        "label": "Chu vi mặt đáy của hộp quà là … cm.",
+        "left": 13,
+        "op": "×",
+        "right": 2,
+        "result": 26,
+        "unit": "cm",
+        "sentence": "Chu vi mặt đáy của hộp quà là … cm."
+      },
+      {
+        "label": "Diện tích xung quanh của hộp quà là … cm².",
+        "left": 26,
+        "op": "×",
+        "right": 4,
+        "result": 104,
+        "unit": "cm²",
+        "sentence": "Diện tích xung quanh của hộp quà là … cm²."
+      }
+    ],
+    "h": [
+      "Diện tích xung quanh bằng chu vi mặt đáy nhân với chiều cao. Em tìm chu vi mặt đáy trước.",
+      "Chu vi mặt đáy bằng (chiều dài + chiều rộng) × 2; sau đó nhân chu vi mặt đáy với chiều cao 4 cm."
+    ],
+    "solution": [
+      "8 + 5 = 13",
+      "Tổng chiều dài và chiều rộng của hộp quà là 13 cm.",
+      "13 × 2 = 26",
+      "Chu vi mặt đáy của hộp quà là 26 cm.",
+      "26 × 4 = 104",
+      "Diện tích xung quanh của hộp quà là 104 cm²."
+    ]
+  },
+  {
+    "title": "Hộp phấn hình lập phương",
+    "group": "Hình hộp chữ nhật và hình lập phương",
+    "q": "Một hộp phấn hình lập phương có cạnh 6 cm. Tính diện tích toàn phần của hộp phấn.",
+    "steps": [
+      {
+        "label": "Diện tích một mặt của hộp phấn là … cm².",
+        "left": 6,
+        "op": "×",
+        "right": 6,
+        "result": 36,
+        "unit": "cm²",
+        "sentence": "Diện tích một mặt của hộp phấn là … cm²."
+      },
+      {
+        "label": "Diện tích toàn phần của hộp phấn là … cm².",
+        "left": 36,
+        "op": "×",
+        "right": 6,
+        "result": 216,
+        "unit": "cm²",
+        "sentence": "Diện tích toàn phần của hộp phấn là … cm²."
+      }
+    ],
+    "h": [
+      "Hình lập phương có 6 mặt bằng nhau. Em tính diện tích một mặt trước.",
+      "Diện tích một mặt bằng cạnh nhân cạnh; diện tích toàn phần bằng diện tích một mặt nhân với 6."
+    ],
+    "solution": [
+      "6 × 6 = 36",
+      "Diện tích một mặt của hộp phấn là 36 cm².",
+      "36 × 6 = 216",
+      "Diện tích toàn phần của hộp phấn là 216 cm²."
+    ]
+  },
+  {
+    "title": "Bể cá nhỏ",
+    "group": "Hình hộp chữ nhật và hình lập phương",
+    "q": "Một bể cá hình hộp chữ nhật có chiều dài 12 dm, chiều rộng 8 dm, chiều cao 5 dm. Tính thể tích của bể cá.",
+    "steps": [
+      {
+        "label": "12 nhân với 8 được … .",
+        "left": 12,
+        "op": "×",
+        "right": 8,
+        "result": 96,
+        "unit": "",
+        "sentence": "12 nhân với 8 được … ."
+      },
+      {
+        "label": "Thể tích của bể cá là … dm³.",
+        "left": 96,
+        "op": "×",
+        "right": 5,
+        "result": 480,
+        "unit": "dm³",
+        "sentence": "Thể tích của bể cá là … dm³."
+      }
+    ],
+    "h": [
+      "Thể tích hình hộp chữ nhật bằng chiều dài nhân chiều rộng rồi nhân chiều cao.",
+      "Nhân 12 với 8 trước, rồi nhân kết quả với chiều cao 5 dm."
+    ],
+    "solution": [
+      "12 × 8 = 96",
+      "12 nhân với 8 được 96.",
+      "96 × 5 = 480",
+      "Thể tích của bể cá là 480 dm³."
+    ]
+  },
+  {
+    "title": "Thùng nước của lớp",
+    "group": "Hình hộp chữ nhật và hình lập phương",
+    "q": "Một thùng nước hình hộp chữ nhật có chiều dài 80 cm, chiều rộng 50 cm, chiều cao 40 cm. Hỏi thùng chứa được bao nhiêu lít nước khi đổ đầy? Biết 1 dm³ = 1 lít.",
+    "steps": [
+      {
+        "label": "80 nhân với 50 được … .",
+        "left": 80,
+        "op": "×",
+        "right": 50,
+        "result": 4000,
+        "unit": "",
+        "sentence": "80 nhân với 50 được … ."
+      },
+      {
+        "label": "Thể tích của thùng nước là … cm³.",
+        "left": 4000,
+        "op": "×",
+        "right": 40,
+        "result": 160000,
+        "unit": "cm³",
+        "sentence": "Thể tích của thùng nước là … cm³."
+      },
+      {
+        "label": "Thùng chứa được … lít nước khi đổ đầy.",
+        "left": 160000,
+        "op": ":",
+        "right": 1000,
+        "result": 160,
+        "unit": "lít",
+        "sentence": "Thùng chứa được … lít nước khi đổ đầy."
+      }
+    ],
+    "h": [
+      "Em tính thể tích theo xăng-ti-mét khối trước, rồi đổi sang đề-xi-mét khối vì 1 dm³ = 1 lít.",
+      "Thể tích bằng 80 × 50 × 40. Đổi cm³ sang dm³ thì chia cho 1000."
+    ],
+    "solution": [
+      "80 × 50 = 4000",
+      "80 nhân với 50 được 4000.",
+      "4000 × 40 = 160 000",
+      "Thể tích của thùng nước là 160 000 cm³.",
+      "160 000 : 1000 = 160",
+      "Thùng chứa được 160 lít nước khi đổ đầy."
+    ]
+  },
+  {
+    "title": "Xe buýt đi về quê",
+    "group": "Chuyển động",
+    "q": "Một xe buýt chạy với vận tốc 45 km/giờ trong 3 giờ. Hỏi xe buýt đi được quãng đường dài bao nhiêu ki-lô-mét?",
+    "steps": [
+      {
+        "label": "Xe buýt đi được quãng đường dài … km.",
+        "left": 45,
+        "op": "×",
+        "right": 3,
+        "result": 135,
+        "unit": "km",
+        "sentence": "Xe buýt đi được quãng đường dài … km."
+      }
+    ],
+    "h": [
+      "Quãng đường bằng vận tốc nhân với thời gian đi.",
+      "Nhân vận tốc 45 km/giờ với thời gian 3 giờ."
+    ],
+    "solution": [
+      "45 × 3 = 135",
+      "Xe buýt đi được quãng đường dài 135 km."
+    ]
+  },
+  {
+    "title": "Xe máy đi giao hàng",
+    "group": "Chuyển động",
+    "q": "Một xe máy đi quãng đường 180 km trong 4 giờ. Tính vận tốc của xe máy.",
+    "steps": [
+      {
+        "label": "Vận tốc của xe máy là … km/giờ.",
+        "left": 180,
+        "op": ":",
+        "right": 4,
+        "result": 45,
+        "unit": "km/giờ",
+        "sentence": "Vận tốc của xe máy là … km/giờ."
+      }
+    ],
+    "h": [
+      "Vận tốc bằng quãng đường chia cho thời gian đi.",
+      "Chia quãng đường 180 km cho thời gian 4 giờ."
+    ],
+    "solution": [
+      "180 : 4 = 45",
+      "Vận tốc của xe máy là 45 km/giờ."
+    ]
+  },
+  {
+    "title": "Ô tô đi thăm bà",
+    "group": "Chuyển động",
+    "q": "Một ô tô đi quãng đường 150 km với vận tốc 50 km/giờ. Hỏi ô tô đi hết bao nhiêu thời gian?",
+    "steps": [
+      {
+        "label": "Ô tô đi hết … giờ.",
+        "left": 150,
+        "op": ":",
+        "right": 50,
+        "result": 3,
+        "unit": "giờ",
+        "sentence": "Ô tô đi hết … giờ."
+      }
+    ],
+    "h": [
+      "Thời gian bằng quãng đường chia cho vận tốc.",
+      "Chia quãng đường 150 km cho vận tốc 50 km/giờ."
+    ],
+    "solution": [
+      "150 : 50 = 3",
+      "Ô tô đi hết 3 giờ."
+    ]
+  },
+  {
+    "title": "Hai xe đi ngược chiều",
+    "group": "Chuyển động",
+    "q": "Hai ô tô khởi hành cùng một lúc từ hai đầu của quãng đường dài 225 km, đi ngược chiều nhau. Xe thứ nhất đi với vận tốc 40 km/giờ, xe thứ hai đi với vận tốc 35 km/giờ. Hỏi sau bao lâu hai xe gặp nhau?",
+    "steps": [
+      {
+        "label": "Mỗi giờ hai xe đi được tất cả … km.",
+        "left": 40,
+        "op": "+",
+        "right": 35,
+        "result": 75,
+        "unit": "km",
+        "sentence": "Mỗi giờ hai xe đi được tất cả … km."
+      },
+      {
+        "label": "Hai xe gặp nhau sau … giờ.",
+        "left": 225,
+        "op": ":",
+        "right": 75,
+        "result": 3,
+        "unit": "giờ",
+        "sentence": "Hai xe gặp nhau sau … giờ."
+      }
+    ],
+    "h": [
+      "Khi hai xe đi ngược chiều, mỗi giờ khoảng cách giữa hai xe giảm đi bằng tổng vận tốc của hai xe.",
+      "Cộng 40 với 35 để được quãng đường hai xe đi trong 1 giờ, rồi chia 225 km cho tổng vận tốc ấy."
+    ],
+    "solution": [
+      "40 + 35 = 75",
+      "Mỗi giờ hai xe đi được tất cả 75 km.",
+      "225 : 75 = 3",
+      "Hai xe gặp nhau sau 3 giờ."
+    ]
+  },
+  {
+    "title": "Xe máy đuổi kịp xe đạp",
+    "group": "Chuyển động",
+    "q": "Một xe đạp đi trước và cách một xe máy 60 km. Hai xe đi cùng chiều, xe đạp đi với vận tốc 15 km/giờ, xe máy đi với vận tốc 45 km/giờ. Hỏi sau bao lâu xe máy đuổi kịp xe đạp?",
+    "steps": [
+      {
+        "label": "Mỗi giờ xe máy đi nhanh hơn xe đạp … km.",
+        "left": 45,
+        "op": "-",
+        "right": 15,
+        "result": 30,
+        "unit": "km",
+        "sentence": "Mỗi giờ xe máy đi nhanh hơn xe đạp … km."
+      },
+      {
+        "label": "Xe máy đuổi kịp xe đạp sau … giờ.",
+        "left": 60,
+        "op": ":",
+        "right": 30,
+        "result": 2,
+        "unit": "giờ",
+        "sentence": "Xe máy đuổi kịp xe đạp sau … giờ."
+      }
+    ],
+    "h": [
+      "Khi đi cùng chiều, mỗi giờ xe máy rút ngắn khoảng cách bằng hiệu vận tốc của hai xe.",
+      "Lấy 45 trừ 15 để được quãng đường rút ngắn trong 1 giờ, rồi chia khoảng cách 60 km cho hiệu vận tốc ấy."
+    ],
+    "solution": [
+      "45 − 15 = 30",
+      "Mỗi giờ xe máy đi nhanh hơn xe đạp 30 km.",
+      "60 : 30 = 2",
+      "Xe máy đuổi kịp xe đạp sau 2 giờ."
+    ]
+  },
+  {
+    "title": "Buổi học nhóm",
+    "group": "Thời gian và đơn vị đo",
+    "q": "Bạn An làm bài tập trong 1 giờ 25 phút, sau đó đọc sách trong 50 phút. Hỏi bạn An đã học và đọc sách tất cả bao nhiêu phút?",
+    "steps": [
+      {
+        "label": "1 giờ bằng … phút.",
+        "left": 1,
+        "op": "×",
+        "right": 60,
+        "result": 60,
+        "unit": "phút",
+        "sentence": "1 giờ bằng … phút."
+      },
+      {
+        "label": "Bạn An làm bài tập trong … phút.",
+        "left": 60,
+        "op": "+",
+        "right": 25,
+        "result": 85,
+        "unit": "phút",
+        "sentence": "Bạn An làm bài tập trong … phút."
+      },
+      {
+        "label": "Bạn An đã học và đọc sách tất cả … phút.",
+        "left": 85,
+        "op": "+",
+        "right": 50,
+        "result": 135,
+        "unit": "phút",
+        "sentence": "Bạn An đã học và đọc sách tất cả … phút."
+      }
+    ],
+    "h": [
+      "Em đổi 1 giờ 25 phút sang phút trước, rồi cộng với thời gian đọc sách.",
+      "1 giờ = 60 phút. Cộng 60 với 25 để được thời gian làm bài, rồi cộng thêm 50 phút đọc sách."
+    ],
+    "solution": [
+      "1 × 60 = 60",
+      "1 giờ bằng 60 phút.",
+      "60 + 25 = 85",
+      "Bạn An làm bài tập trong 85 phút.",
+      "85 + 50 = 135",
+      "Bạn An đã học và đọc sách tất cả 135 phút."
+    ]
+  },
+  {
+    "title": "Chuyến xe buýt buổi sáng",
+    "group": "Thời gian và đơn vị đo",
+    "q": "Một chuyến xe buýt rời bến lúc 6 giờ 40 phút và đi trong 1 giờ 35 phút. Hỏi xe buýt đến nơi lúc mấy giờ?",
+    "steps": [
+      {
+        "label": "40 phút cộng với 35 phút được … phút.",
+        "left": 40,
+        "op": "+",
+        "right": 35,
+        "result": 75,
+        "unit": "phút",
+        "sentence": "40 phút cộng với 35 phút được … phút."
+      },
+      {
+        "label": "75 phút bằng 1 giờ … phút, phần phút còn lại là … phút.",
+        "left": 75,
+        "op": "-",
+        "right": 60,
+        "result": 15,
+        "unit": "phút",
+        "sentence": "75 phút bằng 1 giờ … phút, phần phút còn lại là … phút."
+      },
+      {
+        "label": "Xe buýt đến nơi lúc … giờ 15 phút.",
+        "left": 6,
+        "op": "+",
+        "right": 2,
+        "result": 8,
+        "unit": "giờ",
+        "sentence": "Xe buýt đến nơi lúc … giờ 15 phút."
+      }
+    ],
+    "h": [
+      "Em cộng phần phút trước: 40 phút + 35 phút. Nhớ đổi 60 phút thành 1 giờ.",
+      "75 phút = 1 giờ 15 phút. Phần giờ là 6 giờ + 1 giờ đi + 1 giờ đổi từ phút."
+    ],
+    "solution": [
+      "40 + 35 = 75",
+      "40 phút cộng với 35 phút được 75 phút.",
+      "75 − 60 = 15",
+      "75 phút bằng 1 giờ 15 phút, phần phút còn lại là 15 phút.",
+      "6 + 2 = 8",
+      "Xe buýt đến nơi lúc 8 giờ 15 phút."
+    ]
+  },
+  {
+    "title": "Sách mượn ở thư viện",
+    "group": "Biểu đồ, trung bình cộng và tỉ lệ thực tế",
+    "q": "Bảng số liệu ghi số sách lớp 5A mượn ở thư viện trong ba ngày:<table class=\"data\"><tr><th>Ngày</th><th>Thứ Hai</th><th>Thứ Tư</th><th>Thứ Sáu</th></tr><tr><td>Số sách</td><td>18</td><td>24</td><td>21</td></tr></table>Hỏi trung bình mỗi ngày lớp 5A mượn bao nhiêu quyển sách?",
+    "steps": [
+      {
+        "label": "18 cộng 24 được … quyển sách.",
+        "left": 18,
+        "op": "+",
+        "right": 24,
+        "result": 42,
+        "unit": "quyển sách",
+        "sentence": "18 cộng 24 được … quyển sách."
+      },
+      {
+        "label": "Ba ngày lớp 5A mượn tất cả … quyển sách.",
+        "left": 42,
+        "op": "+",
+        "right": 21,
+        "result": 63,
+        "unit": "quyển sách",
+        "sentence": "Ba ngày lớp 5A mượn tất cả … quyển sách."
+      },
+      {
+        "label": "Trung bình mỗi ngày lớp 5A mượn … quyển sách.",
+        "left": 63,
+        "op": ":",
+        "right": 3,
+        "result": 21,
+        "unit": "quyển sách",
+        "sentence": "Trung bình mỗi ngày lớp 5A mượn … quyển sách."
+      }
+    ],
+    "h": [
+      "Em đọc ba số trong bảng, tính tổng số sách của ba ngày trước, rồi chia đều cho 3 ngày.",
+      "Cộng 18, 24 và 21 để được tổng số sách, sau đó chia tổng cho 3."
+    ],
+    "solution": [
+      "18 + 24 = 42",
+      "18 cộng 24 được 42 quyển sách.",
+      "42 + 21 = 63",
+      "Ba ngày lớp 5A mượn tất cả 63 quyển sách.",
+      "63 : 3 = 21",
+      "Trung bình mỗi ngày lớp 5A mượn 21 quyển sách."
+    ]
+  },
+  {
+    "title": "Đoạn đường trên bản đồ",
+    "group": "Biểu đồ, trung bình cộng và tỉ lệ thực tế",
+    "q": "Trên bản đồ tỉ lệ 1 : 5000, đoạn đường từ trường đến công viên dài 6 cm. Hỏi đoạn đường đó ngoài thực tế dài bao nhiêu mét?",
+    "steps": [
+      {
+        "label": "Đoạn đường ngoài thực tế dài … cm.",
+        "left": 6,
+        "op": "×",
+        "right": 5000,
+        "result": 30000,
+        "unit": "cm",
+        "sentence": "Đoạn đường ngoài thực tế dài … cm."
+      },
+      {
+        "label": "Đoạn đường ngoài thực tế dài … m.",
+        "left": 30000,
+        "op": ":",
+        "right": 100,
+        "result": 300,
+        "unit": "m",
+        "sentence": "Đoạn đường ngoài thực tế dài … m."
+      }
+    ],
+    "h": [
+      "Tỉ lệ 1 : 5000 nghĩa là 1 cm trên bản đồ ứng với 5000 cm ngoài thực tế.",
+      "Nhân 6 cm với 5000 để được độ dài thực tế theo xăng-ti-mét, rồi chia cho 100 để đổi sang mét."
+    ],
+    "solution": [
+      "6 × 5000 = 30 000",
+      "Đoạn đường ngoài thực tế dài 30 000 cm.",
+      "30 000 : 100 = 300",
+      "Đoạn đường ngoài thực tế dài 300 m."
+    ]
+  },
+  {
+    "title": "Nấu cơm cho cả nhà",
+    "group": "Biểu đồ, trung bình cộng và tỉ lệ thực tế",
+    "q": "Để nấu cơm cho 4 người, mẹ dùng 600 g gạo. Hỏi để nấu cơm cho 7 người với lượng gạo mỗi người như nhau, mẹ cần dùng bao nhiêu gam gạo?",
+    "steps": [
+      {
+        "label": "Lượng gạo cho mỗi người là … g.",
+        "left": 600,
+        "op": ":",
+        "right": 4,
+        "result": 150,
+        "unit": "g",
+        "sentence": "Lượng gạo cho mỗi người là … g."
+      },
+      {
+        "label": "Lượng gạo mẹ cần dùng cho 7 người là … g.",
+        "left": 150,
+        "op": "×",
+        "right": 7,
+        "result": 1050,
+        "unit": "g",
+        "sentence": "Lượng gạo mẹ cần dùng cho 7 người là … g."
+      }
+    ],
+    "h": [
+      "Trước hết em tìm lượng gạo cho một người, rồi tính cho 7 người.",
+      "Chia 600 g cho 4 người, sau đó nhân lượng gạo của một người với 7."
+    ],
+    "solution": [
+      "600 : 4 = 150",
+      "Lượng gạo cho mỗi người là 150 g.",
+      "150 × 7 = 1050",
+      "Lượng gạo mẹ cần dùng cho 7 người là 1050 g."
+    ]
+  }
+];
+const WORD=WORD_OLD.concat(WORD_NEW);
+
 [MATH_NEW,QUICK_B,QUICK_C,CHALLENGE].forEach(arr=>arr.forEach((it,i)=>{if(it.t==="mc"){const r=i%4;it.o=it.o.slice(r).concat(it.o.slice(0,r));it.a=(it.a-r+4)%4}}));
 const ARTICLES=[{title:"Chiếc hộp hạt giống",genre:"Truyện ngắn",text:TEXT,qs:READ},...READ_NEW];
 const MATH=MATH_OLD.concat(MATH_NEW);
@@ -881,6 +1560,108 @@ Object.assign(WRITE,WRITE_NEW);
 WRITE.A.openings=["Tiếng trống vừa dứt, sân trường như bừng tỉnh…","Giờ ra chơi, sân trường em rộn ràng nhất là…"];
 WRITE.B.openings=["Bài thơ em nhớ nhất là bài thơ viết về…","Mỗi lần đọc bài thơ ấy, em lại thấy…"];
 const CHECKS=["Bài của em đủ mở – thân (khai triển) – kết.","Mỗi câu đủ ý, không có câu cụt.","Đầu câu viết hoa, tên riêng viết hoa.","Dấu câu đặt đúng chỗ (chấm, phẩy, hỏi, than).","Em đã đọc lại một lượt và sửa lỗi chính tả."];
+
+
+/* Tập làm văn HK2 — tự soạn, bám tiến trình Tiếng Việt 5 tập hai KNTT.
+   Không chép nguyên văn SGK/văn mẫu; không phải nội dung chính thức của NXB. */
+const TLV_TYPES=[
+{id:"taNguoi",week:"Tuần 19–22 · ôn lại tuần 32",name:"Bài văn tả người",
+ goal:"Tả một người bằng chi tiết tiêu biểu về ngoại hình, hoạt động và tính cách, có cảm xúc của em.",
+ structure:["<b>Mở bài:</b> Giới thiệu người được tả và ấn tượng chung của em.",
+  "<b>Thân bài:</b> Chọn vài chi tiết tiêu biểu về ngoại hình; tả hoạt động, lời nói, việc làm thể hiện tính cách; xen một kỉ niệm ngắn nếu hợp.",
+  "<b>Kết bài:</b> Nêu tình cảm của em và điều em học được từ người ấy."],
+ find:["Người ấy là ai? Điều gì ở người ấy làm em nhớ nhất?",
+  "Chọn 2–3 chi tiết ngoại hình thật tiêu biểu, không liệt kê từ đầu đến chân.",
+  "Người ấy thường làm gì, nói gì? Việc ấy cho thấy tính cách nào?"],
+ outlineLabels:["Mở bài: người được tả, ấn tượng chung","Thân bài: chi tiết tiêu biểu, hoạt động, tính cách","Kết bài: tình cảm, điều em học được"],
+ checks:["Em tả chi tiết tiêu biểu, không liệt kê tràn lan.","Hoạt động và việc làm làm rõ tính cách của người được tả.","Bài có cảm xúc thật của em, không chỉ kể bên ngoài.","Mỗi câu đủ ý; đầu câu và tên riêng viết hoa.","Em đã đọc lại và sửa dấu câu, lỗi chính tả."],
+ prompts:[
+  {id:"hk2-ta-nguoi-1",title:"Tả cô bán bánh mì trước cổng trường em vào buổi sáng.",
+   openings:["Sáng nào đến trường, em cũng thấy cô…","Điều em nhớ nhất ở cô bán bánh mì là…"]},
+  {id:"hk2-ta-nguoi-2",title:"Tả bác bảo vệ trường em trong một ngày làm việc.",
+   openings:["Người đầu tiên em gặp khi đến trường là…","Bác bảo vệ trường em luôn…"]}]},
+{id:"camXuc",week:"Tuần 23–24",name:"Đoạn văn thể hiện tình cảm, cảm xúc về một sự việc",
+ goal:"Kể ngắn gọn một sự việc và bộc lộ cảm xúc thật của em trước, trong và sau sự việc.",
+ structure:["<b>Mở đoạn:</b> Giới thiệu sự việc và cảm xúc chung của em.",
+  "<b>Khai triển:</b> Kể diễn biến chính theo trình tự; nói rõ em đã nghĩ gì, cảm thấy thế nào ở từng lúc; nêu chi tiết làm em xúc động hoặc vui nhất.",
+  "<b>Kết đoạn:</b> Cảm xúc còn lại trong em và điều em rút ra được."],
+ find:["Sự việc xảy ra khi nào, ở đâu, có ai cùng tham gia?",
+  "Lúc đầu em cảm thấy thế nào? Cảm xúc thay đổi ra sao?",
+  "Chi tiết nào làm em nhớ nhất? Vì sao?"],
+ outlineLabels:["Mở đoạn: sự việc, cảm xúc chung","Khai triển: diễn biến và cảm xúc của em","Kết đoạn: điều còn đọng lại, bài học"],
+ checks:["Em kể sự việc rõ ràng nhưng không sa vào kể dài.","Cảm xúc được bộc lộ bằng chi tiết cụ thể, không chỉ viết “em rất vui”.","Các câu nối với nhau theo trình tự hợp lí.","Mỗi câu đủ ý; dấu câu đặt đúng chỗ.","Em đã đọc lại và sửa lỗi chính tả."],
+ prompts:[
+  {id:"hk2-cam-xuc-1",title:"Viết đoạn văn thể hiện tình cảm, cảm xúc của em về buổi trồng cây của lớp ở sân trường.",
+   openings:["Buổi trồng cây hôm ấy để lại trong em…","Khi tự tay vun đất cho cây non, em cảm thấy…"]},
+  {id:"hk2-cam-xuc-2",title:"Viết đoạn văn thể hiện tình cảm, cảm xúc của em khi giúp một bạn mới chuyển đến lớp làm quen với trường.",
+   openings:["Ngày đầu bạn mới đến lớp, em nhận thấy…","Điều làm em vui nhất khi giúp bạn là…"]}]},
+{id:"chuongTrinh",week:"Tuần 25–26",name:"Chương trình hoạt động",
+ goal:"Lập một chương trình hoạt động rõ mục đích, thời gian, địa điểm, người tham gia, phân công và nội dung theo thứ tự.",
+ structure:["<b>Tiêu đề chương trình</b> ngắn gọn, rõ hoạt động.",
+  "<b>Thông tin chung:</b> mục đích, thời gian, địa điểm, người tham gia.",
+  "<b>Phân công:</b> ai chuẩn bị, ai phụ trách từng phần việc.",
+  "<b>Nội dung:</b> các hoạt động theo thứ tự thời gian, ghi rõ giờ bắt đầu từng phần nếu có."],
+ find:["Hoạt động này tổ chức để làm gì? Ai sẽ tham gia?",
+  "Cần chuẩn bị những gì? Ai phụ trách việc nào?",
+  "Hoạt động diễn ra theo thứ tự nào, phần nào trước, phần nào sau?"],
+ outlineLabels:["Chuẩn bị trước hoạt động","Nội dung chính theo thứ tự","Kết thúc và rút kinh nghiệm"],
+ checks:["Chương trình có đủ mục đích, thời gian, địa điểm, người tham gia.","Phân công rõ người, rõ việc, không bỏ sót phần chuẩn bị.","Nội dung xếp theo thứ tự hợp lí, dễ thực hiện.","Câu văn ngắn gọn, rõ ràng, đúng chính tả.","Em đã đọc lại để kiểm tra giờ giấc và thứ tự các phần."],
+ prompts:[
+  {id:"hk2-chuong-trinh-1",title:"Lập chương trình hoạt động cho Ngày hội đổi sách của lớp em.",
+   openings:["CHƯƠNG TRÌNH NGÀY HỘI ĐỔI SÁCH LỚP 5…","Mục đích: …"]},
+  {id:"hk2-chuong-trinh-2",title:"Lập chương trình hoạt động chăm sóc cây xanh ở sân trường trong một buổi sáng thứ Bảy.",
+   openings:["CHƯƠNG TRÌNH CHĂM SÓC CÂY XANH…","Thời gian: … Địa điểm: …"]}]},
+{id:"tanThanh",week:"Tuần 28–30",name:"Đoạn văn nêu ý kiến tán thành",
+ goal:"Nêu rõ ý kiến tán thành, đưa lí do và dẫn chứng thuyết phục bằng giọng lịch sự.",
+ structure:["<b>Ý kiến:</b> Em tán thành việc gì? Nói rõ ngay từ đầu.",
+  "<b>Lí do:</b> Vì sao việc ấy tốt, có ích? Nêu 2–3 lí do.",
+  "<b>Dẫn chứng:</b> Ví dụ thật ở lớp, ở trường hoặc trong đời sống làm rõ từng lí do.",
+  "<b>Kết luận:</b> Khẳng định lại ý kiến và kêu gọi mọi người cùng thực hiện."],
+ find:["Em tán thành việc gì? Việc ấy mang lại lợi ích gì?",
+  "Em có ví dụ thật nào chứng minh lợi ích ấy?",
+  "Làm thế nào để mọi người cùng thực hiện được?"],
+ outlineLabels:["Ý kiến tán thành của em","Lí do và dẫn chứng","Kết luận, lời kêu gọi lịch sự"],
+ checks:["Ý kiến tán thành được nêu rõ ngay từ đầu đoạn.","Mỗi lí do đều có dẫn chứng cụ thể đi kèm.","Giọng văn lịch sự, không chê bai người có ý kiến khác.","Các câu liên kết chặt chẽ bằng từ nối hợp lí.","Em đã đọc lại và sửa dấu câu, lỗi chính tả."],
+ prompts:[
+  {id:"hk2-tan-thanh-1",title:"Viết đoạn văn nêu ý kiến tán thành việc học sinh mang bình nước cá nhân thay cho chai nhựa dùng một lần.",
+   openings:["Em tán thành việc mang bình nước cá nhân vì…","Theo em, mỗi bạn nên có một bình nước riêng bởi…"]},
+  {id:"hk2-tan-thanh-2",title:"Viết đoạn văn nêu ý kiến tán thành việc dành 15 phút đầu giờ học để cả lớp đọc sách.",
+   openings:["Em rất tán thành việc dành 15 phút đọc sách mỗi ngày vì…","Đọc sách 15 phút mỗi ngày là một thói quen tốt bởi…"]}]},
+{id:"taPhongCanh",week:"Tuần 31",name:"Bài văn tả phong cảnh",
+ goal:"Tả một phong cảnh theo trình tự quan sát hợp lí, có hình ảnh, âm thanh và cảm xúc của em.",
+ structure:["<b>Mở bài:</b> Giới thiệu phong cảnh, thời điểm em quan sát và ấn tượng chung.",
+  "<b>Thân bài:</b> Tả theo trình tự (từ xa đến gần, từ trên xuống dưới hoặc theo thời gian); chọn hình ảnh, màu sắc, âm thanh tiêu biểu; xen cảm xúc của em.",
+  "<b>Kết bài:</b> Tình cảm của em với phong cảnh và mong muốn giữ gìn cảnh đẹp."],
+ find:["Em quan sát cảnh vào lúc nào? Ấn tượng đầu tiên là gì?",
+  "Em sẽ tả theo trình tự nào để người đọc dễ hình dung?",
+  "Màu sắc, âm thanh nào nổi bật nhất? Em cảm thấy ra sao?"],
+ outlineLabels:["Mở bài: phong cảnh, thời điểm, ấn tượng chung","Thân bài: tả theo trình tự, chi tiết tiêu biểu","Kết bài: tình cảm, mong muốn giữ gìn"],
+ checks:["Bài tả theo một trình tự quan sát rõ ràng.","Có hình ảnh, màu sắc hoặc âm thanh tiêu biểu, không liệt kê rời rạc.","Cảm xúc của em được xen vào tự nhiên.","Câu văn có hình ảnh so sánh, nhân hóa vừa phải, không lạm dụng.","Em đã đọc lại và sửa dấu câu, lỗi chính tả."],
+ prompts:[
+  {id:"hk2-phong-canh-1",title:"Tả cảnh công viên gần nhà em vào một buổi sáng cuối tuần.",
+   openings:["Sáng Chủ nhật, công viên gần nhà em…","Bước vào công viên, điều đầu tiên em cảm nhận được là…"]},
+  {id:"hk2-phong-canh-2",title:"Tả cảnh bờ kênh gần trường em (hoặc một dòng sông em từng đến) vào buổi chiều.",
+   openings:["Chiều xuống, mặt kênh như…","Đứng bên bờ kênh, em nghe thấy…"]}]},
+{id:"phanDoi",week:"Tuần 33–34",name:"Đoạn văn nêu ý kiến phản đối",
+ goal:"Nêu rõ ý kiến phản đối một việc chưa tốt, đưa lí do, dẫn chứng và cách khắc phục bằng giọng lịch sự.",
+ structure:["<b>Ý kiến:</b> Em phản đối việc gì? Nói rõ, lịch sự ngay từ đầu.",
+  "<b>Lí do:</b> Việc ấy gây hại hoặc bất tiện ra sao? Nêu 2–3 lí do.",
+  "<b>Dẫn chứng:</b> Ví dụ thật em từng thấy ở trường, ở khu phố.",
+  "<b>Kết luận:</b> Đề xuất cách làm đúng và kêu gọi mọi người cùng thực hiện."],
+ find:["Việc em phản đối gây hậu quả gì cho mọi người?",
+  "Em từng chứng kiến ví dụ nào về việc ấy?",
+  "Thay vào đó, mọi người nên làm gì?"],
+ outlineLabels:["Ý kiến phản đối của em","Lí do và dẫn chứng","Cách khắc phục, lời kêu gọi lịch sự"],
+ checks:["Ý kiến phản đối được nêu rõ và lịch sự.","Lí do gắn với dẫn chứng thật, không nói chung chung.","Em phản đối việc làm chưa tốt, không công kích người khác.","Đoạn văn có đề xuất cách làm đúng ở cuối.","Em đã đọc lại và sửa dấu câu, lỗi chính tả."],
+ prompts:[
+  {id:"hk2-phan-doi-1",title:"Viết đoạn văn nêu ý kiến phản đối việc xả rác ở công viên và nơi công cộng.",
+   openings:["Em phản đối việc xả rác nơi công cộng vì…","Theo em, xả rác ở công viên là việc không nên làm bởi…"]},
+  {id:"hk2-phan-doi-2",title:"Viết đoạn văn nêu ý kiến phản đối việc chen hàng khi mua quà sáng ở cổng trường.",
+   openings:["Em không tán thành việc chen hàng mua quà sáng vì…","Chen hàng tưởng là nhanh hơn, nhưng theo em…"]}]}
+];
+function tlvType(){return TLV_TYPES.find(t=>t.id===S.tlv.type)||TLV_TYPES[0]}
+function tlvWritten(t){return t.prompts.filter(p=>String(S.tlv.texts[p.id]||"").trim()).length}
+function tlvWrittenAll(){return TLV_TYPES.reduce((a,t)=>a+tlvWritten(t),0)}
 
 /* ---------- Dùng chung ---------- */
 function parseNum(s){
@@ -902,10 +1683,10 @@ function hintsHTML(st,i,item){
   return h;
 }
 function bindHint(st,i){const b=document.getElementById("hintBtn");if(b)b.onclick=()=>{st.hints[i]=(st.hints[i]||0)+1;save();render()}}
-function head(title,idx,total,done){
+function head(title,idx,total,done,label){
   return `<button class="back" id="homeBtn">← Khu lớp 5</button><h1>${title}</h1>
   <div class="bar"><i style="width:${total?Math.round(done/total*100):0}%"></i></div>
-  <p class="progress">Câu ${Math.min(idx+1,total)}/${total} · Đã xong ${done}/${total}</p>`;
+  <p class="progress">${label||"Câu"} ${Math.min(idx+1,total)}/${total} · Đã xong ${done}/${total}</p>`;
 }
 function navHTML(idx,total,lastLabel){
   return `<div class="navrow"><button class="btn soft" id="prevBtn" ${idx===0?"disabled":""}>← Câu trước</button>
@@ -947,9 +1728,15 @@ function quickState(){return S.quickSets[S.quickSets.choice]}
 function quickDone(set){const k=set||S.quickSets.choice;return quizDone(QUICK_SETS[k],S.quickSets[k])}
 function wordStepOK(step,vals){
   if(!vals||vals.length<4)return false;
-  const num=v=>{v=String(v||"").trim().replace(/\s/g,"").replace(",",".");if(/^\d+\/\d+$/.test(v)){const[a,b]=v.split("/").map(Number);return a/b}return Number(v)};
+  const num=v=>{v=String(v||"").trim().replace(/[\s\u00a0]/g,"");if(/^\d+\/\d+$/.test(v)){const[a,b]=v.split("/").map(Number);return a/b}if(/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,"");else v=v.replace(",",".");return Number(v)};
   const op=String(vals[1]||"").trim().replace(/[xX*]/g,"×").replace("/","：").replace("：",":");
   return Math.abs(num(vals[0])-num(step.left))<1e-9&&op===step.op&&Math.abs(num(vals[2])-num(step.right))<1e-9&&Math.abs(num(vals[3])-num(step.result))<1e-9;
+}
+function wordCellOK(step,j,v){
+  if(String(v||"").trim()==="")return false;
+  if(j===1)return String(v).trim().replace(/[xX*]/g,"×").replace("/","：").replace("：",":")===step.op;
+  const probe=[String(step.left),step.op,String(step.right),String(step.result)];
+  probe[j]=v;return wordStepOK(step,probe);
 }
 function wordDoneOne(i){const vals=S.word.inputs[i]||[];return WORD[i].steps.every((step,k)=>wordStepOK(step,vals[k]))}
 function wordDone(){return WORD.filter((w,i)=>wordDoneOne(i)).length}
@@ -988,7 +1775,7 @@ function renderGeneric(kind){
              challenge:{title:"🚀 Thử thách mở rộng",items:CHALLENGE,st:S.challenge}}[kind];
   const st=cfg.st,i=Math.min(st.idx,cfg.items.length-1),it=cfg.items[i];
   let body=(it.g?`<span class="group">${it.g}</span>`:"")+`<p class="q">Câu ${i+1}. ${it.q}</p>`;
-  if(kind==="challenge"&&i===0)body=`<p class="note">Phần này là luyện thêm tùy chọn, <b>không nằm trong lộ trình ôn kiểm tra chung</b> ngày 21–22/12.</p>`+body;
+  if(kind==="challenge"&&i===0)body=`<p class="note">Phần này là luyện nhanh tùy chọn. Muốn giải bài toán có lời văn từng bước, em vào mục Bài toán có lời văn nhé.</p>`+body;
   body+=it.t==="mc"?mcHTML(st,i,it):inputBody(st,i,it);
   app.innerHTML=head(cfg.title,i,cfg.items.length,quizDone(cfg.items,st))
     +`<section class="panel">${body}${navHTML(i,cfg.items.length)}</section>`;
@@ -1011,28 +1798,36 @@ function renderGenericResult(kind){
   document.getElementById("homeBtn").onclick=document.getElementById("homeBtn2").onclick=()=>{view="home";render()};
   document.getElementById("againBtn").onclick=()=>{st.idx=missing.length?missing[0]:0;save();view=kind;render()};
 }
+function wordGroups(){const g=["Tất cả"];WORD.forEach(w=>{if(!g.includes(w.group))g.push(w.group)});return g}
+function wordFiltered(){const f=S.word.filter;return WORD.map((w,i)=>i).filter(i=>f==="Tất cả"||WORD[i].group===f)}
 function renderWord(){
-  const st=S.word,i=Math.min(st.idx,WORD.length-1),w=WORD[i],done=wordDoneOne(i);
+  const st=S.word,list=wordFiltered();
+  if(!list.includes(st.idx))st.idx=list[0];
+  const i=st.idx,pos=list.indexOf(i),w=WORD[i],done=wordDoneOne(i);
   const vals=st.inputs[i]||[];
-  let body=`<span class="group">${w.group}</span><p class="q">Bài ${i+1}. ${w.q}</p>
+  let body=`<div class="filterrow"><label for="wordFilter">Chọn dạng bài:</label>
+  <select id="wordFilter">${wordGroups().map(g=>{const n=g==="Tất cả"?WORD.length:WORD.filter(x=>x.group===g).length;return `<option value="${esc(g)}" ${g===st.filter?"selected":""}>${esc(g)} (${n} bài)</option>`}).join("")}</select>
+  <span>Dạng này: bài ${pos+1}/${list.length}</span></div>`;
+  body+=`<span class="group">${w.group}</span><p class="q">Bài ${i+1}. ${w.q}</p>
   <p><b>✏️ Bài giải</b> — em tự điền số và dấu phép tính vào ô trắng. Đúng hết mới qua bài tiếp theo nhé.</p>`;
   w.steps.forEach((step,k)=>{
     const v=vals[k]||["","","",""];
-    const cell=(j,ph,cls)=>`<input class="${cls||""} ${st.checked[i]&&String(v[j]||"").trim()!==""?(wordStepOK(step,v)||String(v[j]).trim()===String([step.left,step.op,step.right,step.result][j])?"ok":"no"):""}" data-step="${k}" data-cell="${j}" value="${esc(v[j]||"")}" placeholder="${ph}" autocomplete="off" inputmode="${j===1?"text":"decimal"}">`;
+    const cell=(j,ph,cls)=>`<input class="${cls||""} ${st.checked[i]&&String(v[j]||"").trim()!==""?(wordCellOK(step,j,v[j])?"ok":"no"):""}" data-step="${k}" data-cell="${j}" value="${esc(v[j]||"")}" placeholder="${ph}" autocomplete="off" inputmode="${j===1?"text":"decimal"}">`;
     body+=`<div class="wordstep"><b>Bước ${k+1}.</b> ${step.label}
-    <div class="expr">${cell(0,"số")}${cell(1,"dấu","op")}${cell(2,"số")}<span class="eq">=</span>${cell(3,"kết quả")}<span class="unit">${step.unit}</span></div></div>`;
+    <div class="expr">${cell(0,"số")}${cell(1,"dấu","op")}${cell(2,"số")}<span class="eq">=</span>${cell(3,"kết quả")}${step.unit?`<span class="unit">${step.unit}</span>`:""}</div></div>`;
   });
   body+=`<button class="btn green" id="wordCheck">Kiểm tra bài giải</button>`;
   if(st.checked[i])body+=done?`<p class="fb ok">✅ Đúng hết rồi, giỏi lắm!</p><div class="solution"><b>Bài giải hoàn chỉnh</b><br>${w.solution.map((x,k)=>`<span class="${k%2?"solsent":"solcalc"}">${esc(x)}</span>`).join("")}<span class="copy">Em chép bài giải vào vở cho nhớ nhé!</span></div>`
     :`<p class="fb no">Còn ô chưa đúng. Em xem lại từng bước, dùng gợi ý hoặc bảng nháp rồi kiểm tra nữa nhé.</p>`;
   body+=hintsHTML(st,i,w);
   body+=`<p><b>📝 Bảng nháp</b> (không chấm điểm)</p><textarea id="scratch" placeholder="Em nháp phép tính vào đây…">${esc(st.scratch[i]||"")}</textarea>`;
-  app.innerHTML=head("🧮 Bài toán có lời văn",i,WORD.length,wordDone())
+  app.innerHTML=head("🧮 Bài toán có lời văn",i,WORD.length,wordDone(),"Bài")
     +`<section class="panel">${body}
-    <div class="navrow"><button class="btn soft" id="prevBtn" ${i===0?"disabled":""}>← Bài trước</button>
-    <button class="btn" id="nextBtn" ${done?"":"disabled"}>${i>=WORD.length-1?"Xem kết quả →":"Bài tiếp theo →"}</button></div>
+    <div class="navrow"><button class="btn soft" id="prevBtn" ${pos===0?"disabled":""}>← Bài trước</button>
+    <button class="btn" id="nextBtn" ${done?"":"disabled"}>${pos>=list.length-1?"Xem kết quả →":"Bài tiếp theo →"}</button></div>
     <p class="saved">Bài dở được lưu trên máy này. Chưa đúng hết thì chưa qua bài, em cứ sửa thong thả nhé!</p></section>`;
   document.getElementById("homeBtn").onclick=()=>{view="home";render()};
+  document.getElementById("wordFilter").onchange=e=>{st.filter=e.target.value;st.idx=wordFiltered()[0];save();window.scrollTo(0,0);render()};
   document.querySelectorAll("[data-step]").forEach(el=>el.oninput=()=>{
     const k=+el.dataset.step,j=+el.dataset.cell;
     st.inputs[i]=st.inputs[i]||[];st.inputs[i][k]=st.inputs[i][k]||["","","",""];
@@ -1041,8 +1836,8 @@ function renderWord(){
   document.getElementById("scratch").oninput=e=>{st.scratch[i]=e.target.value;save()};
   document.getElementById("wordCheck").onclick=()=>{st.checked[i]=true;save();render()};
   bindHint(st,i);
-  document.getElementById("prevBtn").onclick=()=>{st.idx=Math.max(0,i-1);save();window.scrollTo(0,0);render()};
-  document.getElementById("nextBtn").onclick=()=>{if(!done)return;if(i>=WORD.length-1)view="wordResult";else st.idx++;save();window.scrollTo(0,0);render()};
+  document.getElementById("prevBtn").onclick=()=>{if(pos>0)st.idx=list[pos-1];save();window.scrollTo(0,0);render()};
+  document.getElementById("nextBtn").onclick=()=>{if(!done)return;if(pos>=list.length-1)view="wordResult";else st.idx=list[pos+1];save();window.scrollTo(0,0);render()};
 }
 function renderWordResult(){
   const done=wordDone(),missing=WORD.map((w,i)=>i).filter(i=>!wordDoneOne(i));
@@ -1090,10 +1885,9 @@ function renderHome(){
   <h1>⭐ Ôn tập đặc biệt</h1>
   <p><span class="badge" style="background:#7c4dbd;color:#fff;font-size:16px">KHU LỚP 5</span></p>
   <p class="sub">Nhiều dạng bài để em luyện thong thả. Bài dở được lưu trên máy này.</p>
-  <section class="route"><h2>🗓 Lộ trình ôn 2 ngày</h2>
-  <p><b>21/12 · Tiếng Việt:</b> Đọc hiểu 1–2 bài, nối đáp án, Luyện từ và câu, viết 1 đề (mỗi phần gợi ý 35 phút).</p>
-  <p><b>22/12 · Toán:</b> Toán tổng hợp, Bài toán có lời văn, Đặt tính và Luyện nhanh một bộ (mỗi phần gợi ý 35 phút).</p>
-  <p>Thử thách mở rộng là phần luyện thêm tùy chọn, không nằm trong lộ trình này.</p></section>
+  <section class="route"><h2>🗓 Lộ trình học kì 2</h2>
+  <p><b>Tập làm văn:</b> tuần 19–22 tả người · 23–24 cảm xúc về sự việc · 25–26 chương trình hoạt động · 28–30 ý kiến tán thành · 31 tả phong cảnh · 32 ôn tả người · 33–34 ý kiến phản đối.</p>
+  <p><b>Toán giải:</b> chọn dạng em đang học — tỉ số phần trăm, hình hộp chữ nhật và hình lập phương, chuyển động, thời gian, biểu đồ và tỉ lệ thực tế.</p></section>
   <h2 class="sec">📚 Tiếng Việt</h2>
   <button class="card blue" data-go="read"><span class="badge">📖 ĐỌC HIỂU · 5 BÀI</span>
   <h2>Đọc hiểu</h2><p>Truyện, khoa học, thơ và thư. Mỗi bài có trắc nghiệm và tự luận trả lời đủ 2 câu.</p>
@@ -1104,15 +1898,15 @@ function renderHome(){
   <button class="card purple" data-go="lang"><span class="badge">🧩 LUYỆN TỪ VÀ CÂU</span>
   <h2>Luyện từ và câu</h2><p>${LANG.length} câu ngắn: từ đồng nghĩa, trái nghĩa, nhiều nghĩa, quan hệ từ, thành phần câu và dấu câu.</p>
   <p class="go">Đã xong ${quizDone(LANG,S.lang)}/${LANG.length} · Luyện ngay →</p></button>
-  <button class="card purple" data-go="write"><span class="badge">✏️ VIẾT · 4 ĐỀ</span>
-  <h2>Viết</h2><p>Tả cảnh, cảm xúc về thơ, tả người em quý mến, kể việc tốt hoặc trải nghiệm đáng nhớ. Có dàn ý và bảng tự rà soát.</p>
-  <p class="go">Đã viết ${written}/4 đề · Vào luyện viết →</p></button>
+  <button class="card purple" data-go="tlv"><span class="badge">✏️ TẬP LÀM VĂN HK2 · KNTT · 6 DẠNG · 12 ĐỀ</span>
+  <h2>Tập làm văn HK2 · KNTT</h2><p>Tả người, cảm xúc về sự việc, chương trình hoạt động, ý kiến tán thành, tả phong cảnh, ý kiến phản đối. Bám tiến trình Tiếng Việt 5 tập hai KNTT; có tìm ý, dàn ý và bảng tự rà soát. Ôn lại HK1 gồm 4 đề cũ.</p>
+  <p class="go">Đã viết ${tlvWrittenAll()}/12 đề HK2 · Ôn lại HK1 ${written}/4 đề · Vào luyện viết →</p></button>
   <h2 class="sec">🔢 Toán</h2>
   <button class="card" data-go="math"><span class="badge">🔢 TOÁN TỔNG HỢP · 30 CÂU</span>
   <h2>Toán tổng hợp</h2><p>Số thập phân, phân số, đo lường, hình học và bài toán có lời văn.</p>
   <p class="go">Đã xong ${mathDone()}/${MATH.length} · Bắt đầu làm →</p></button>
-  <button class="card orange" data-go="word"><span class="badge">🧮 BÀI TOÁN CÓ LỜI VĂN · 12 BÀI</span>
-  <h2>Bài toán có lời văn</h2><p>Điền khuyết bài giải từng bước, tự nhập số và dấu phép tính, có bảng nháp.</p>
+  <button class="card orange" data-go="word"><span class="badge">🧮 BÀI TOÁN CÓ LỜI VĂN · ${WORD.length} BÀI</span>
+  <h2>Bài toán có lời văn</h2><p>Điền khuyết bài giải từng bước, tự nhập số và dấu phép tính, có bảng nháp. Lọc theo dạng: tỉ số phần trăm, hình hộp, chuyển động, thời gian, biểu đồ và tỉ lệ thực tế.</p>
   <p class="go">Đã xong ${wordDone()}/${WORD.length} bài · Giải bài →</p></button>
   <a class="card green" href="dat-tinh/"><span class="badge">✍️ ĐẶT TÍNH</span>
   <h2>Đặt tính</h2><p>Cộng, trừ, nhân, chia số thập phân; mỗi phép 5 mức, 35 bài một mức. Chia lớp 5 tự trừ, chỉ ghi kết quả.</p>
@@ -1121,7 +1915,7 @@ function renderHome(){
   <h2>Luyện nhanh Toán</h2><p>Bộ A, B, C — mỗi bộ 12 câu ngắn, Bộ C khó hơn một chút.</p>
   <p class="go">A ${quickDone("A")}/12 · B ${quickDone("B")}/12 · C ${quickDone("C")}/12 · Luyện nhanh →</p></button>
   <button class="card blue" data-go="challenge"><span class="badge">🚀 THỬ THÁCH MỞ RỘNG · TÙY CHỌN</span>
-  <h2>Thử thách mở rộng</h2><p>9 câu tỉ số phần trăm, thể tích và quãng đường – vận tốc – thời gian. Không nằm trong lộ trình ôn kiểm tra chung.</p>
+  <h2>Thử thách mở rộng</h2><p>9 câu luyện nhanh tỉ số phần trăm, thể tích và quãng đường – vận tốc – thời gian.</p>
   <p class="go">Đã xong ${quizDone(CHALLENGE,S.challenge)}/${CHALLENGE.length} · Thử sức →</p></button>
   <p class="note">Đây là <b>bài ôn luyện do thầy Nam soạn</b>, không phải đề kiểm tra chính thức. Đồng hồ 35 phút chỉ để tập canh giờ, hết giờ bài vẫn làm tiếp được.</p>`;
   document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{view=b.dataset.go;window.scrollTo(0,0);render()});
@@ -1207,12 +2001,77 @@ function renderRead(){
 const countWords=s=>String(s||"").trim()?String(s).trim().split(/\s+/).length:0;
 const countSentences=s=>(String(s||"").match(/[.!?…]+(?=\s|$)/g)||[]).length;
 
+
+function renderTLV(){
+  const writtenOld=Object.values(S.write.texts||{}).filter(x=>String(x||"").trim()).length;
+  app.innerHTML=`<button class="back" id="homeBtn">← Khu lớp 5</button><h1>✏️ Tập làm văn HK2 · KNTT</h1>
+  <p class="sub">Sáu dạng bài <b>bám tiến trình Tiếng Việt 5 tập hai KNTT</b>, mỗi dạng 2 đề tự soạn gần gũi với em. Đề và gợi ý do thầy Nam soạn cho luyện tập, không phải nội dung chính thức của nhà xuất bản. Bài dở được lưu trên máy này, trang không chấm điểm bài viết.</p>
+  <div class="tlvgrid">${TLV_TYPES.map(t=>`<button class="card purple" data-tlv="${t.id}"><span class="badge">${esc(t.week.toUpperCase())}</span>
+  <h2>${esc(t.name)}</h2><p>${esc(t.goal)}</p><p class="go">Đã viết ${tlvWritten(t)}/2 đề · Chọn đề →</p></button>`).join("")}</div>
+  <h2 class="sec">📚 Ôn lại HK1</h2>
+  <button class="card" data-go-old="write"><span class="badge">✏️ VIẾT · 4 ĐỀ CŨ</span>
+  <h2>Ôn lại HK1</h2><p>Tả cảnh sân trường, cảm xúc về bài thơ, tả người em quý mến, kể việc tốt hoặc trải nghiệm đáng nhớ. Bài em đã viết vẫn còn nguyên.</p>
+  <p class="go">Đã viết ${writtenOld}/4 đề · Vào ôn lại →</p></button>`;
+  document.getElementById("homeBtn").onclick=()=>{view="home";render()};
+  document.querySelectorAll("[data-tlv]").forEach(b=>b.onclick=()=>{S.tlv.type=b.dataset.tlv;save();view="tlvType";window.scrollTo(0,0);render()});
+  document.querySelector("[data-go-old]").onclick=()=>{view="write";window.scrollTo(0,0);render()};
+}
+function renderTLVType(){
+  const t=tlvType(),st=S.tlv;
+  const pi=Math.min(st.prompt[t.id]||0,t.prompts.length-1),p=t.prompts[pi];
+  const outlines=st.outlines[p.id]||[],checks=st.checks[p.id]||[],plan=st.plan[p.id]||{};
+  const planFields=t.id==="chuongTrinh"?`
+    <p><b>🗂 Thông tin chương trình</b> (em điền ngắn gọn, lưu riêng cho đề này)</p>
+    <div class="planfields">
+    ${[["purpose","Mục đích"],["time","Thời gian"],["place","Địa điểm"],["people","Người tham gia"],["assign","Phân công chuẩn bị"],["order","Nội dung theo thứ tự"]].map(([k,label])=>`
+      <div class="field"><label for="plan-${k}">${label}</label><textarea class="outline" id="plan-${k}" data-plan="${k}" placeholder="Em ghi ${label.toLowerCase()}…">${esc(plan[k]||"")}</textarea></div>`).join("")}
+    </div>`:"";
+  app.innerHTML=`<button class="back" id="tlvBack">← Tập làm văn HK2</button> <button class="back" id="homeBtn">Khu lớp 5</button>
+  <h1>✏️ ${esc(t.name)}</h1>
+  <p class="sub"><span class="badge">${esc(t.week.toUpperCase())}</span></p>
+  <p class="note"><b>Mục tiêu:</b> ${esc(t.goal)}</p>
+  ${timerHTML()}
+  <section class="panel">
+    <p><b>Cấu trúc bài:</b></p><ul>${t.structure.map(x=>`<li>${x}</li>`).join("")}</ul>
+    <p><b>🔎 Bước tìm ý</b> — em tự trả lời trong đầu hoặc ghi vào dàn ý:</p>
+    <ul>${t.find.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    <div class="tabs">${t.prompts.map((x,k)=>`<button class="tab ${k===pi?"active":""}" data-prompt="${k}">Đề ${k+1}${String(st.texts[x.id]||"").trim()?" · đã viết":""}</button>`).join("")}</div>
+    <p class="q">Đề ${pi+1}: ${esc(p.title)}</p>
+    <button class="hintbtn" id="openingBtn">${st.showOpenings[p.id]?"Ẩn gợi ý mở đầu":"💡 Xem gợi ý mở đầu (tùy chọn)"}</button>
+    ${st.showOpenings[p.id]?`<div class="hint"><b>Em có thể bắt đầu bằng một câu như:</b><ul>${p.openings.map(o=>`<li>${esc(o)}</li>`).join("")}</ul>Em viết tiếp bằng lời của mình nhé, không cần chép nguyên gợi ý.</div>`:""}
+    ${planFields}
+    <p><b>✏️ Dàn ý / ý chính của em</b> (ghi ngắn, lưu riêng cho đề này)</p>
+    ${t.outlineLabels.map((x,k)=>`<div class="field"><label for="tlvOutline${k}">${esc(x)}</label><textarea class="outline" id="tlvOutline${k}" data-tlv-outline="${k}" placeholder="Em ghi ý chính…">${esc(outlines[k]||"")}</textarea></div>`).join("")}
+    <p><b>Bài viết của em</b></p>
+    <textarea class="big" id="tlvEssay" placeholder="Em viết bài của mình vào đây…">${esc(st.texts[p.id]||"")}</textarea>
+    <p class="saved" id="tlvCount"></p>
+    <p><b>Viết xong, em tự rà lại và đánh dấu từng ý:</b></p>
+    ${t.checks.map((x,k)=>`<label class="check"><input type="checkbox" data-tlv-check="${k}" ${checks[k]?"checked":""}><span>${esc(x)}</span></label>`).join("")}
+    <p class="progress" id="tlvCheckCount">Đã rà ${checks.filter(Boolean).length}/${t.checks.length} ý</p>
+    <p class="note">Trang này không chấm điểm bài viết. Em đọc lại, sửa cho hay hơn, rồi nhờ thầy cô hoặc ba mẹ đọc giúp nhé!</p>
+  </section>`;
+  bindTimer();
+  document.getElementById("tlvBack").onclick=()=>{view="tlv";window.scrollTo(0,0);render()};
+  document.getElementById("homeBtn").onclick=()=>{view="home";render()};
+  document.querySelectorAll("[data-prompt]").forEach(b=>b.onclick=()=>{st.prompt[t.id]=+b.dataset.prompt;save();window.scrollTo(0,0);render()});
+  document.getElementById("openingBtn").onclick=()=>{st.showOpenings[p.id]=!st.showOpenings[p.id];save();render()};
+  document.querySelectorAll("[data-plan]").forEach(el=>el.oninput=()=>{st.plan[p.id]=st.plan[p.id]||{};st.plan[p.id][el.dataset.plan]=el.value;save()});
+  document.querySelectorAll("[data-tlv-outline]").forEach(el=>el.oninput=()=>{st.outlines[p.id]=st.outlines[p.id]||[];st.outlines[p.id][+el.dataset.tlvOutline]=el.value;save()});
+  const ta=document.getElementById("tlvEssay"),ct=document.getElementById("tlvCount");
+  const upd=()=>{ct.textContent=`Đã lưu trên máy này · ${countWords(ta.value)} từ · ${countSentences(ta.value)} câu (đếm để tham khảo thôi)`};
+  upd();ta.oninput=()=>{st.texts[p.id]=ta.value;save();upd()};
+  document.querySelectorAll("[data-tlv-check]").forEach(b=>b.onchange=()=>{
+    st.checks[p.id]=st.checks[p.id]||[];st.checks[p.id][+b.dataset.tlvCheck]=b.checked;save();
+    document.getElementById("tlvCheckCount").textContent=`Đã rà ${st.checks[p.id].filter(Boolean).length}/${t.checks.length} ý`;
+  });
+}
+
 function renderWrite(){
   const st=S.write,c=st.choice,w=WRITE[c];
   const checks=st.checks[c]||[],outlines=st.outlines[c]||["","",""];
   const labels=["Mở bài / Mở đoạn","Thân bài / Khai triển","Kết bài / Kết đoạn"];
-  app.innerHTML=`<button class="back" id="homeBtn">← Khu lớp 5</button><h1>✏️ Viết lớp 5</h1>
-  <p class="sub">Em chọn <b>một</b> trong bốn đề. Lập dàn ý ngắn trước, rồi viết thong thả; bài dở được lưu trên máy này.</p>
+  app.innerHTML=`<button class="back" id="homeBtn">← Tập làm văn HK2</button><h1>✏️ Ôn lại HK1 · Viết lớp 5</h1>
+  <p class="sub">Bốn đề cũ của học kì 1. Em chọn <b>một</b> đề, lập dàn ý ngắn trước rồi viết thong thả; bài em đã viết vẫn còn nguyên trên máy này.</p>
   ${timerHTML()}
   <div class="tabs">
     <button class="tab ${c==="A"?"active":""}" data-c="A">Đề A · Tả cảnh sân trường</button>
@@ -1236,7 +2095,7 @@ function renderWrite(){
     <p class="note">Trang này không chấm điểm bài viết. Em đọc lại, sửa cho hay hơn, rồi nhờ thầy cô hoặc ba mẹ đọc giúp nhé!</p>
   </section>`;
   bindTimer();
-  document.getElementById("homeBtn").onclick=()=>{view="home";render()};
+  document.getElementById("homeBtn").onclick=()=>{view="tlv";window.scrollTo(0,0);render()};
   document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{st.choice=b.dataset.c;save();render()});
   document.querySelectorAll("[data-outline]").forEach(el=>el.oninput=()=>{
     st.outlines[c]=st.outlines[c]||["","",""];st.outlines[c][+el.dataset.outline]=el.value;save();
@@ -1282,6 +2141,8 @@ function render(){
   if(view==="math")renderMath();
   else if(view==="read")renderRead();
   else if(view==="write")renderWrite();
+  else if(view==="tlv")renderTLV();
+  else if(view==="tlvType")renderTLVType();
   else if(view==="quick")renderQuick();
   else if(view==="quickResult")renderQuickResult();
   else if(view==="lang")renderGeneric("lang");
