@@ -102,7 +102,7 @@
       $('hint').textContent='';
       $('answer').disabled=true;
       $('check').style.display='none'; $('hintBtn').style.display='none';
-      $('next').style.display='';
+      $('next').style.display='inline-block';
       $('next').textContent = idx+1>=DATA.length ? '🏆 Hoàn thành 1.000 câu! Làm lại từ đầu' : 'Câu tiếp theo →';
       $('bar').style.width=((idx+1)/DATA.length*100)+'%';
       $('next').focus();
