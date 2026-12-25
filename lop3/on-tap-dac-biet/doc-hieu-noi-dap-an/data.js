@@ -1483,361 +1483,546 @@ window.MATCH_LESSONS=[
   "title": "Đội khảo sát chim ở rừng ngập mặn",
   "topic": "Môi trường và khoa học"
  },
-{
- "date": "2026-12-24",
- "distractors": [
-  "Tổ chức thi chạy quanh sân trường",
-  "Một chiếc xe đạp màu xanh",
-  "Vẽ tranh tường cho thư viện",
-  "Bán bánh quy để mua bóng đá"
- ],
- "grade": 3,
- "id": "2026-12-24-lop3-hop-qua-am-ap-cua-lop-em",
- "pairs": [
-  {
-   "answer": "Gói quà tặng các bạn nhỏ ở mái ấm gần trường",
-   "evidence": "Lớp 3/2 ở lại sau giờ học để gói quà tặng các bạn nhỏ ở mái ấm gần trường",
-   "hint": "Em đọc câu thứ hai của bài nhé.",
-   "prompt": "Lớp 3/2 ở lại sau giờ học để làm gì?"
-  },
-  {
-   "answer": "Hộp bút màu, khăn ấm, truyện tranh và bánh quy",
-   "evidence": "Cô Hương đặt trên bàn những hộp bút màu, khăn ấm, truyện tranh và bánh quy",
-   "hint": "Em tìm câu có chữ “đặt trên bàn” nhé.",
-   "prompt": "Cô Hương đặt trên bàn những món quà nào?"
-  },
-  {
-   "answer": "Kiểm tra lại từng món quà trước khi dán kín",
-   "evidence": "tổ của An kiểm tra lại từng món quà trước khi dán kín",
-   "hint": "Em phân biệt việc của bốn tổ ở đoạn một.",
-   "prompt": "Tổ của An phụ trách việc gì?"
-  },
-  {
-   "answer": "Chúc bạn luôn ấm áp và học thật vui!",
-   "evidence": "Bạn viết: “Chúc bạn luôn ấm áp và học thật vui!”",
-   "hint": "Em tìm phần trong dấu ngoặc kép ở đoạn hai.",
-   "prompt": "An viết lời chúc gì trên tấm thiệp?"
-  },
-  {
-   "answer": "Giữ hộp giúp bạn để Bình luồn sợi dây qua nút thắt",
-   "evidence": "An nhẹ nhàng giữ hộp giúp bạn, còn Bình từ từ luồn sợi dây qua nút thắt",
-   "hint": "Em đọc đoạn hai, sau khi Bình loay hoay với chiếc nơ.",
-   "prompt": "An giúp Bình buộc chiếc nơ xanh như thế nào?"
-  },
-  {
-   "answer": "Thời gian và tình thương mình gửi vào món quà",
-   "evidence": "món quà đẹp nhất không chỉ nằm trong hộp, mà còn là thời gian và tình thương mình gửi vào đó",
-   "hint": "Em đọc câu cuối cùng của bài nhé.",
-   "prompt": "An hiểu món quà đẹp nhất là gì?"
-  }
- ],
- "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
- "text": "Chiều đông, gió thổi qua sân trường làm mấy chiếc lá bàng xoay tròn. Lớp 3/2 ở lại sau giờ học để gói quà tặng các bạn nhỏ ở mái ấm gần trường. Cô Hương đặt trên bàn những hộp bút màu, khăn ấm, truyện tranh và bánh quy. Mỗi tổ phụ trách một việc: tổ Một gấp hộp giấy, tổ Hai viết thiệp, tổ Ba buộc nơ, còn tổ của An kiểm tra lại từng món quà trước khi dán kín.\n\nAn chọn một chiếc khăn len màu đỏ và kẹp thêm tấm thiệp vẽ hình mặt trời. Bạn viết: “Chúc bạn luôn ấm áp và học thật vui!” Bên cạnh, Bình loay hoay mãi vẫn chưa buộc được chiếc nơ xanh. An nhẹ nhàng giữ hộp giúp bạn, còn Bình từ từ luồn sợi dây qua nút thắt. Chẳng mấy chốc, chiếc hộp đã xinh xắn như một viên kẹo lớn.\n\nKhi trời sẩm tối, cô Hương cùng cả lớp mang quà sang mái ấm. Các em nhỏ reo lên khi nhận hộp quà, có em ôm chiếc khăn đỏ vào ngực rồi cười thật tươi. Trên đường về, An thấy lòng mình ấm hơn cả khi mặc áo khoác dày. Bạn hiểu rằng món quà đẹp nhất không chỉ nằm trong hộp, mà còn là thời gian và tình thương mình gửi vào đó.",
- "title": "Hộp quà ấm áp của lớp em",
- "topic": "Chia sẻ và lòng tốt"
-},
-{
- "date": "2026-12-24",
- "distractors": [
-  "Đo độ mặn của nước biển mỗi buổi chiều",
-  "Chụp ảnh mây để in thành lịch treo tường",
-  "Trồng thêm sim tím quanh trạm quan trắc",
-  "Báo cho trường học để nghỉ học khi trời nắng",
-  "Từ những chiếc máy bay bay qua đỉnh đồi"
- ],
- "grade": 5,
- "id": "2026-12-24-lop5-tram-quan-trac-mua-tren-doi",
- "pairs": [
-  {
-   "answer": "Mở nắp thùng, đọc mực nước rồi ghi vào sổ bìa cứng",
-   "evidence": "Mỗi sáng, ông lại mở nắp thùng, đọc mực nước rồi ghi vào cuốn sổ bìa cứng đã sờn góc",
-   "hint": "Em đọc đoạn một, câu thứ hai của bài.",
-   "prompt": "Mỗi sáng, ông ngoại làm gì với chiếc thùng đo mưa sau vườn?"
-  },
-  {
-   "answer": "Đi giày có đế bám, mang theo chai nước và không tự ý chạm vào thiết bị",
-   "evidence": "Ông ngoại dặn Khánh đi giày có đế bám, mang theo chai nước và tuyệt đối không tự ý chạm vào các thiết bị",
-   "hint": "Em tìm lời dặn của ông ở đầu đoạn hai.",
-   "prompt": "Ông ngoại dặn Khánh những điều gì khi lên trạm quan trắc?"
-  },
-  {
-   "answer": "Thùng đo mưa, nhiệt kế trong hộp gỗ sơn trắng, chong chóng đo hướng gió và tấm pin mặt trời",
-   "evidence": "Tại trạm có thùng đo mưa, nhiệt kế đặt trong hộp gỗ sơn trắng, chong chóng đo hướng gió và một tấm pin mặt trời nhỏ",
-   "hint": "Em đọc câu bắt đầu bằng “Tại trạm có” nhé.",
-   "prompt": "Trạm quan trắc trên đồi có những thiết bị nào?"
-  },
-  {
-   "answer": "Để không khí lưu thông và nhiệt kế không bị nắng chiếu trực tiếp làm sai lệch kết quả",
-   "evidence": "hộp gỗ có khe thoáng để không khí lưu thông, giúp nhiệt kế không bị nắng chiếu trực tiếp làm sai lệch kết quả",
-   "hint": "Em tìm lời giải thích của bác Lan ở đoạn hai.",
-   "prompt": "Vì sao hộp gỗ đựng nhiệt kế phải có khe thoáng?"
-  },
-  {
-   "answer": "Bác Lan đọc số liệu, Khánh đọc lại, ông ghi vào sổ, bác Sơn kiểm tra pin và lau phễu hứng mưa",
-   "evidence": "bác Lan đọc số liệu, Khánh đọc lại to rõ để ông ghi vào sổ, còn bác Sơn kiểm tra pin và lau sạch phễu hứng mưa",
-   "hint": "Em đọc câu đầu tiên của đoạn ba.",
-   "prompt": "Đúng bảy giờ, mỗi người ở trạm làm việc gì?"
-  },
-  {
-   "answer": "Biết mùa nào thường khô hạn để chủ động trữ nước cho ruộng lúa và vườn cây",
-   "evidence": "khi ghép lại nhiều năm sẽ giúp địa phương biết mùa nào thường khô hạn, từ đó chủ động trữ nước cho ruộng lúa và vườn cây",
-   "hint": "Em tìm lời bác Lan nói ở đoạn ba.",
-   "prompt": "Số liệu mưa ghép lại nhiều năm giúp địa phương điều gì?"
-  },
-  {
-   "answer": "Báo ngay cho trưởng thôn để mọi người khơi thông mương rãnh, tránh ngập úng",
-   "evidence": "trạm sẽ báo ngay cho trưởng thôn để mọi người kịp khơi thông mương rãnh, tránh ngập úng",
-   "hint": "Em đọc câu cuối của đoạn ba.",
-   "prompt": "Khi phát hiện mưa lớn bất thường, trạm báo cho ai và để làm gì?"
-  },
-  {
-   "answer": "Từ những con người dậy sớm, ghi từng milimét mưa và chăm chút thiết bị nhỏ",
-   "evidence": "Nó bắt đầu từ những con người lặng lẽ dậy sớm, ghi từng milimét mưa và chăm chút từng thiết bị nhỏ",
-   "hint": "Em đọc đoạn cuối của bài nhé.",
-   "prompt": "Khánh hiểu dự báo thời tiết bắt đầu từ đâu?"
-  }
- ],
- "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
- "text": "Từ năm lớp bốn, Khánh đã quen nhìn thấy chiếc thùng đo mưa bằng kim loại đặt sau vườn nhà ông ngoại ở chân đồi. Mỗi sáng, ông lại mở nắp thùng, đọc mực nước rồi ghi vào cuốn sổ bìa cứng đã sờn góc. Mùa hè này, khi về quê, Khánh xin theo ông lên trạm quan trắc nhỏ trên đỉnh đồi, nơi ông làm việc tình nguyện cùng hai bác trong thôn.\n\nCon đường lên trạm hẹp và dốc, hai bên là hàng sim tím đang mùa hoa. Ông ngoại dặn Khánh đi giày có đế bám, mang theo chai nước và tuyệt đối không tự ý chạm vào các thiết bị. Tại trạm có thùng đo mưa, nhiệt kế đặt trong hộp gỗ sơn trắng, chong chóng đo hướng gió và một tấm pin mặt trời nhỏ cấp điện cho máy ghi số liệu. Bác Lan, cán bộ khí tượng, giải thích hộp gỗ có khe thoáng để không khí lưu thông, giúp nhiệt kế không bị nắng chiếu trực tiếp làm sai lệch kết quả.\n\nĐúng bảy giờ, bác Lan đọc số liệu, Khánh đọc lại to rõ để ông ghi vào sổ, còn bác Sơn kiểm tra pin và lau sạch phễu hứng mưa. Bác Lan nói số liệu mưa của từng ngày tưởng nhỏ bé nhưng khi ghép lại nhiều năm sẽ giúp địa phương biết mùa nào thường khô hạn, từ đó chủ động trữ nước cho ruộng lúa và vườn cây. Nếu phát hiện mưa lớn bất thường, trạm sẽ báo ngay cho trưởng thôn để mọi người kịp khơi thông mương rãnh, tránh ngập úng.\n\nTrên đường xuống đồi, Khánh ngắm thung lũng xanh mướt phía dưới và hiểu rằng dự báo thời tiết không bắt đầu từ những cỗ máy lớn trong thành phố. Nó bắt đầu từ những con người lặng lẽ dậy sớm, ghi từng milimét mưa và chăm chút từng thiết bị nhỏ trên ngọn đồi quê hương.",
- "title": "Trạm quan trắc mưa trên đồi",
- "topic": "Khoa học và đời sống"
-},
-{
- "date": "2026-12-24",
- "distractors": [
-  "Mỗi ngăn đựng một cuốn truyện tranh cũ",
-  "Tên người mượn, số điện thoại và địa chỉ nhà",
-  "Vì bà Sáu mở lớp dạy đọc sách cho trẻ em",
-  "Cả hai giống lúa đều bị nước mặn làm cháy lá",
-  "Bán lại hạt giống cho thương lái ở chợ huyện"
- ],
- "grade": 5,
- "id": "2026-12-24-lop5-thu-vien-hat-giong-cua-ba-sau",
- "pairs": [
-  {
-   "answer": "Mỗi ngăn một loại hạt, gói trong lá chuối khô và buộc bằng sợi lạt",
-   "evidence": "mỗi ngăn đựng một loại hạt giống được gói trong lá chuối khô và buộc bằng sợi lạt",
-   "hint": "Em đọc câu đầu tiên của bài.",
-   "prompt": "Bà Sáu cất hạt giống trong chiếc tủ như thế nào?"
-  },
-  {
-   "answer": "Tên giống, vụ gieo và năm thu hoạch",
-   "evidence": "Trên mỗi gói, bà ghi tên giống, vụ gieo và năm thu hoạch",
-   "hint": "Em tìm câu thứ hai ở đoạn một.",
-   "prompt": "Trên mỗi gói hạt, bà Sáu ghi những thông tin gì?"
-  },
-  {
-   "answer": "Vì ai cần trồng lại giống lúa thơm, đậu đen hay bí đỏ cổ đều có thể đến mượn",
-   "evidence": "ai cần trồng lại giống lúa thơm, đậu đen hay bí đỏ cổ đều có thể đến mượn một ít",
-   "hint": "Em đọc câu cuối của đoạn một.",
-   "prompt": "Vì sao người trong làng gọi chiếc tủ của bà Sáu là “thư viện hạt giống”?"
-  },
-  {
-   "answer": "Lúa giống mới bị cháy lá, còn giống lúa chịu mặn vẫn đứng xanh trên thửa ruộng cao",
-   "evidence": "nhiều ruộng lúa giống mới bị cháy lá, trong khi giống lúa chịu mặn của ông bà để lại vẫn đứng xanh trên thửa ruộng cao",
-   "hint": "Em đọc đoạn hai, câu nói về mùa nước mặn.",
-   "prompt": "Điều gì xảy ra với giống lúa mới và giống lúa chịu mặn khi nước mặn tràn vào đồng?"
-  },
-  {
-   "answer": "Phơi khô, sàng sạch rồi cất riêng",
-   "evidence": "bà bắt đầu xin mỗi nhà một nắm hạt tốt nhất sau vụ gặt, phơi khô, sàng sạch rồi cất riêng",
-   "hint": "Em tìm câu bắt đầu bằng “Từ hôm ấy” nhé.",
-   "prompt": "Sau vụ gặt, bà Sáu làm gì với nắm hạt xin được từ mỗi nhà?"
-  },
-  {
-   "answer": "Cách giống chịu hạn, chịu mặn và thời điểm trổ bông",
-   "evidence": "Bà còn ghi lại cách từng giống chịu hạn, chịu mặn và thời điểm trổ bông",
-   "hint": "Em đọc câu cuối của đoạn hai.",
-   "prompt": "Bà Sáu ghi lại những điều gì về từng giống cây?"
-  },
-  {
-   "answer": "Để xem tỉ lệ nảy mầm của hạt",
-   "evidence": "thử gieo mười hạt đậu lên khăn ẩm để xem tỉ lệ nảy mầm",
-   "hint": "Em phân biệt các việc các bạn làm ở đoạn ba.",
-   "prompt": "Nhóm học sinh lớp 5 thử gieo mười hạt đậu lên khăn ẩm để làm gì?"
-  },
-  {
-   "answer": "Trả lại gấp đôi số hạt tốt nhất để kho không bao giờ cạn",
-   "evidence": "hứa sau vụ thu hoạch sẽ trả lại gấp đôi số hạt tốt nhất, để kho không bao giờ cạn",
-   "hint": "Em đọc câu cuối của đoạn ba.",
-   "prompt": "Người mượn hạt phải hứa điều gì sau vụ thu hoạch?"
-  }
- ],
- "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
- "text": "Trong căn nhà gỗ nhỏ ở cuối làng ven sông, bà Sáu giữ một chiếc tủ nhiều ngăn, mỗi ngăn đựng một loại hạt giống được gói trong lá chuối khô và buộc bằng sợi lạt. Trên mỗi gói, bà ghi tên giống, vụ gieo và năm thu hoạch bằng nét chữ chậm rãi. Người trong làng gọi vui đó là “thư viện hạt giống”, bởi ai cần trồng lại giống lúa thơm, đậu đen hay bí đỏ cổ đều có thể đến mượn một ít.\n\nBà Sáu kể, ngày trước nhiều gia đình bỏ giống cũ để trồng giống mới cho năng suất cao. Đến một mùa nước mặn tràn vào đồng, nhiều ruộng lúa giống mới bị cháy lá, trong khi giống lúa chịu mặn của ông bà để lại vẫn đứng xanh trên thửa ruộng cao. Từ hôm ấy, bà bắt đầu xin mỗi nhà một nắm hạt tốt nhất sau vụ gặt, phơi khô, sàng sạch rồi cất riêng. Bà còn ghi lại cách từng giống chịu hạn, chịu mặn và thời điểm trổ bông để con cháu không phải học lại từ đầu.\n\nMùa xuân năm nay, nhóm học sinh lớp 5 của trường làng đến phụ bà kiểm tra kho hạt. Các bạn dùng cân nhỏ chia hạt thành từng gói, thử gieo mười hạt đậu lên khăn ẩm để xem tỉ lệ nảy mầm, rồi dán nhãn mới cho những gói đã mờ chữ. Ai mượn hạt cũng kí vào sổ và hứa sau vụ thu hoạch sẽ trả lại gấp đôi số hạt tốt nhất, để kho không bao giờ cạn.\n\nKhi nắng chiều rọi qua khe cửa, bà Sáu cầm nắm thóc vàng óng nói với các bạn nhỏ rằng hạt giống bé xíu nhưng chứa cả trí nhớ của ruộng đồng. Giữ được hạt giống của quê hương cũng là giữ cho mai sau còn quyền lựa chọn cách gieo trồng trước nắng hạn và nước mặn.",
- "title": "Thư viện hạt giống của bà Sáu",
- "topic": "Quê hương và bảo tồn giống cây"
-},
-{
- "date": "2026-12-25",
- "distractors": [
-  "Một chiếc xe đạp màu xanh dựng trước cửa lớp",
-  "Cảm ơn bạn vì đã cho mượn quả bóng đá",
-  "Vẽ một ngôi sao để cảm ơn bác đầu bếp",
-  "Lời cảm ơn phải thật dài mới được bỏ vào hộp"
- ],
- "grade": 3,
- "id": "2026-12-25-lop3-chiec-hop-thu-cam-on-truoc-cua-lop",
- "pairs": [
-  {
-   "answer": "Hộp thư cảm ơn — em hãy gửi một lời cảm ơn tới người đã giúp mình",
-   "evidence": "Trên nắp hộp, cô Lan viết: “Hộp thư cảm ơn — em hãy gửi một lời cảm ơn tới người đã giúp mình.”",
-   "hint": "Em đọc đoạn một, câu có chữ “Trên nắp hộp” nhé.",
-   "prompt": "Trên nắp chiếc hộp giấy màu vàng, cô Lan viết điều gì?"
-  },
-  {
-   "answer": "Xấp giấy nhỏ hình chiếc lá và một cây bút chì buộc bằng sợi dây đỏ",
-   "evidence": "Bên cạnh hộp là xấp giấy nhỏ hình chiếc lá và một cây bút chì được buộc bằng sợi dây đỏ",
-   "hint": "Em tìm câu cuối của đoạn một nhé.",
-   "prompt": "Bên cạnh hộp thư có những đồ vật nào?"
-  },
-  {
-   "answer": "Vì hôm mưa, bác đã che ô đưa Minh qua sân trường",
-   "evidence": "Bạn cảm ơn bác bảo vệ vì hôm mưa, bác đã che ô đưa Minh qua sân trường",
-   "hint": "Em đọc phần viết về Minh ở đoạn hai nhé.",
-   "prompt": "Vì sao Minh cảm ơn bác bảo vệ?"
-  },
-  {
-   "answer": "Bạn Phúc đã nhặt giúp chiếc thước kẻ lăn xuống gầm bàn",
-   "evidence": "Hà viết lời cảm ơn bạn Phúc vì bạn đã nhặt giúp chiếc thước kẻ lăn xuống gầm bàn",
-   "hint": "Em tìm câu có tên Hà và Phúc nhé.",
-   "prompt": "Hà cảm ơn bạn Phúc vì việc gì?"
-  },
-  {
-   "answer": "Một mặt trời nhỏ",
-   "evidence": "Tuấn vẽ một mặt trời nhỏ để cảm ơn cô lao công luôn lau sạch bảng phấn trước giờ học",
-   "hint": "Em đọc câu cuối của đoạn hai nhé.",
-   "prompt": "Tuấn vẽ hình gì để cảm ơn cô lao công?"
-  },
-  {
-   "answer": "Không cần dài, chỉ cần thật lòng và nói đúng việc người kia đã làm",
-   "evidence": "Cô nói lời cảm ơn không cần dài, chỉ cần thật lòng và nói đúng việc người kia đã làm",
-   "hint": "Em đọc đoạn ba, sau khi cô mở hộp thư nhé.",
-   "prompt": "Theo cô Lan, một lời cảm ơn cần có điều gì?"
-  }
- ],
- "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
- "text": "Sáng thứ hai, trước cửa lớp 3/4 xuất hiện một chiếc hộp giấy màu vàng. Trên nắp hộp, cô Lan viết: “Hộp thư cảm ơn — em hãy gửi một lời cảm ơn tới người đã giúp mình.” Bên cạnh hộp là xấp giấy nhỏ hình chiếc lá và một cây bút chì được buộc bằng sợi dây đỏ.\n\nGiờ ra chơi, Minh lấy một chiếc lá giấy. Bạn cảm ơn bác bảo vệ vì hôm mưa, bác đã che ô đưa Minh qua sân trường. Hà viết lời cảm ơn bạn Phúc vì bạn đã nhặt giúp chiếc thước kẻ lăn xuống gầm bàn. Còn Tuấn vẽ một mặt trời nhỏ để cảm ơn cô lao công luôn lau sạch bảng phấn trước giờ học.\n\nChiều thứ sáu, cô Lan mở hộp và đọc từng lá thư trước lớp. Mỗi khi nghe tên mình, các bạn lại mỉm cười, có bạn còn đỏ mặt vì bất ngờ. Cô nói lời cảm ơn không cần dài, chỉ cần thật lòng và nói đúng việc người kia đã làm. Từ hôm ấy, chiếc hộp vàng vẫn ở trước cửa lớp, nhắc mọi người đừng quên những điều tốt đẹp nhỏ bé quanh mình.",
- "title": "Chiếc hộp thư cảm ơn trước cửa lớp",
- "topic": "Trường học và lòng biết ơn"
-},
-{
- "date": "2026-12-25",
- "distractors": [
-  "Giọt sương vỡ tan ngay khi Na chạm vào lá",
-  "Một con cá nhỏ bơi quanh chiếc lá sen",
-  "Vì lá sen hút hết nước vào trong thân cây",
-  "Na hái chiếc lá sen mang về lớp học"
- ],
- "grade": 3,
- "id": "2026-12-25-lop3-giot-suong-tren-la-sen",
- "pairs": [
-  {
-   "answer": "Ra ao sen sau nhà",
-   "evidence": "Sáng sớm, bé Na theo bà ra ao sen sau nhà",
-   "hint": "Em đọc câu đầu tiên của bài nhé.",
-   "prompt": "Bé Na theo bà đi đâu vào sáng sớm?"
-  },
-  {
-   "answer": "Một hạt ngọc nhỏ",
-   "evidence": "một giọt sương tròn xoe nằm yên, long lanh như hạt ngọc nhỏ",
-   "hint": "Em tìm chữ “long lanh như” ở đoạn một nhé.",
-   "prompt": "Giọt sương trên lá sen được so sánh với gì?"
-  },
-  {
-   "answer": "Lăn một vòng rồi dừng lại ở giữa lá mà không vỡ ra",
-   "evidence": "giọt sương lăn một vòng rồi dừng lại ở giữa lá mà không vỡ ra",
-   "hint": "Em đọc đoạn hai, sau khi Na chạm ngón tay nhé.",
-   "prompt": "Khi Na chạm vào mép lá, giọt sương thế nào?"
-  },
-  {
-   "answer": "Vì mặt lá có lớp lông mịn và chất sáp nên nước khó thấm vào lá",
-   "evidence": "mặt lá sen có lớp lông mịn và chất sáp, nên nước khó thấm vào lá mà tụ thành giọt tròn",
-   "hint": "Em tìm lời giải thích của bà ở đoạn hai nhé.",
-   "prompt": "Vì sao nước tụ thành giọt tròn trên lá sen?"
-  },
-  {
-   "answer": "Bầu trời hồng và một chú chuồn chuồn đậu trên búp sen",
-   "evidence": "trong giọt sương còn in bóng bầu trời hồng và một chú chuồn chuồn đang đậu trên búp sen",
-   "hint": "Em đọc câu cuối của đoạn hai nhé.",
-   "prompt": "Trong giọt sương, Na nhìn thấy bóng của những gì?"
-  },
-  {
-   "answer": "Nước đã bốc hơi, bay lên trời, sau này có thể tụ thành mây rồi rơi xuống thành mưa",
-   "evidence": "Bà nói nước đã bốc hơi, bay lên trời, sau này có thể tụ thành mây rồi rơi xuống thành mưa",
-   "hint": "Em đọc đoạn ba, phần bà trả lời Na nhé.",
-   "prompt": "Bà giải thích giọt sương biến mất vì sao?"
-  }
- ],
- "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
- "text": "Sáng sớm, bé Na theo bà ra ao sen sau nhà. Mặt trời còn núp sau rặng tre, hơi nước bay là là trên mặt ao. Trên chiếc lá sen to nhất, một giọt sương tròn xoe nằm yên, long lanh như hạt ngọc nhỏ.\n\nNa khẽ chạm ngón tay vào mép lá. Chiếc lá nghiêng đi, giọt sương lăn một vòng rồi dừng lại ở giữa lá mà không vỡ ra. Bà mỉm cười giải thích rằng mặt lá sen có lớp lông mịn và chất sáp, nên nước khó thấm vào lá mà tụ thành giọt tròn. Na cúi xuống nhìn kĩ: trong giọt sương còn in bóng bầu trời hồng và một chú chuồn chuồn đang đậu trên búp sen.\n\nKhi nắng lên cao, giọt sương nhỏ dần rồi biến mất. Na hỏi giọt sương đã đi đâu. Bà nói nước đã bốc hơi, bay lên trời, sau này có thể tụ thành mây rồi rơi xuống thành mưa. Na vẫy tay chào chiếc lá sen và hứa sáng mai sẽ dậy sớm để xem “hạt ngọc” của ao sen một lần nữa.",
- "title": "Giọt sương trên lá sen",
- "topic": "Thiên nhiên và quan sát"
-},
-{
- "date": "2026-12-25",
- "distractors": [
-  "Đánh dấu những quán ăn ngon nhất trong khu phố",
-  "Chỉ cần nghe một lần là kết luận được ngay",
-  "Sân thư viện là nơi ồn nhất vì nhiều trẻ em cười đùa",
-  "Loa quảng cáo giúp học sinh nghe bài rõ hơn",
-  "Trồng cây xanh để che hết biển tên đường"
- ],
- "grade": 5,
- "id": "2026-12-25-lop5-ban-do-am-thanh-cua-khu-pho-em",
- "pairs": [
-  {
-   "answer": "Những nơi thường có tiếng ồn lớn và những góc yên tĩnh trong khu phố",
-   "evidence": "các bạn đánh dấu những nơi thường có tiếng ồn lớn và những góc yên tĩnh",
-   "hint": "Em đọc đoạn một, câu thứ hai của bài nhé.",
-   "prompt": "Nhóm của Linh lập “bản đồ âm thanh” để đánh dấu những gì?"
-  },
-  {
-   "answer": "Thời gian, vị trí và nguồn phát ra âm thanh, quan sát vào cùng một khung giờ",
-   "evidence": "Cô giáo dặn mỗi nhóm phải quan sát vào cùng một khung giờ, ghi rõ thời gian, vị trí và nguồn phát ra âm thanh",
-   "hint": "Em tìm lời dặn của cô giáo ở cuối đoạn một nhé.",
-   "prompt": "Cô giáo dặn các nhóm phải ghi lại những thông tin nào khi quan sát?"
-  },
-  {
-   "answer": "Đầu hẻm, nơi tiếng xe máy qua lại liên tục",
-   "evidence": "Tiếng xe máy qua lại liên tục khiến máy đo trên điện thoại của cô giáo hiện mức cao nhất trong buổi sáng",
-   "hint": "Em đọc đoạn hai, phần nhóm bắt đầu ở đầu hẻm nhé.",
-   "prompt": "Nơi nào có mức âm thanh cao nhất trong buổi sáng nhóm quan sát?"
-  },
-  {
-   "answer": "Vì ở đó yên tĩnh, chỉ nghe tiếng lá xào xạc và tiếng lật trang sách",
-   "evidence": "trong sân thư viện phường, chỉ nghe tiếng lá xào xạc và tiếng lật trang sách; các bạn đánh dấu nơi này bằng một vòng tròn xanh",
-   "hint": "Em tìm câu có chữ “vòng tròn xanh” nhé.",
-   "prompt": "Vì sao nhóm đánh dấu sân thư viện phường bằng vòng tròn xanh?"
-  },
-  {
-   "answer": "Chiếc loa quảng cáo đặt sát ngã tư phát nhạc quá lớn",
-   "evidence": "Một chiếc loa quảng cáo đặt sát ngã tư phát nhạc quá lớn",
-   "hint": "Em đọc đoạn ba, sau câu “tiếng ồn không chỉ do xe cộ” nhé.",
-   "prompt": "Nhóm nhận ra tiếng ồn trong khu phố còn do nguồn nào ngoài xe cộ?"
-  },
-  {
-   "answer": "Chủ động giảm âm lượng vào giờ học sinh tan trường",
-   "evidence": "quán nước gần trường đã chủ động giảm âm lượng vào giờ học sinh tan trường",
-   "hint": "Em tìm phần viết về quán nước ở đoạn ba nhé.",
-   "prompt": "Quán nước gần trường đã làm gì để giảm tiếng ồn?"
-  },
-  {
-   "answer": "Hàng cây rậm có thể giúp giảm bớt tiếng ồn và tạo bóng mát",
-   "evidence": "hàng cây rậm có thể giúp giảm bớt tiếng ồn và tạo bóng mát",
-   "hint": "Em đọc câu cuối của đoạn ba nhé.",
-   "prompt": "Linh đề xuất trồng thêm cây xanh vì lợi ích gì?"
-  },
-  {
-   "answer": "Vì âm thanh sáng chủ nhật khác với giờ cao điểm ngày thường",
-   "evidence": "cần đo thêm vào ngày thường, vì âm thanh sáng chủ nhật khác với giờ cao điểm",
-   "hint": "Em đọc đoạn cuối, phần góp ý của các bác nhé.",
-   "prompt": "Vì sao tổ dân phố góp ý nhóm cần đo thêm vào ngày thường?"
-  }
- ],
- "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
- "text": "Để chuẩn bị cho buổi sinh hoạt khoa học, nhóm của Linh quyết định lập một “bản đồ âm thanh” của khu phố. Thay vì chỉ ghi tên đường, các bạn đánh dấu những nơi thường có tiếng ồn lớn và những góc yên tĩnh. Cô giáo dặn mỗi nhóm phải quan sát vào cùng một khung giờ, ghi rõ thời gian, vị trí và nguồn phát ra âm thanh, tránh kết luận vội khi mới nghe một lần.\n\nSáng chủ nhật, nhóm bắt đầu ở đầu hẻm. Tiếng xe máy qua lại liên tục khiến máy đo trên điện thoại của cô giáo hiện mức cao nhất trong buổi sáng. Trước cổng chợ, tiếng rao hàng, tiếng cân điện tử bíp bíp và tiếng kéo xe đẩy hòa vào nhau. Ngược lại, trong sân thư viện phường, chỉ nghe tiếng lá xào xạc và tiếng lật trang sách; các bạn đánh dấu nơi này bằng một vòng tròn xanh. Ở công viên nhỏ, tiếng trẻ em cười đùa vang rõ nhưng không chói tai, còn dưới tán cây cổ thụ là góc yên nhất để đọc sách.\n\nKhi ghép các ghi chép lại, nhóm nhận ra tiếng ồn không chỉ do xe cộ. Một chiếc loa quảng cáo đặt sát ngã tư phát nhạc quá lớn, trong khi quán nước gần trường đã chủ động giảm âm lượng vào giờ học sinh tan trường. Linh đề xuất vẽ thêm mũi tên chỉ hướng âm thanh lan truyền và ghi chú những nơi cần trồng thêm cây xanh, vì hàng cây rậm có thể giúp giảm bớt tiếng ồn và tạo bóng mát.\n\nBuổi chiều, nhóm trình bày bản đồ trước tổ dân phố. Các bác khen cách làm cẩn thận nhưng góp ý rằng cần đo thêm vào ngày thường, vì âm thanh sáng chủ nhật khác với giờ cao điểm. Nhóm hẹn tuần sau sẽ quay lại đúng những vị trí cũ để so sánh. Linh hiểu rằng một bản đồ tốt không chỉ đẹp mắt; nó phải dựa trên quan sát lặp lại, số liệu rõ ràng và sự lắng nghe ý kiến của người sống quanh đó.",
- "title": "Bản đồ âm thanh của khu phố em",
- "topic": "Khoa học và đời sống cộng đồng"
-}
+ {
+  "date": "2026-12-24",
+  "distractors": [
+   "Tổ chức thi chạy quanh sân trường",
+   "Một chiếc xe đạp màu xanh",
+   "Vẽ tranh tường cho thư viện",
+   "Bán bánh quy để mua bóng đá"
+  ],
+  "grade": 3,
+  "id": "2026-12-24-lop3-hop-qua-am-ap-cua-lop-em",
+  "pairs": [
+   {
+    "answer": "Gói quà tặng các bạn nhỏ ở mái ấm gần trường",
+    "evidence": "Lớp 3/2 ở lại sau giờ học để gói quà tặng các bạn nhỏ ở mái ấm gần trường",
+    "hint": "Em đọc câu thứ hai của bài nhé.",
+    "prompt": "Lớp 3/2 ở lại sau giờ học để làm gì?"
+   },
+   {
+    "answer": "Hộp bút màu, khăn ấm, truyện tranh và bánh quy",
+    "evidence": "Cô Hương đặt trên bàn những hộp bút màu, khăn ấm, truyện tranh và bánh quy",
+    "hint": "Em tìm câu có chữ “đặt trên bàn” nhé.",
+    "prompt": "Cô Hương đặt trên bàn những món quà nào?"
+   },
+   {
+    "answer": "Kiểm tra lại từng món quà trước khi dán kín",
+    "evidence": "tổ của An kiểm tra lại từng món quà trước khi dán kín",
+    "hint": "Em phân biệt việc của bốn tổ ở đoạn một.",
+    "prompt": "Tổ của An phụ trách việc gì?"
+   },
+   {
+    "answer": "Chúc bạn luôn ấm áp và học thật vui!",
+    "evidence": "Bạn viết: “Chúc bạn luôn ấm áp và học thật vui!”",
+    "hint": "Em tìm phần trong dấu ngoặc kép ở đoạn hai.",
+    "prompt": "An viết lời chúc gì trên tấm thiệp?"
+   },
+   {
+    "answer": "Giữ hộp giúp bạn để Bình luồn sợi dây qua nút thắt",
+    "evidence": "An nhẹ nhàng giữ hộp giúp bạn, còn Bình từ từ luồn sợi dây qua nút thắt",
+    "hint": "Em đọc đoạn hai, sau khi Bình loay hoay với chiếc nơ.",
+    "prompt": "An giúp Bình buộc chiếc nơ xanh như thế nào?"
+   },
+   {
+    "answer": "Thời gian và tình thương mình gửi vào món quà",
+    "evidence": "món quà đẹp nhất không chỉ nằm trong hộp, mà còn là thời gian và tình thương mình gửi vào đó",
+    "hint": "Em đọc câu cuối cùng của bài nhé.",
+    "prompt": "An hiểu món quà đẹp nhất là gì?"
+   }
+  ],
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Chiều đông, gió thổi qua sân trường làm mấy chiếc lá bàng xoay tròn. Lớp 3/2 ở lại sau giờ học để gói quà tặng các bạn nhỏ ở mái ấm gần trường. Cô Hương đặt trên bàn những hộp bút màu, khăn ấm, truyện tranh và bánh quy. Mỗi tổ phụ trách một việc: tổ Một gấp hộp giấy, tổ Hai viết thiệp, tổ Ba buộc nơ, còn tổ của An kiểm tra lại từng món quà trước khi dán kín.\n\nAn chọn một chiếc khăn len màu đỏ và kẹp thêm tấm thiệp vẽ hình mặt trời. Bạn viết: “Chúc bạn luôn ấm áp và học thật vui!” Bên cạnh, Bình loay hoay mãi vẫn chưa buộc được chiếc nơ xanh. An nhẹ nhàng giữ hộp giúp bạn, còn Bình từ từ luồn sợi dây qua nút thắt. Chẳng mấy chốc, chiếc hộp đã xinh xắn như một viên kẹo lớn.\n\nKhi trời sẩm tối, cô Hương cùng cả lớp mang quà sang mái ấm. Các em nhỏ reo lên khi nhận hộp quà, có em ôm chiếc khăn đỏ vào ngực rồi cười thật tươi. Trên đường về, An thấy lòng mình ấm hơn cả khi mặc áo khoác dày. Bạn hiểu rằng món quà đẹp nhất không chỉ nằm trong hộp, mà còn là thời gian và tình thương mình gửi vào đó.",
+  "title": "Hộp quà ấm áp của lớp em",
+  "topic": "Chia sẻ và lòng tốt"
+ },
+ {
+  "date": "2026-12-24",
+  "distractors": [
+   "Đo độ mặn của nước biển mỗi buổi chiều",
+   "Chụp ảnh mây để in thành lịch treo tường",
+   "Trồng thêm sim tím quanh trạm quan trắc",
+   "Báo cho trường học để nghỉ học khi trời nắng",
+   "Từ những chiếc máy bay bay qua đỉnh đồi"
+  ],
+  "grade": 5,
+  "id": "2026-12-24-lop5-tram-quan-trac-mua-tren-doi",
+  "pairs": [
+   {
+    "answer": "Mở nắp thùng, đọc mực nước rồi ghi vào sổ bìa cứng",
+    "evidence": "Mỗi sáng, ông lại mở nắp thùng, đọc mực nước rồi ghi vào cuốn sổ bìa cứng đã sờn góc",
+    "hint": "Em đọc đoạn một, câu thứ hai của bài.",
+    "prompt": "Mỗi sáng, ông ngoại làm gì với chiếc thùng đo mưa sau vườn?"
+   },
+   {
+    "answer": "Đi giày có đế bám, mang theo chai nước và không tự ý chạm vào thiết bị",
+    "evidence": "Ông ngoại dặn Khánh đi giày có đế bám, mang theo chai nước và tuyệt đối không tự ý chạm vào các thiết bị",
+    "hint": "Em tìm lời dặn của ông ở đầu đoạn hai.",
+    "prompt": "Ông ngoại dặn Khánh những điều gì khi lên trạm quan trắc?"
+   },
+   {
+    "answer": "Thùng đo mưa, nhiệt kế trong hộp gỗ sơn trắng, chong chóng đo hướng gió và tấm pin mặt trời",
+    "evidence": "Tại trạm có thùng đo mưa, nhiệt kế đặt trong hộp gỗ sơn trắng, chong chóng đo hướng gió và một tấm pin mặt trời nhỏ",
+    "hint": "Em đọc câu bắt đầu bằng “Tại trạm có” nhé.",
+    "prompt": "Trạm quan trắc trên đồi có những thiết bị nào?"
+   },
+   {
+    "answer": "Để không khí lưu thông và nhiệt kế không bị nắng chiếu trực tiếp làm sai lệch kết quả",
+    "evidence": "hộp gỗ có khe thoáng để không khí lưu thông, giúp nhiệt kế không bị nắng chiếu trực tiếp làm sai lệch kết quả",
+    "hint": "Em tìm lời giải thích của bác Lan ở đoạn hai.",
+    "prompt": "Vì sao hộp gỗ đựng nhiệt kế phải có khe thoáng?"
+   },
+   {
+    "answer": "Bác Lan đọc số liệu, Khánh đọc lại, ông ghi vào sổ, bác Sơn kiểm tra pin và lau phễu hứng mưa",
+    "evidence": "bác Lan đọc số liệu, Khánh đọc lại to rõ để ông ghi vào sổ, còn bác Sơn kiểm tra pin và lau sạch phễu hứng mưa",
+    "hint": "Em đọc câu đầu tiên của đoạn ba.",
+    "prompt": "Đúng bảy giờ, mỗi người ở trạm làm việc gì?"
+   },
+   {
+    "answer": "Biết mùa nào thường khô hạn để chủ động trữ nước cho ruộng lúa và vườn cây",
+    "evidence": "khi ghép lại nhiều năm sẽ giúp địa phương biết mùa nào thường khô hạn, từ đó chủ động trữ nước cho ruộng lúa và vườn cây",
+    "hint": "Em tìm lời bác Lan nói ở đoạn ba.",
+    "prompt": "Số liệu mưa ghép lại nhiều năm giúp địa phương điều gì?"
+   },
+   {
+    "answer": "Báo ngay cho trưởng thôn để mọi người khơi thông mương rãnh, tránh ngập úng",
+    "evidence": "trạm sẽ báo ngay cho trưởng thôn để mọi người kịp khơi thông mương rãnh, tránh ngập úng",
+    "hint": "Em đọc câu cuối của đoạn ba.",
+    "prompt": "Khi phát hiện mưa lớn bất thường, trạm báo cho ai và để làm gì?"
+   },
+   {
+    "answer": "Từ những con người dậy sớm, ghi từng milimét mưa và chăm chút thiết bị nhỏ",
+    "evidence": "Nó bắt đầu từ những con người lặng lẽ dậy sớm, ghi từng milimét mưa và chăm chút từng thiết bị nhỏ",
+    "hint": "Em đọc đoạn cuối của bài nhé.",
+    "prompt": "Khánh hiểu dự báo thời tiết bắt đầu từ đâu?"
+   }
+  ],
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Từ năm lớp bốn, Khánh đã quen nhìn thấy chiếc thùng đo mưa bằng kim loại đặt sau vườn nhà ông ngoại ở chân đồi. Mỗi sáng, ông lại mở nắp thùng, đọc mực nước rồi ghi vào cuốn sổ bìa cứng đã sờn góc. Mùa hè này, khi về quê, Khánh xin theo ông lên trạm quan trắc nhỏ trên đỉnh đồi, nơi ông làm việc tình nguyện cùng hai bác trong thôn.\n\nCon đường lên trạm hẹp và dốc, hai bên là hàng sim tím đang mùa hoa. Ông ngoại dặn Khánh đi giày có đế bám, mang theo chai nước và tuyệt đối không tự ý chạm vào các thiết bị. Tại trạm có thùng đo mưa, nhiệt kế đặt trong hộp gỗ sơn trắng, chong chóng đo hướng gió và một tấm pin mặt trời nhỏ cấp điện cho máy ghi số liệu. Bác Lan, cán bộ khí tượng, giải thích hộp gỗ có khe thoáng để không khí lưu thông, giúp nhiệt kế không bị nắng chiếu trực tiếp làm sai lệch kết quả.\n\nĐúng bảy giờ, bác Lan đọc số liệu, Khánh đọc lại to rõ để ông ghi vào sổ, còn bác Sơn kiểm tra pin và lau sạch phễu hứng mưa. Bác Lan nói số liệu mưa của từng ngày tưởng nhỏ bé nhưng khi ghép lại nhiều năm sẽ giúp địa phương biết mùa nào thường khô hạn, từ đó chủ động trữ nước cho ruộng lúa và vườn cây. Nếu phát hiện mưa lớn bất thường, trạm sẽ báo ngay cho trưởng thôn để mọi người kịp khơi thông mương rãnh, tránh ngập úng.\n\nTrên đường xuống đồi, Khánh ngắm thung lũng xanh mướt phía dưới và hiểu rằng dự báo thời tiết không bắt đầu từ những cỗ máy lớn trong thành phố. Nó bắt đầu từ những con người lặng lẽ dậy sớm, ghi từng milimét mưa và chăm chút từng thiết bị nhỏ trên ngọn đồi quê hương.",
+  "title": "Trạm quan trắc mưa trên đồi",
+  "topic": "Khoa học và đời sống"
+ },
+ {
+  "date": "2026-12-24",
+  "distractors": [
+   "Mỗi ngăn đựng một cuốn truyện tranh cũ",
+   "Tên người mượn, số điện thoại và địa chỉ nhà",
+   "Vì bà Sáu mở lớp dạy đọc sách cho trẻ em",
+   "Cả hai giống lúa đều bị nước mặn làm cháy lá",
+   "Bán lại hạt giống cho thương lái ở chợ huyện"
+  ],
+  "grade": 5,
+  "id": "2026-12-24-lop5-thu-vien-hat-giong-cua-ba-sau",
+  "pairs": [
+   {
+    "answer": "Mỗi ngăn một loại hạt, gói trong lá chuối khô và buộc bằng sợi lạt",
+    "evidence": "mỗi ngăn đựng một loại hạt giống được gói trong lá chuối khô và buộc bằng sợi lạt",
+    "hint": "Em đọc câu đầu tiên của bài.",
+    "prompt": "Bà Sáu cất hạt giống trong chiếc tủ như thế nào?"
+   },
+   {
+    "answer": "Tên giống, vụ gieo và năm thu hoạch",
+    "evidence": "Trên mỗi gói, bà ghi tên giống, vụ gieo và năm thu hoạch",
+    "hint": "Em tìm câu thứ hai ở đoạn một.",
+    "prompt": "Trên mỗi gói hạt, bà Sáu ghi những thông tin gì?"
+   },
+   {
+    "answer": "Vì ai cần trồng lại giống lúa thơm, đậu đen hay bí đỏ cổ đều có thể đến mượn",
+    "evidence": "ai cần trồng lại giống lúa thơm, đậu đen hay bí đỏ cổ đều có thể đến mượn một ít",
+    "hint": "Em đọc câu cuối của đoạn một.",
+    "prompt": "Vì sao người trong làng gọi chiếc tủ của bà Sáu là “thư viện hạt giống”?"
+   },
+   {
+    "answer": "Lúa giống mới bị cháy lá, còn giống lúa chịu mặn vẫn đứng xanh trên thửa ruộng cao",
+    "evidence": "nhiều ruộng lúa giống mới bị cháy lá, trong khi giống lúa chịu mặn của ông bà để lại vẫn đứng xanh trên thửa ruộng cao",
+    "hint": "Em đọc đoạn hai, câu nói về mùa nước mặn.",
+    "prompt": "Điều gì xảy ra với giống lúa mới và giống lúa chịu mặn khi nước mặn tràn vào đồng?"
+   },
+   {
+    "answer": "Phơi khô, sàng sạch rồi cất riêng",
+    "evidence": "bà bắt đầu xin mỗi nhà một nắm hạt tốt nhất sau vụ gặt, phơi khô, sàng sạch rồi cất riêng",
+    "hint": "Em tìm câu bắt đầu bằng “Từ hôm ấy” nhé.",
+    "prompt": "Sau vụ gặt, bà Sáu làm gì với nắm hạt xin được từ mỗi nhà?"
+   },
+   {
+    "answer": "Cách giống chịu hạn, chịu mặn và thời điểm trổ bông",
+    "evidence": "Bà còn ghi lại cách từng giống chịu hạn, chịu mặn và thời điểm trổ bông",
+    "hint": "Em đọc câu cuối của đoạn hai.",
+    "prompt": "Bà Sáu ghi lại những điều gì về từng giống cây?"
+   },
+   {
+    "answer": "Để xem tỉ lệ nảy mầm của hạt",
+    "evidence": "thử gieo mười hạt đậu lên khăn ẩm để xem tỉ lệ nảy mầm",
+    "hint": "Em phân biệt các việc các bạn làm ở đoạn ba.",
+    "prompt": "Nhóm học sinh lớp 5 thử gieo mười hạt đậu lên khăn ẩm để làm gì?"
+   },
+   {
+    "answer": "Trả lại gấp đôi số hạt tốt nhất để kho không bao giờ cạn",
+    "evidence": "hứa sau vụ thu hoạch sẽ trả lại gấp đôi số hạt tốt nhất, để kho không bao giờ cạn",
+    "hint": "Em đọc câu cuối của đoạn ba.",
+    "prompt": "Người mượn hạt phải hứa điều gì sau vụ thu hoạch?"
+   }
+  ],
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Trong căn nhà gỗ nhỏ ở cuối làng ven sông, bà Sáu giữ một chiếc tủ nhiều ngăn, mỗi ngăn đựng một loại hạt giống được gói trong lá chuối khô và buộc bằng sợi lạt. Trên mỗi gói, bà ghi tên giống, vụ gieo và năm thu hoạch bằng nét chữ chậm rãi. Người trong làng gọi vui đó là “thư viện hạt giống”, bởi ai cần trồng lại giống lúa thơm, đậu đen hay bí đỏ cổ đều có thể đến mượn một ít.\n\nBà Sáu kể, ngày trước nhiều gia đình bỏ giống cũ để trồng giống mới cho năng suất cao. Đến một mùa nước mặn tràn vào đồng, nhiều ruộng lúa giống mới bị cháy lá, trong khi giống lúa chịu mặn của ông bà để lại vẫn đứng xanh trên thửa ruộng cao. Từ hôm ấy, bà bắt đầu xin mỗi nhà một nắm hạt tốt nhất sau vụ gặt, phơi khô, sàng sạch rồi cất riêng. Bà còn ghi lại cách từng giống chịu hạn, chịu mặn và thời điểm trổ bông để con cháu không phải học lại từ đầu.\n\nMùa xuân năm nay, nhóm học sinh lớp 5 của trường làng đến phụ bà kiểm tra kho hạt. Các bạn dùng cân nhỏ chia hạt thành từng gói, thử gieo mười hạt đậu lên khăn ẩm để xem tỉ lệ nảy mầm, rồi dán nhãn mới cho những gói đã mờ chữ. Ai mượn hạt cũng kí vào sổ và hứa sau vụ thu hoạch sẽ trả lại gấp đôi số hạt tốt nhất, để kho không bao giờ cạn.\n\nKhi nắng chiều rọi qua khe cửa, bà Sáu cầm nắm thóc vàng óng nói với các bạn nhỏ rằng hạt giống bé xíu nhưng chứa cả trí nhớ của ruộng đồng. Giữ được hạt giống của quê hương cũng là giữ cho mai sau còn quyền lựa chọn cách gieo trồng trước nắng hạn và nước mặn.",
+  "title": "Thư viện hạt giống của bà Sáu",
+  "topic": "Quê hương và bảo tồn giống cây"
+ },
+ {
+  "date": "2026-12-25",
+  "distractors": [
+   "Một chiếc xe đạp màu xanh dựng trước cửa lớp",
+   "Cảm ơn bạn vì đã cho mượn quả bóng đá",
+   "Vẽ một ngôi sao để cảm ơn bác đầu bếp",
+   "Lời cảm ơn phải thật dài mới được bỏ vào hộp"
+  ],
+  "grade": 3,
+  "id": "2026-12-25-lop3-chiec-hop-thu-cam-on-truoc-cua-lop",
+  "pairs": [
+   {
+    "answer": "Hộp thư cảm ơn — em hãy gửi một lời cảm ơn tới người đã giúp mình",
+    "evidence": "Trên nắp hộp, cô Lan viết: “Hộp thư cảm ơn — em hãy gửi một lời cảm ơn tới người đã giúp mình.”",
+    "hint": "Em đọc đoạn một, câu có chữ “Trên nắp hộp” nhé.",
+    "prompt": "Trên nắp chiếc hộp giấy màu vàng, cô Lan viết điều gì?"
+   },
+   {
+    "answer": "Xấp giấy nhỏ hình chiếc lá và một cây bút chì buộc bằng sợi dây đỏ",
+    "evidence": "Bên cạnh hộp là xấp giấy nhỏ hình chiếc lá và một cây bút chì được buộc bằng sợi dây đỏ",
+    "hint": "Em tìm câu cuối của đoạn một nhé.",
+    "prompt": "Bên cạnh hộp thư có những đồ vật nào?"
+   },
+   {
+    "answer": "Vì hôm mưa, bác đã che ô đưa Minh qua sân trường",
+    "evidence": "Bạn cảm ơn bác bảo vệ vì hôm mưa, bác đã che ô đưa Minh qua sân trường",
+    "hint": "Em đọc phần viết về Minh ở đoạn hai nhé.",
+    "prompt": "Vì sao Minh cảm ơn bác bảo vệ?"
+   },
+   {
+    "answer": "Bạn Phúc đã nhặt giúp chiếc thước kẻ lăn xuống gầm bàn",
+    "evidence": "Hà viết lời cảm ơn bạn Phúc vì bạn đã nhặt giúp chiếc thước kẻ lăn xuống gầm bàn",
+    "hint": "Em tìm câu có tên Hà và Phúc nhé.",
+    "prompt": "Hà cảm ơn bạn Phúc vì việc gì?"
+   },
+   {
+    "answer": "Một mặt trời nhỏ",
+    "evidence": "Tuấn vẽ một mặt trời nhỏ để cảm ơn cô lao công luôn lau sạch bảng phấn trước giờ học",
+    "hint": "Em đọc câu cuối của đoạn hai nhé.",
+    "prompt": "Tuấn vẽ hình gì để cảm ơn cô lao công?"
+   },
+   {
+    "answer": "Không cần dài, chỉ cần thật lòng và nói đúng việc người kia đã làm",
+    "evidence": "Cô nói lời cảm ơn không cần dài, chỉ cần thật lòng và nói đúng việc người kia đã làm",
+    "hint": "Em đọc đoạn ba, sau khi cô mở hộp thư nhé.",
+    "prompt": "Theo cô Lan, một lời cảm ơn cần có điều gì?"
+   }
+  ],
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Sáng thứ hai, trước cửa lớp 3/4 xuất hiện một chiếc hộp giấy màu vàng. Trên nắp hộp, cô Lan viết: “Hộp thư cảm ơn — em hãy gửi một lời cảm ơn tới người đã giúp mình.” Bên cạnh hộp là xấp giấy nhỏ hình chiếc lá và một cây bút chì được buộc bằng sợi dây đỏ.\n\nGiờ ra chơi, Minh lấy một chiếc lá giấy. Bạn cảm ơn bác bảo vệ vì hôm mưa, bác đã che ô đưa Minh qua sân trường. Hà viết lời cảm ơn bạn Phúc vì bạn đã nhặt giúp chiếc thước kẻ lăn xuống gầm bàn. Còn Tuấn vẽ một mặt trời nhỏ để cảm ơn cô lao công luôn lau sạch bảng phấn trước giờ học.\n\nChiều thứ sáu, cô Lan mở hộp và đọc từng lá thư trước lớp. Mỗi khi nghe tên mình, các bạn lại mỉm cười, có bạn còn đỏ mặt vì bất ngờ. Cô nói lời cảm ơn không cần dài, chỉ cần thật lòng và nói đúng việc người kia đã làm. Từ hôm ấy, chiếc hộp vàng vẫn ở trước cửa lớp, nhắc mọi người đừng quên những điều tốt đẹp nhỏ bé quanh mình.",
+  "title": "Chiếc hộp thư cảm ơn trước cửa lớp",
+  "topic": "Trường học và lòng biết ơn"
+ },
+ {
+  "date": "2026-12-25",
+  "distractors": [
+   "Giọt sương vỡ tan ngay khi Na chạm vào lá",
+   "Một con cá nhỏ bơi quanh chiếc lá sen",
+   "Vì lá sen hút hết nước vào trong thân cây",
+   "Na hái chiếc lá sen mang về lớp học"
+  ],
+  "grade": 3,
+  "id": "2026-12-25-lop3-giot-suong-tren-la-sen",
+  "pairs": [
+   {
+    "answer": "Ra ao sen sau nhà",
+    "evidence": "Sáng sớm, bé Na theo bà ra ao sen sau nhà",
+    "hint": "Em đọc câu đầu tiên của bài nhé.",
+    "prompt": "Bé Na theo bà đi đâu vào sáng sớm?"
+   },
+   {
+    "answer": "Một hạt ngọc nhỏ",
+    "evidence": "một giọt sương tròn xoe nằm yên, long lanh như hạt ngọc nhỏ",
+    "hint": "Em tìm chữ “long lanh như” ở đoạn một nhé.",
+    "prompt": "Giọt sương trên lá sen được so sánh với gì?"
+   },
+   {
+    "answer": "Lăn một vòng rồi dừng lại ở giữa lá mà không vỡ ra",
+    "evidence": "giọt sương lăn một vòng rồi dừng lại ở giữa lá mà không vỡ ra",
+    "hint": "Em đọc đoạn hai, sau khi Na chạm ngón tay nhé.",
+    "prompt": "Khi Na chạm vào mép lá, giọt sương thế nào?"
+   },
+   {
+    "answer": "Vì mặt lá có lớp lông mịn và chất sáp nên nước khó thấm vào lá",
+    "evidence": "mặt lá sen có lớp lông mịn và chất sáp, nên nước khó thấm vào lá mà tụ thành giọt tròn",
+    "hint": "Em tìm lời giải thích của bà ở đoạn hai nhé.",
+    "prompt": "Vì sao nước tụ thành giọt tròn trên lá sen?"
+   },
+   {
+    "answer": "Bầu trời hồng và một chú chuồn chuồn đậu trên búp sen",
+    "evidence": "trong giọt sương còn in bóng bầu trời hồng và một chú chuồn chuồn đang đậu trên búp sen",
+    "hint": "Em đọc câu cuối của đoạn hai nhé.",
+    "prompt": "Trong giọt sương, Na nhìn thấy bóng của những gì?"
+   },
+   {
+    "answer": "Nước đã bốc hơi, bay lên trời, sau này có thể tụ thành mây rồi rơi xuống thành mưa",
+    "evidence": "Bà nói nước đã bốc hơi, bay lên trời, sau này có thể tụ thành mây rồi rơi xuống thành mưa",
+    "hint": "Em đọc đoạn ba, phần bà trả lời Na nhé.",
+    "prompt": "Bà giải thích giọt sương biến mất vì sao?"
+   }
+  ],
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Sáng sớm, bé Na theo bà ra ao sen sau nhà. Mặt trời còn núp sau rặng tre, hơi nước bay là là trên mặt ao. Trên chiếc lá sen to nhất, một giọt sương tròn xoe nằm yên, long lanh như hạt ngọc nhỏ.\n\nNa khẽ chạm ngón tay vào mép lá. Chiếc lá nghiêng đi, giọt sương lăn một vòng rồi dừng lại ở giữa lá mà không vỡ ra. Bà mỉm cười giải thích rằng mặt lá sen có lớp lông mịn và chất sáp, nên nước khó thấm vào lá mà tụ thành giọt tròn. Na cúi xuống nhìn kĩ: trong giọt sương còn in bóng bầu trời hồng và một chú chuồn chuồn đang đậu trên búp sen.\n\nKhi nắng lên cao, giọt sương nhỏ dần rồi biến mất. Na hỏi giọt sương đã đi đâu. Bà nói nước đã bốc hơi, bay lên trời, sau này có thể tụ thành mây rồi rơi xuống thành mưa. Na vẫy tay chào chiếc lá sen và hứa sáng mai sẽ dậy sớm để xem “hạt ngọc” của ao sen một lần nữa.",
+  "title": "Giọt sương trên lá sen",
+  "topic": "Thiên nhiên và quan sát"
+ },
+ {
+  "date": "2026-12-25",
+  "distractors": [
+   "Đánh dấu những quán ăn ngon nhất trong khu phố",
+   "Chỉ cần nghe một lần là kết luận được ngay",
+   "Sân thư viện là nơi ồn nhất vì nhiều trẻ em cười đùa",
+   "Loa quảng cáo giúp học sinh nghe bài rõ hơn",
+   "Trồng cây xanh để che hết biển tên đường"
+  ],
+  "grade": 5,
+  "id": "2026-12-25-lop5-ban-do-am-thanh-cua-khu-pho-em",
+  "pairs": [
+   {
+    "answer": "Những nơi thường có tiếng ồn lớn và những góc yên tĩnh trong khu phố",
+    "evidence": "các bạn đánh dấu những nơi thường có tiếng ồn lớn và những góc yên tĩnh",
+    "hint": "Em đọc đoạn một, câu thứ hai của bài nhé.",
+    "prompt": "Nhóm của Linh lập “bản đồ âm thanh” để đánh dấu những gì?"
+   },
+   {
+    "answer": "Thời gian, vị trí và nguồn phát ra âm thanh, quan sát vào cùng một khung giờ",
+    "evidence": "Cô giáo dặn mỗi nhóm phải quan sát vào cùng một khung giờ, ghi rõ thời gian, vị trí và nguồn phát ra âm thanh",
+    "hint": "Em tìm lời dặn của cô giáo ở cuối đoạn một nhé.",
+    "prompt": "Cô giáo dặn các nhóm phải ghi lại những thông tin nào khi quan sát?"
+   },
+   {
+    "answer": "Đầu hẻm, nơi tiếng xe máy qua lại liên tục",
+    "evidence": "Tiếng xe máy qua lại liên tục khiến máy đo trên điện thoại của cô giáo hiện mức cao nhất trong buổi sáng",
+    "hint": "Em đọc đoạn hai, phần nhóm bắt đầu ở đầu hẻm nhé.",
+    "prompt": "Nơi nào có mức âm thanh cao nhất trong buổi sáng nhóm quan sát?"
+   },
+   {
+    "answer": "Vì ở đó yên tĩnh, chỉ nghe tiếng lá xào xạc và tiếng lật trang sách",
+    "evidence": "trong sân thư viện phường, chỉ nghe tiếng lá xào xạc và tiếng lật trang sách; các bạn đánh dấu nơi này bằng một vòng tròn xanh",
+    "hint": "Em tìm câu có chữ “vòng tròn xanh” nhé.",
+    "prompt": "Vì sao nhóm đánh dấu sân thư viện phường bằng vòng tròn xanh?"
+   },
+   {
+    "answer": "Chiếc loa quảng cáo đặt sát ngã tư phát nhạc quá lớn",
+    "evidence": "Một chiếc loa quảng cáo đặt sát ngã tư phát nhạc quá lớn",
+    "hint": "Em đọc đoạn ba, sau câu “tiếng ồn không chỉ do xe cộ” nhé.",
+    "prompt": "Nhóm nhận ra tiếng ồn trong khu phố còn do nguồn nào ngoài xe cộ?"
+   },
+   {
+    "answer": "Chủ động giảm âm lượng vào giờ học sinh tan trường",
+    "evidence": "quán nước gần trường đã chủ động giảm âm lượng vào giờ học sinh tan trường",
+    "hint": "Em tìm phần viết về quán nước ở đoạn ba nhé.",
+    "prompt": "Quán nước gần trường đã làm gì để giảm tiếng ồn?"
+   },
+   {
+    "answer": "Hàng cây rậm có thể giúp giảm bớt tiếng ồn và tạo bóng mát",
+    "evidence": "hàng cây rậm có thể giúp giảm bớt tiếng ồn và tạo bóng mát",
+    "hint": "Em đọc câu cuối của đoạn ba nhé.",
+    "prompt": "Linh đề xuất trồng thêm cây xanh vì lợi ích gì?"
+   },
+   {
+    "answer": "Vì âm thanh sáng chủ nhật khác với giờ cao điểm ngày thường",
+    "evidence": "cần đo thêm vào ngày thường, vì âm thanh sáng chủ nhật khác với giờ cao điểm",
+    "hint": "Em đọc đoạn cuối, phần góp ý của các bác nhé.",
+    "prompt": "Vì sao tổ dân phố góp ý nhóm cần đo thêm vào ngày thường?"
+   }
+  ],
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Để chuẩn bị cho buổi sinh hoạt khoa học, nhóm của Linh quyết định lập một “bản đồ âm thanh” của khu phố. Thay vì chỉ ghi tên đường, các bạn đánh dấu những nơi thường có tiếng ồn lớn và những góc yên tĩnh. Cô giáo dặn mỗi nhóm phải quan sát vào cùng một khung giờ, ghi rõ thời gian, vị trí và nguồn phát ra âm thanh, tránh kết luận vội khi mới nghe một lần.\n\nSáng chủ nhật, nhóm bắt đầu ở đầu hẻm. Tiếng xe máy qua lại liên tục khiến máy đo trên điện thoại của cô giáo hiện mức cao nhất trong buổi sáng. Trước cổng chợ, tiếng rao hàng, tiếng cân điện tử bíp bíp và tiếng kéo xe đẩy hòa vào nhau. Ngược lại, trong sân thư viện phường, chỉ nghe tiếng lá xào xạc và tiếng lật trang sách; các bạn đánh dấu nơi này bằng một vòng tròn xanh. Ở công viên nhỏ, tiếng trẻ em cười đùa vang rõ nhưng không chói tai, còn dưới tán cây cổ thụ là góc yên nhất để đọc sách.\n\nKhi ghép các ghi chép lại, nhóm nhận ra tiếng ồn không chỉ do xe cộ. Một chiếc loa quảng cáo đặt sát ngã tư phát nhạc quá lớn, trong khi quán nước gần trường đã chủ động giảm âm lượng vào giờ học sinh tan trường. Linh đề xuất vẽ thêm mũi tên chỉ hướng âm thanh lan truyền và ghi chú những nơi cần trồng thêm cây xanh, vì hàng cây rậm có thể giúp giảm bớt tiếng ồn và tạo bóng mát.\n\nBuổi chiều, nhóm trình bày bản đồ trước tổ dân phố. Các bác khen cách làm cẩn thận nhưng góp ý rằng cần đo thêm vào ngày thường, vì âm thanh sáng chủ nhật khác với giờ cao điểm. Nhóm hẹn tuần sau sẽ quay lại đúng những vị trí cũ để so sánh. Linh hiểu rằng một bản đồ tốt không chỉ đẹp mắt; nó phải dựa trên quan sát lặp lại, số liệu rõ ràng và sự lắng nghe ý kiến của người sống quanh đó.",
+  "title": "Bản đồ âm thanh của khu phố em",
+  "topic": "Khoa học và đời sống cộng đồng"
+ },
+ {
+  "date": "2026-12-26",
+  "distractors": [
+   "Trong hốc thân của cây phượng trước cổng trường",
+   "Chim sâu tha hạt thóc và quả chín về chất đầy tổ",
+   "An trèo lên cây bàng để xem trứng chim",
+   "Chim non tự bay đi kiếm ăn ngay khi vừa nở"
+  ],
+  "grade": 3,
+  "id": "2026-12-26-lop3-chu-chim-sau-lam-to-tren-cay-bang",
+  "pairs": [
+   {
+    "answer": "Ở đầu cành của cây bàng sau sân trường",
+    "evidence": "ở đầu cành bàng hiện ra một chiếc tổ hình chiếc túi nhỏ",
+    "hint": "Em đọc đoạn hai, câu bắt đầu bằng “Dần dần” nhé.",
+    "prompt": "Chú chim sâu làm tổ ở đâu?"
+   },
+   {
+    "answer": "Từng sợi cỏ khô, lá khô và cả tơ nhện",
+    "evidence": "Chú dùng chiếc mỏ nhọn kéo từng sợi cỏ khô, lá khô và cả tơ nhện về đan lại với nhau",
+    "hint": "Em tìm câu có chữ “chiếc mỏ nhọn” ở đoạn hai nhé.",
+    "prompt": "Chú chim dùng mỏ kéo những gì về đan tổ?"
+   },
+   {
+    "answer": "Hình chiếc túi nhỏ, miệng tổ quay xuống phía dưới",
+    "evidence": "một chiếc tổ hình chiếc túi nhỏ, miệng tổ quay xuống phía dưới để mưa khó lọt vào",
+    "hint": "Em đọc kĩ câu tả chiếc tổ ở đoạn hai nhé.",
+    "prompt": "Chiếc tổ của chim sâu có hình gì và miệng tổ quay về hướng nào?"
+   },
+   {
+    "answer": "Vì chim sâu ăn sâu bọ, giúp cây cối khỏe mạnh",
+    "evidence": "Cô giáo bảo chim sâu rất có ích vì chú ăn sâu bọ, giúp cây cối khỏe mạnh",
+    "hint": "Em tìm lời của cô giáo ở đoạn hai nhé.",
+    "prompt": "Vì sao cô giáo nói chim sâu rất có ích?"
+   },
+   {
+    "answer": "Giữ yên lặng khi ra chơi gần gốc bàng, không ném đá và không trèo cây",
+    "evidence": "Cả lớp hẹn nhau giữ yên lặng khi ra chơi gần gốc bàng, không ném đá và không trèo cây để chim khỏi sợ",
+    "hint": "Em đọc câu cuối của đoạn hai nhé.",
+    "prompt": "Cả lớp hẹn nhau làm gì để chim khỏi sợ?"
+   },
+   {
+    "answer": "Những con sâu nhỏ",
+    "evidence": "Chim mẹ tha những con sâu nhỏ về, cẩn thận mớm cho từng chú chim con",
+    "hint": "Em đọc đoạn ba, câu có chữ “mớm” nhé.",
+    "prompt": "Chim mẹ tha gì về mớm cho chim non?"
+   }
+  ],
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Sau sân trường của An có một cây bàng lớn, tán lá xanh mát che kín một góc sân. Một buổi sáng, An nghe tiếng “chíp chíp” khe khẽ trên cao. Ngước nhìn lên, em thấy một chú chim sâu nhỏ xíu, mỏ nhọn, bộ lông màu vàng nâu, đang tha một sợi cỏ khô bay về phía đầu cành bàng.\n\nNhiều ngày sau, chú chim cứ bay đi bay về không nghỉ. Chú dùng chiếc mỏ nhọn kéo từng sợi cỏ khô, lá khô và cả tơ nhện về đan lại với nhau. Dần dần, ở đầu cành bàng hiện ra một chiếc tổ hình chiếc túi nhỏ, miệng tổ quay xuống phía dưới để mưa khó lọt vào. Cô giáo bảo chim sâu rất có ích vì chú ăn sâu bọ, giúp cây cối khỏe mạnh. Cả lớp hẹn nhau giữ yên lặng khi ra chơi gần gốc bàng, không ném đá và không trèo cây để chim khỏi sợ.\n\nMột tuần sau, từ trong tổ vọng ra tiếng chim non kêu líu ríu. Chim mẹ tha những con sâu nhỏ về, cẩn thận mớm cho từng chú chim con. An ghi vào sổ tay: “Nhà của chim sâu bé xíu mà ấm áp quá!” Từ hôm ấy, giờ ra chơi nào An cũng đứng xa ngắm cây bàng và mỉm cười.",
+  "title": "Chú chim sâu làm tổ trên cây bàng",
+  "topic": "Thiên nhiên quanh em"
+ },
+ {
+  "date": "2026-12-26",
+  "distractors": [
+   "Diêm dân ra đồng lúc trưa vì nắng càng gắt càng dễ cào muối",
+   "Nước biển được bơm thẳng lên mái nhà để phơi khô",
+   "Muối kết tinh nhờ trời mưa rửa sạch mặt ruộng",
+   "Bà dùng máy xúc lớn để gom muối thành đống",
+   "Muối chỉ dùng để trang trí cho mâm cơm thêm đẹp"
+  ],
+  "grade": 5,
+  "id": "2026-12-26-lop5-hanh-trinh-cua-hat-muoi",
+  "pairs": [
+   {
+    "answer": "Vì đến trưa nắng gắt, mặt ruộng muối hắt sáng chói mắt và hơi nóng bốc lên hầm hập",
+    "evidence": "Bà bảo diêm dân phải ra đồng từ sớm, khi trời còn mát, vì đến trưa nắng gắt, mặt ruộng muối hắt sáng chói mắt và hơi nóng bốc lên hầm hập",
+    "hint": "Em đọc đoạn một, lời bà giải thích với Mai nhé.",
+    "prompt": "Vì sao diêm dân phải ra đồng muối từ tờ mờ sáng?"
+   },
+   {
+    "answer": "Nước biển được dẫn theo kênh vào các ô phơi",
+    "evidence": "Bà chỉ cho Mai thấy nước biển được dẫn theo kênh vào các ô phơi",
+    "hint": "Em tìm câu có chữ “kênh” ở đoạn hai nhé.",
+    "prompt": "Nước biển được đưa vào đồng muối bằng cách nào?"
+   },
+   {
+    "answer": "Dưới nắng và gió, nước trong ô bốc hơi dần, để lại lớp muối trắng kết tinh",
+    "evidence": "Dưới nắng và gió, nước trong ô bốc hơi dần, để lại lớp muối trắng kết tinh lấp lánh trên mặt ruộng",
+    "hint": "Em đọc câu sau câu nói về kênh dẫn nước nhé.",
+    "prompt": "Nhờ điều gì mà muối kết tinh trên mặt ruộng?"
+   },
+   {
+    "answer": "Tranh thủ cào muối và che bạt kịp thời",
+    "evidence": "nên diêm dân phải tranh thủ cào muối và che bạt kịp thời",
+    "hint": "Em tìm phần cuối của đoạn hai nhé.",
+    "prompt": "Khi trời nhiều mây hoặc sắp mưa, diêm dân phải làm gì?"
+   },
+   {
+    "answer": "Chiếc cào gỗ",
+    "evidence": "Bà dùng chiếc cào gỗ kéo muối thành từng đống nhỏ",
+    "hint": "Em đọc câu đầu của đoạn ba nhé.",
+    "prompt": "Bà dùng dụng cụ gì để gom muối thành đống?"
+   },
+   {
+    "answer": "Chỉ một lúc tay đã mỏi nhừ, mồ hôi ướt cả lưng áo",
+    "evidence": "nhưng chỉ một lúc tay em đã mỏi nhừ, mồ hôi ướt cả lưng áo",
+    "hint": "Em tìm câu tả Mai thử cào muối ở đoạn ba nhé.",
+    "prompt": "Mai cảm thấy thế nào khi thử cào muối?"
+   },
+   {
+    "answer": "Ướp cá để giữ cá được lâu hơn trong những chuyến biển dài",
+    "evidence": "Người dân làng chài còn dùng muối ướp cá để giữ cá được lâu hơn trong những chuyến biển dài",
+    "hint": "Em đọc đoạn bốn, phần bà kể trên đường về nhé.",
+    "prompt": "Ngoài nêm thức ăn, người dân làng chài còn dùng muối để làm gì?"
+   },
+   {
+    "answer": "Từ biển khơi, qua nắng gió, qua đôi tay cần cù của diêm dân",
+    "evidence": "Hạt muối bé nhỏ đã đi một hành trình dài từ biển khơi, qua nắng gió, qua đôi tay cần cù của diêm dân mới đến được mâm cơm của mọi nhà",
+    "hint": "Em đọc câu cuối cùng của bài nhé.",
+    "prompt": "Hạt muối đã đi qua những chặng nào trước khi đến mâm cơm?"
+   }
+  ],
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Nghỉ hè, Mai về quê ngoại ở một làng ven biển. Mới tờ mờ sáng, bà đã gọi Mai dậy, đội nón lá và xách theo chiếc cào gỗ ra đồng muối. Bà bảo diêm dân phải ra đồng từ sớm, khi trời còn mát, vì đến trưa nắng gắt, mặt ruộng muối hắt sáng chói mắt và hơi nóng bốc lên hầm hập.\n\nĐồng muối là những ô ruộng phẳng lì, ngăn cách nhau bằng bờ đất thấp. Mặt mỗi ô được san phẳng và nén chặt, trông xa như những tấm gương lớn nằm im dưới bầu trời trong xanh của buổi sớm mai. Bà chỉ cho Mai thấy nước biển được dẫn theo kênh vào các ô phơi. Dưới nắng và gió, nước trong ô bốc hơi dần, để lại lớp muối trắng kết tinh lấp lánh trên mặt ruộng. Hôm nào trời nhiều mây hoặc sắp mưa, muối kết tinh chậm, thậm chí tan trở lại, nên diêm dân phải tranh thủ cào muối và che bạt kịp thời.\n\nBà dùng chiếc cào gỗ kéo muối thành từng đống nhỏ, rồi xúc vào gánh tre mang về kho. Những hạt muối còn lẫn chút nước biển nên phải để ráo một thời gian trước khi đóng bao đem bán. Mai thử cào một đường, muối trắng xô lại như tuyết, nhưng chỉ một lúc tay em đã mỏi nhừ, mồ hôi ướt cả lưng áo. Bà cười hiền: “Hạt muối nhỏ vậy thôi mà ngậm bao nhiêu nắng gió và mồ hôi đó con.”\n\nTrên đường về, bà kể muối không chỉ để nêm thức ăn cho đậm đà. Người dân làng chài còn dùng muối ướp cá để giữ cá được lâu hơn trong những chuyến biển dài. Nhìn gánh muối trắng trên vai bà, Mai hiểu vì sao mỗi lần rắc muối vào nồi canh, mẹ em luôn dặn phải dùng vừa đủ, đừng lãng phí. Hạt muối bé nhỏ đã đi một hành trình dài từ biển khơi, qua nắng gió, qua đôi tay cần cù của diêm dân mới đến được mâm cơm của mọi nhà.",
+  "title": "Hành trình của hạt muối",
+  "topic": "Nghề truyền thống và khoa học đời sống"
+ },
+ {
+  "date": "2026-12-26",
+  "distractors": [
+   "Cô Lụa mua vải in sẵn ở chợ rồi may thành thổ cẩm",
+   "Sợi bông được nhuộm bằng phẩm màu đỏ cho thật rực rỡ",
+   "Hoa văn cánh chim tượng trưng cho ruộng nương",
+   "Cô Lụa khuyên các em dệt càng nhanh càng tốt",
+   "Khung cửi chỉ chạy bằng điện nên cô không cần đạp bàn đạp"
+  ],
+  "grade": 5,
+  "id": "2026-12-26-lop5-tam-tho-cam-mau-cham-cua-co-tho-det",
+  "pairs": [
+   {
+    "answer": "Ở một bản nhỏ vùng núi phía Bắc, cô là thợ dệt thổ cẩm",
+    "evidence": "Ở một bản nhỏ vùng núi phía Bắc, nhà cô Lụa lúc nào cũng vang tiếng khung cửi lách cách. Cô là thợ dệt thổ cẩm có tiếng trong bản",
+    "hint": "Em đọc hai câu đầu của bài nhé.",
+    "prompt": "Nhà cô Lụa ở đâu và cô làm nghề gì?"
+   },
+   {
+    "answer": "Ngâm sợi bông trắng vào chum nước chàm nhiều lần rồi phơi nắng cho khô",
+    "evidence": "cô chọn những sợi bông trắng, ngâm vào chum nước chàm nhiều lần rồi phơi nắng cho khô",
+    "hint": "Em tìm câu đầu của đoạn hai nhé.",
+    "prompt": "Cô Lụa làm thế nào để sợi bông có màu chàm?"
+   },
+   {
+    "answer": "Hoa văn trên vải sẽ méo đi, phải tháo ra làm lại từ đầu",
+    "evidence": "Chỉ cần lệch một sợi, hoa văn trên vải sẽ méo đi, phải tháo ra làm lại từ đầu",
+    "hint": "Em đọc câu cuối của đoạn hai nhé.",
+    "prompt": "Điều gì xảy ra nếu cô mắc lệch một sợi dọc trên khung cửi?"
+   },
+   {
+    "answer": "Đôi tay thoăn thoắt đưa thoi, đôi chân nhịp nhàng đạp bàn đạp để mở khe sợi",
+    "evidence": "đôi tay cô thoăn thoắt đưa thoi, đôi chân nhịp nhàng đạp bàn đạp để mở khe sợi",
+    "hint": "Em đọc câu đầu của đoạn ba nhé.",
+    "prompt": "Khi dệt, đôi tay và đôi chân của cô Lụa làm gì?"
+   },
+   {
+    "answer": "Hình quả trám, bông lúa và cánh chim",
+    "evidence": "những hình quả trám, bông lúa và cánh chim dần hiện ra",
+    "hint": "Em tìm câu có chữ “nền vải chàm” nhé.",
+    "prompt": "Những hoa văn nào hiện ra trên nền vải chàm?"
+   },
+   {
+    "answer": "Mùa màng no đủ",
+    "evidence": "bông lúa nhắc đến mùa màng no đủ",
+    "hint": "Em đọc phần cô giải thích ý nghĩa hoa văn ở đoạn ba nhé.",
+    "prompt": "Theo cô Lụa, hoa văn bông lúa nhắc đến điều gì?"
+   },
+   {
+    "answer": "“Dệt vải cũng như học chữ, vội vàng là hỏng việc.”",
+    "evidence": "cô chỉ mỉm cười: “Dệt vải cũng như học chữ, vội vàng là hỏng việc.”",
+    "hint": "Em tìm lời cô nói ở đoạn bốn nhé.",
+    "prompt": "Cô Lụa nói gì với em nhỏ sốt ruột muốn dệt thật nhanh?"
+   },
+   {
+    "answer": "Chỉ cần người trẻ còn yêu nghề",
+    "evidence": "cô Lụa tin rằng chỉ cần người trẻ còn yêu nghề, tiếng khung cửi sẽ còn vang mãi trong bản nhỏ của mình",
+    "hint": "Em đọc câu cuối cùng của bài nhé.",
+    "prompt": "Cô Lụa tin điều gì sẽ giúp tiếng khung cửi còn vang mãi?"
+   }
+  ],
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Ở một bản nhỏ vùng núi phía Bắc, nhà cô Lụa lúc nào cũng vang tiếng khung cửi lách cách. Cô là thợ dệt thổ cẩm có tiếng trong bản. Mỗi tấm vải cô làm ra đều mang màu chàm trầm ấm, điểm những hoa văn trắng, đỏ nổi bật như đang kể chuyện của núi rừng.\n\nĐể có sợi dệt, cô Lụa phải chọn bông thật kĩ, bỏ những sợi ngắn và xơ rối, rồi se thành từng cuộn sợi đều tay. Sau đó, cô chọn những sợi bông trắng, ngâm vào chum nước chàm nhiều lần rồi phơi nắng cho khô. Càng ngâm lâu, màu chàm càng đậm và bền. Sau đó, cô mắc các sợi dọc lên khung cửi, đếm từng sợi thật cẩn thận. Chỉ cần lệch một sợi, hoa văn trên vải sẽ méo đi, phải tháo ra làm lại từ đầu.\n\nKhi dệt, đôi tay cô thoăn thoắt đưa thoi, đôi chân nhịp nhàng đạp bàn đạp để mở khe sợi. Trên nền vải chàm, những hình quả trám, bông lúa và cánh chim dần hiện ra. Cô bảo mỗi hoa văn đều có ý nghĩa: quả trám tượng trưng cho ruộng nương, bông lúa nhắc đến mùa màng no đủ, còn cánh chim là ước mơ bay xa của con người nơi bản làng.\n\nMột tấm thổ cẩm đẹp có khi mất nhiều ngày mới dệt xong, vì cô phải vừa dệt vừa đếm sợi, đổi màu chỉ cho từng đường hoa văn nhỏ nhất trên vải.\n\nCuối tuần, mấy em nhỏ trong bản lại đến nhà cô học dệt. Cô kiên nhẫn cầm tay từng em, dạy cách đếm sợi và chọn màu. Có em sốt ruột muốn dệt thật nhanh, cô chỉ mỉm cười: “Dệt vải cũng như học chữ, vội vàng là hỏng việc.” Các em nghe vậy đều chậm lại, chăm chú nhìn từng sợi chỉ chạy qua khung cửi, và chẳng mấy chốc đã tự dệt được những đường hoa văn đầu tiên của mình. Nhìn tấm thổ cẩm mới hoàn thành, cô Lụa tin rằng chỉ cần người trẻ còn yêu nghề, tiếng khung cửi sẽ còn vang mãi trong bản nhỏ của mình.",
+  "title": "Tấm thổ cẩm màu chàm của cô thợ dệt",
+  "topic": "Văn hóa và nghề thủ công truyền thống"
+ }
 ];
