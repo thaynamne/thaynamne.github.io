@@ -2024,5 +2024,177 @@ window.MATCH_LESSONS=[
   "text": "Ở một bản nhỏ vùng núi phía Bắc, nhà cô Lụa lúc nào cũng vang tiếng khung cửi lách cách. Cô là thợ dệt thổ cẩm có tiếng trong bản. Mỗi tấm vải cô làm ra đều mang màu chàm trầm ấm, điểm những hoa văn trắng, đỏ nổi bật như đang kể chuyện của núi rừng.\n\nĐể có sợi dệt, cô Lụa phải chọn bông thật kĩ, bỏ những sợi ngắn và xơ rối, rồi se thành từng cuộn sợi đều tay. Sau đó, cô chọn những sợi bông trắng, ngâm vào chum nước chàm nhiều lần rồi phơi nắng cho khô. Càng ngâm lâu, màu chàm càng đậm và bền. Sau đó, cô mắc các sợi dọc lên khung cửi, đếm từng sợi thật cẩn thận. Chỉ cần lệch một sợi, hoa văn trên vải sẽ méo đi, phải tháo ra làm lại từ đầu.\n\nKhi dệt, đôi tay cô thoăn thoắt đưa thoi, đôi chân nhịp nhàng đạp bàn đạp để mở khe sợi. Trên nền vải chàm, những hình quả trám, bông lúa và cánh chim dần hiện ra. Cô bảo mỗi hoa văn đều có ý nghĩa: quả trám tượng trưng cho ruộng nương, bông lúa nhắc đến mùa màng no đủ, còn cánh chim là ước mơ bay xa của con người nơi bản làng.\n\nMột tấm thổ cẩm đẹp có khi mất nhiều ngày mới dệt xong, vì cô phải vừa dệt vừa đếm sợi, đổi màu chỉ cho từng đường hoa văn nhỏ nhất trên vải.\n\nCuối tuần, mấy em nhỏ trong bản lại đến nhà cô học dệt. Cô kiên nhẫn cầm tay từng em, dạy cách đếm sợi và chọn màu. Có em sốt ruột muốn dệt thật nhanh, cô chỉ mỉm cười: “Dệt vải cũng như học chữ, vội vàng là hỏng việc.” Các em nghe vậy đều chậm lại, chăm chú nhìn từng sợi chỉ chạy qua khung cửi, và chẳng mấy chốc đã tự dệt được những đường hoa văn đầu tiên của mình. Nhìn tấm thổ cẩm mới hoàn thành, cô Lụa tin rằng chỉ cần người trẻ còn yêu nghề, tiếng khung cửi sẽ còn vang mãi trong bản nhỏ của mình.",
   "title": "Tấm thổ cẩm màu chàm của cô thợ dệt",
   "topic": "Văn hóa và nghề thủ công truyền thống"
+ },
+ {
+  "date": "2026-12-27",
+  "distractors": [
+   "Lớp của Nhi tập văn nghệ để thi với trường bên cạnh",
+   "Nhi được giao nhiệm vụ múa phụ họa ở hàng đầu",
+   "Bạn Tuấn thổi sáo cho cả lớp hát theo",
+   "Mai bỏ về lớp vì quên lời bài hát"
+  ],
+  "grade": 3,
+  "id": "2026-12-27-lop3-buoi-tap-van-nghe-cua-lop-em",
+  "pairs": [
+   {
+    "answer": "Ngày hội cuối năm",
+    "evidence": "tập văn nghệ để chuẩn bị cho ngày hội cuối năm",
+    "hint": "Em đọc câu đầu tiên của bài nhé.",
+    "prompt": "Lớp của Nhi tập văn nghệ để chuẩn bị cho dịp nào?"
+   },
+   {
+    "answer": "Nhóm hát và nhóm múa phụ họa",
+    "evidence": "chia lớp thành hai nhóm: nhóm hát và nhóm múa phụ họa",
+    "hint": "Em tìm câu có chữ “chia lớp” ở đoạn một nhé.",
+    "prompt": "Cô giáo chia lớp thành hai nhóm nào?"
+   },
+   {
+    "answer": "Cầm chiếc trống nhỏ gõ nhịp",
+    "evidence": "Nhi được giao nhiệm vụ cầm chiếc trống nhỏ gõ nhịp",
+    "hint": "Em tìm việc của Nhi, khác với việc của bạn Tuấn nhé.",
+    "prompt": "Nhi được giao nhiệm vụ gì trong buổi tập?"
+   },
+   {
+    "answer": "Đánh đàn ghi-ta",
+    "evidence": "còn bạn Tuấn đánh đàn ghi-ta",
+    "hint": "Em đọc câu cuối của đoạn một nhé.",
+    "prompt": "Bạn Tuấn làm gì trong buổi tập văn nghệ?"
+   },
+   {
+    "answer": "Để vào nhịp cùng nhau",
+    "evidence": "dặn cả lớp lắng nghe tiếng trống của Nhi để vào nhịp cùng nhau",
+    "hint": "Em đọc đoạn hai, câu có chữ “vỗ tay làm mẫu” nhé.",
+    "prompt": "Cô giáo dặn cả lớp lắng nghe tiếng trống của Nhi để làm gì?"
+   },
+   {
+    "answer": "Khẽ hát nhắc bạn câu đầu",
+    "evidence": "Nhi khẽ hát nhắc bạn câu đầu, Mai nhớ ra và hát tiếp thật tự tin",
+    "hint": "Em đọc đoạn ba, chỗ bạn Mai mặt đỏ bừng nhé.",
+    "prompt": "Khi bạn Mai quên lời, Nhi đã giúp bạn thế nào?"
+   }
+  ],
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Chiều thứ tư, lớp của Nhi ở lại trường tập văn nghệ để chuẩn bị cho ngày hội cuối năm. Cô giáo chọn bài hát về mái trường và chia lớp thành hai nhóm: nhóm hát và nhóm múa phụ họa. Nhi được giao nhiệm vụ cầm chiếc trống nhỏ gõ nhịp, còn bạn Tuấn đánh đàn ghi-ta.\n\nLúc đầu, các bạn hát chưa đều, người nhanh người chậm. Cô giáo vỗ tay làm mẫu và dặn cả lớp lắng nghe tiếng trống của Nhi để vào nhịp cùng nhau. Nhi gõ trống chậm rãi, rõ ràng. Dần dần, tiếng hát hòa thành một, nhóm múa cũng xoay vòng đều tăm tắp như những cánh hoa.\n\nGiữa buổi tập, bạn Mai quên lời ở đoạn hai nên đứng im, mặt đỏ bừng. Nhi khẽ hát nhắc bạn câu đầu, Mai nhớ ra và hát tiếp thật tự tin. Cuối buổi, cô giáo khen cả lớp biết giúp đỡ nhau. Nhi thấy vui vì chiếc trống nhỏ của mình đã giúp mọi người hát đều hơn. Trên đường về nhà, em vẫn còn ngân nga bài hát về mái trường thân yêu.",
+  "title": "Buổi tập văn nghệ của lớp em",
+  "topic": "Trường học và nghệ thuật"
+ },
+ {
+  "date": "2026-12-27",
+  "distractors": [
+   "Bể kính được đặt ngoài sân, cạnh gốc cây xoài",
+   "Khôi cho cá ăn thật nhiều để cá mau lớn",
+   "Ba bảo đổ hết nước trong bể đi rồi mới cho cá vào lại",
+   "Bé cá trốn sau đám rong vì đang chơi trốn tìm với Khôi"
+  ],
+  "grade": 3,
+  "id": "2026-12-27-lop3-be-ca-bay-mau-trong-be-kinh",
+  "pairs": [
+   {
+    "answer": "Trên bàn học của Khôi",
+    "evidence": "Trên bàn học của Khôi có một bể kính nhỏ",
+    "hint": "Em đọc câu đầu tiên của bài nhé.",
+    "prompt": "Bể kính nhỏ của Khôi được đặt ở đâu?"
+   },
+   {
+    "answer": "Chiếc quạt xòe rộng",
+    "evidence": "Đuôi cá xòe rộng như chiếc quạt",
+    "hint": "Em tìm câu tả đuôi cá ở đoạn một nhé.",
+    "prompt": "Đuôi của bé cá bảy màu được tả giống vật gì?"
+   },
+   {
+    "answer": "Rắc một nhúm thức ăn nhỏ lên mặt nước",
+    "evidence": "Mỗi sáng, Khôi rắc một nhúm thức ăn nhỏ lên mặt nước",
+    "hint": "Em đọc câu đầu của đoạn hai nhé.",
+    "prompt": "Mỗi sáng, Khôi làm gì cho bé cá?"
+   },
+   {
+    "answer": "Vì thức ăn thừa sẽ làm nước bể bị đục",
+    "evidence": "chỉ cho cá ăn vừa đủ, vì thức ăn thừa sẽ làm nước bể bị đục",
+    "hint": "Em tìm lời dặn của ba ở đoạn hai nhé.",
+    "prompt": "Vì sao ba dặn Khôi chỉ cho cá ăn vừa đủ?"
+   },
+   {
+    "answer": "Thay một phần nước trong bể và lau sạch thành kính",
+    "evidence": "hai ba con thay một phần nước trong bể và lau sạch thành kính",
+    "hint": "Em đọc câu cuối của đoạn hai nhé.",
+    "prompt": "Vào chiều chủ nhật, hai ba con làm gì cho bể cá?"
+   },
+   {
+    "answer": "Đưa bể ra chỗ ấm hơn, tránh gió lùa",
+    "evidence": "cần đưa bể ra chỗ ấm hơn, tránh gió lùa",
+    "hint": "Em đọc đoạn ba, lời của ba sau khi kiểm tra nhé.",
+    "prompt": "Ba bảo cần làm gì khi nước trong bể hơi lạnh?"
+   }
+  ],
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Trên bàn học của Khôi có một bể kính nhỏ. Trong bể, bé cá bảy màu bơi lượn quanh hòn đá cuội và đám rong xanh. Đuôi cá xòe rộng như chiếc quạt, trên mình có những vệt đỏ, vàng, xanh lấp lánh dưới ánh đèn.\n\nMỗi sáng, Khôi rắc một nhúm thức ăn nhỏ lên mặt nước. Bé cá ngoi lên đớp từng hạt, cái miệng chúm chím trông rất ngộ nghĩnh. Ba dặn Khôi chỉ cho cá ăn vừa đủ, vì thức ăn thừa sẽ làm nước bể bị đục. Vào chiều chủ nhật, hai ba con thay một phần nước trong bể và lau sạch thành kính.\n\nMột hôm, Khôi thấy bé cá trốn sau đám rong, không bơi ra như mọi ngày. Em lo lắng gọi ba đến xem. Ba kiểm tra rồi bảo nước trong bể hơi lạnh, cần đưa bể ra chỗ ấm hơn, tránh gió lùa. Hôm sau, bé cá lại bơi tung tăng. Khôi mỉm cười, ghi vào sổ tay: “Nuôi cá phải quan sát mỗi ngày.” Từ hôm ấy, trước khi đi học, em luôn ghé qua bể kính chào bé cá một tiếng.",
+  "title": "Bé cá bảy màu trong bể kính",
+  "topic": "Thế giới động vật"
+ },
+ {
+  "date": "2026-12-27",
+  "distractors": [
+   "Cầu vồng xuất hiện ở phía tây, ngay trước khi trời mưa",
+   "Ánh sáng Mặt Trời chỉ gồm một màu trắng duy nhất",
+   "Bạn Dũng dùng gương soi thẳng vào Mặt Trời để tạo cầu vồng",
+   "Cầu vồng biến mất vì các bạn trong lớp chạy vào nhà",
+   "Cô giáo khuyên nhìn thẳng vào Mặt Trời để thấy rõ màu sắc"
+  ],
+  "grade": 5,
+  "id": "2026-12-27-lop5-bi-mat-cua-chiec-cau-vong-sau-mua",
+  "pairs": [
+   {
+    "answer": "Phía đông, sau cơn mưa rào",
+    "evidence": "sau cơn mưa rào, bầu trời phía đông bỗng sáng bừng lên",
+    "hint": "Em đọc câu đầu tiên của bài nhé.",
+    "prompt": "Chiếc cầu vồng xuất hiện ở phía nào của bầu trời?"
+   },
+   {
+    "answer": "Đỏ, cam, vàng, lục, lam, chàm, tím",
+    "evidence": "Bảy dải màu đỏ, cam, vàng, lục, lam, chàm, tím xếp cạnh nhau",
+    "hint": "Em tìm câu liệt kê các màu ở đoạn một nhé.",
+    "prompt": "Bảy dải màu của cầu vồng gồm những màu nào?"
+   },
+   {
+    "answer": "Nhiều màu trộn lại với nhau",
+    "evidence": "ánh sáng Mặt Trời trông có vẻ trắng, nhưng thật ra nó gồm nhiều màu trộn lại với nhau",
+    "hint": "Em đọc câu đầu của đoạn hai nhé.",
+    "prompt": "Theo cô giáo, ánh sáng Mặt Trời thật ra gồm điều gì?"
+   },
+   {
+    "answer": "Vô số giọt nước mưa rất nhỏ",
+    "evidence": "trong không khí còn lơ lửng vô số giọt nước mưa rất nhỏ",
+    "hint": "Em tìm câu có chữ “lơ lửng” ở đoạn hai nhé.",
+    "prompt": "Sau cơn mưa, trong không khí còn lơ lửng thứ gì?"
+   },
+   {
+    "answer": "Nó bị bẻ cong và tách ra thành nhiều màu khác nhau",
+    "evidence": "Khi ánh sáng Mặt Trời chiếu vào các giọt nước ấy, nó bị bẻ cong và tách ra thành nhiều màu khác nhau",
+    "hint": "Em đọc đoạn hai, câu bắt đầu bằng “Khi ánh sáng” nhé.",
+    "prompt": "Điều gì xảy ra khi ánh sáng Mặt Trời chiếu vào các giọt nước mưa?"
+   },
+   {
+    "answer": "Cầm vòi nước phun thành làn sương mịn, quay lưng về phía Mặt Trời",
+    "evidence": "Bạn Dũng cầm vòi nước phun thành làn sương mịn, quay lưng về phía Mặt Trời",
+    "hint": "Em đọc đoạn ba, câu nói về bạn Dũng nhé.",
+    "prompt": "Trong thí nghiệm ở sân trường, bạn Dũng làm gì?"
+   },
+   {
+    "answer": "Không nhìn thẳng vào Mặt Trời vì sẽ hại mắt",
+    "evidence": "tuyệt đối không nhìn thẳng vào Mặt Trời vì sẽ hại mắt",
+    "hint": "Em tìm lời dặn của cô ở cuối đoạn ba nhé.",
+    "prompt": "Cô giáo dặn tuyệt đối không làm điều gì khi quan sát cầu vồng?"
+   },
+   {
+    "answer": "Vì các giọt nước bốc hơi hết hoặc Mặt Trời bị mây che khuất",
+    "evidence": "khi các giọt nước trong không khí bốc hơi hết hoặc Mặt Trời bị mây che khuất, cầu vồng cũng tan theo",
+    "hint": "Em đọc lời cô giải thích ở đoạn bốn nhé.",
+    "prompt": "Vì sao cầu vồng chỉ xuất hiện một lúc rồi biến mất?"
+   }
+  ],
+  "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+  "text": "Chiều qua, sau cơn mưa rào, bầu trời phía đông bỗng sáng bừng lên. Từ sân trường, Hân reo lên khi thấy một chiếc cầu vồng cong cong vắt ngang qua những mái nhà. Bảy dải màu đỏ, cam, vàng, lục, lam, chàm, tím xếp cạnh nhau, rõ nét ở phần trên rồi mờ dần ở hai đầu. Cô giáo bước ra, mỉm cười hỏi cả lớp có muốn biết cầu vồng từ đâu mà có không.\n\nCô giải thích rằng ánh sáng Mặt Trời trông có vẻ trắng, nhưng thật ra nó gồm nhiều màu trộn lại với nhau. Sau cơn mưa, trong không khí còn lơ lửng vô số giọt nước mưa rất nhỏ. Khi ánh sáng Mặt Trời chiếu vào các giọt nước ấy, nó bị bẻ cong và tách ra thành nhiều màu khác nhau. Mắt ta nhìn thấy các màu ấy xếp thành dải cong trên bầu trời, đó chính là cầu vồng.\n\nCô còn cho lớp làm một thí nghiệm nhỏ ngay tại sân. Bạn Dũng cầm vòi nước phun thành làn sương mịn, quay lưng về phía Mặt Trời. Các bạn đứng sau lưng Dũng, nhìn vào làn sương và reo lên thích thú: một chiếc cầu vồng bé xíu hiện ra ngay trước mắt. Cô dặn chỉ được quay lưng về phía Mặt Trời để quan sát, tuyệt đối không nhìn thẳng vào Mặt Trời vì sẽ hại mắt.\n\nHân hỏi vì sao cầu vồng chỉ xuất hiện một lúc rồi biến mất. Cô nói khi các giọt nước trong không khí bốc hơi hết hoặc Mặt Trời bị mây che khuất, cầu vồng cũng tan theo. Trên đường về, Hân ngước nhìn bầu trời đã trong xanh trở lại và thầm nghĩ: thiên nhiên thật khéo, chỉ bằng nắng và những giọt nước mưa mà vẽ nên một cây cầu bảy sắc. Hân hứa sẽ kể lại bí mật này cho em gái nghe khi về đến nhà.",
+  "title": "Bí mật của chiếc cầu vồng sau mưa",
+  "topic": "Khoa học và thiên nhiên"
  }
 ];
