@@ -2196,5 +2196,190 @@ window.MATCH_LESSONS=[
   "text": "Chiều qua, sau cơn mưa rào, bầu trời phía đông bỗng sáng bừng lên. Từ sân trường, Hân reo lên khi thấy một chiếc cầu vồng cong cong vắt ngang qua những mái nhà. Bảy dải màu đỏ, cam, vàng, lục, lam, chàm, tím xếp cạnh nhau, rõ nét ở phần trên rồi mờ dần ở hai đầu. Cô giáo bước ra, mỉm cười hỏi cả lớp có muốn biết cầu vồng từ đâu mà có không.\n\nCô giải thích rằng ánh sáng Mặt Trời trông có vẻ trắng, nhưng thật ra nó gồm nhiều màu trộn lại với nhau. Sau cơn mưa, trong không khí còn lơ lửng vô số giọt nước mưa rất nhỏ. Khi ánh sáng Mặt Trời chiếu vào các giọt nước ấy, nó bị bẻ cong và tách ra thành nhiều màu khác nhau. Mắt ta nhìn thấy các màu ấy xếp thành dải cong trên bầu trời, đó chính là cầu vồng.\n\nCô còn cho lớp làm một thí nghiệm nhỏ ngay tại sân. Bạn Dũng cầm vòi nước phun thành làn sương mịn, quay lưng về phía Mặt Trời. Các bạn đứng sau lưng Dũng, nhìn vào làn sương và reo lên thích thú: một chiếc cầu vồng bé xíu hiện ra ngay trước mắt. Cô dặn chỉ được quay lưng về phía Mặt Trời để quan sát, tuyệt đối không nhìn thẳng vào Mặt Trời vì sẽ hại mắt.\n\nHân hỏi vì sao cầu vồng chỉ xuất hiện một lúc rồi biến mất. Cô nói khi các giọt nước trong không khí bốc hơi hết hoặc Mặt Trời bị mây che khuất, cầu vồng cũng tan theo. Trên đường về, Hân ngước nhìn bầu trời đã trong xanh trở lại và thầm nghĩ: thiên nhiên thật khéo, chỉ bằng nắng và những giọt nước mưa mà vẽ nên một cây cầu bảy sắc. Hân hứa sẽ kể lại bí mật này cho em gái nghe khi về đến nhà.",
   "title": "Bí mật của chiếc cầu vồng sau mưa",
   "topic": "Khoa học và thiên nhiên"
- }
+ },
+{
+ "date": "2026-12-28",
+ "distractors": [
+  "Mẹ mua một chiếc áo len màu đỏ cho Thảo",
+  "Thảo chạy đuổi theo chú chó nhỏ quanh chợ",
+  "Bác bán rau tặng Thảo một quả dưa hấu to",
+  "Hai mẹ con đi xe buýt về nhà lúc trưa nắng"
+ ],
+ "grade": 3,
+ "id": "2026-12-28-lop3-buoi-sang-di-cho-que-cung-me",
+ "pairs": [
+  {
+   "answer": "Một chiếc giỏ mây nhỏ",
+   "evidence": "Thảo xách theo một chiếc giỏ mây nhỏ",
+   "hint": "Em đọc câu đầu tiên của bài nhé.",
+   "prompt": "Thảo xách theo vật gì khi đi chợ cùng mẹ?"
+  },
+  {
+   "answer": "Đậu hũ và rau muống",
+   "evidence": "mẹ mua đậu hũ và một bó rau muống xanh",
+   "hint": "Em tìm câu có chữ “hàng rau” ở đoạn một nhé.",
+   "prompt": "Ở hàng rau, mẹ mua những món gì?"
+  },
+  {
+   "answer": "Cười hiền và cho thêm mấy cọng hành lá",
+   "evidence": "Bác bán rau cười hiền và cho thêm mấy cọng hành lá",
+   "hint": "Em đọc cuối đoạn một nhé.",
+   "prompt": "Bác bán rau đã làm gì khi mẹ trả tiền?"
+  },
+  {
+   "answer": "Cầm túi tiền lẻ, đưa đúng số tiền cho cô bán trứng",
+   "evidence": "Thảo cầm túi tiền lẻ, đếm cẩn thận rồi đưa đúng số tiền cho cô bán trứng",
+   "hint": "Em tìm việc của Thảo ở đoạn hai nhé.",
+   "prompt": "Khi mua trứng, Thảo đã làm gì?"
+  },
+  {
+   "answer": "Vì Thảo biết tính tiền và không chạy nhảy trong chợ",
+   "evidence": "khen Thảo biết tính tiền và không chạy nhảy trong chợ",
+   "hint": "Em đọc câu cuối của đoạn hai nhé.",
+   "prompt": "Mẹ khen Thảo vì điều gì?"
+  },
+  {
+   "answer": "Nhặt rau và xếp trứng vào rổ",
+   "evidence": "Thảo giúp mẹ nhặt rau và xếp trứng vào rổ",
+   "hint": "Em đọc đoạn cuối, việc Thảo làm khi về nhà nhé.",
+   "prompt": "Về đến nhà, Thảo giúp mẹ làm gì?"
+  }
+ ],
+ "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+ "text": "Sáng chủ nhật, Thảo dậy sớm đi chợ quê cùng mẹ. Thảo xách theo một chiếc giỏ mây nhỏ, vừa đi vừa nghe tiếng chim hót trên hàng cây ven đường. Chợ quê buổi sáng rất đông vui, hàng nào cũng bày biện gọn gàng, màu sắc tươi tắn. Ở hàng rau, mẹ mua đậu hũ và một bó rau muống xanh. Bác bán rau cười hiền và cho thêm mấy cọng hành lá.\n\nĐến hàng trứng, mẹ để Thảo tự mua mười quả trứng gà. Thảo cầm túi tiền lẻ, đếm cẩn thận rồi đưa đúng số tiền cho cô bán trứng. Cô bán trứng xếp trứng vào hộp giấy, dặn Thảo cầm nhẹ tay kẻo vỡ. Mẹ mỉm cười, khen Thảo biết tính tiền và không chạy nhảy trong chợ.\n\nTrên đường về, hai mẹ con ghé mua thêm ít bánh đúc cho bà. Về đến nhà, Thảo giúp mẹ nhặt rau và xếp trứng vào rổ. Thảo thấy buổi sáng đi chợ thật vui vì em đã giúp được mẹ một việc nhỏ. Em hứa chủ nhật tuần sau sẽ lại dậy sớm đi chợ cùng mẹ, mang theo chiếc giỏ mây nhỏ xinh xắn ấy.",
+ "title": "Buổi sáng đi chợ quê cùng mẹ",
+ "topic": "Gia đình và quê hương"
+},
+{
+ "date": "2026-12-28",
+ "distractors": [
+  "Giọt nước nằm yên dưới đất suốt cả mùa khô",
+  "Cây rừng hút nước rồi phun thẳng lên trời thành mưa",
+  "Sương đọng trên lá là do người dân tưới cây ban đêm",
+  "Suối chảy ngược lên đỉnh núi vào mùa mưa",
+  "Giọt nước biến thành đá khi rơi xuống thác"
+ ],
+ "grade": 5,
+ "id": "2026-12-28-lop5-hanh-trinh-cua-giot-nuoc-trong-rung",
+ "pairs": [
+  {
+   "answer": "Trên một chiếc lá non, sau cơn mưa đêm",
+   "evidence": "giọt nước nhỏ nằm trên một chiếc lá non, sau cơn mưa đêm",
+   "hint": "Em đọc câu đầu tiên của bài nhé.",
+   "prompt": "Giọt nước bắt đầu hành trình ở đâu, vào lúc nào?"
+  },
+  {
+   "answer": "Nắng sớm sưởi ấm, giọt nước bốc hơi bay lên",
+   "evidence": "Nắng sớm sưởi ấm chiếc lá, giọt nước dần bốc hơi và bay lên cao",
+   "hint": "Em tìm câu có chữ “bốc hơi” ở đoạn một nhé.",
+   "prompt": "Điều gì khiến giọt nước bay lên cao?"
+  },
+  {
+   "answer": "Gặp không khí lạnh, hơi nước ngưng tụ thành đám mây",
+   "evidence": "hơi nước gặp không khí lạnh, ngưng tụ lại thành một đám mây trắng",
+   "hint": "Em đọc đoạn hai, chỗ giọt nước lên cao nhé.",
+   "prompt": "Hơi nước biến thành đám mây như thế nào?"
+  },
+  {
+   "answer": "Gió đưa đám mây đi xa, qua những cánh rừng",
+   "evidence": "Gió nhẹ đưa đám mây đi xa, trôi qua những cánh rừng xanh thẳm",
+   "hint": "Em tìm câu bắt đầu bằng “Gió nhẹ” nhé.",
+   "prompt": "Đám mây di chuyển nhờ điều gì?"
+  },
+  {
+   "answer": "Nặng dần rồi rơi xuống thành mưa",
+   "evidence": "đám mây nặng dần, không giữ nổi nữa nên rơi xuống thành mưa",
+   "hint": "Em đọc cuối đoạn hai nhé.",
+   "prompt": "Vì sao đám mây rơi xuống thành mưa?"
+  },
+  {
+   "answer": "Thấm vào đất, nuôi rễ cây",
+   "evidence": "Một phần nước mưa thấm vào đất, lặng lẽ nuôi những chiếc rễ cây",
+   "hint": "Em đọc câu đầu của đoạn ba nhé.",
+   "prompt": "Một phần nước mưa đi đâu sau khi rơi xuống rừng?"
+  },
+  {
+   "answer": "Chảy thành dòng suối nhỏ, ra sông lớn",
+   "evidence": "Phần còn lại chảy thành dòng suối nhỏ, len qua khe đá rồi đổ ra sông lớn",
+   "hint": "Em tìm câu có chữ “dòng suối nhỏ” nhé.",
+   "prompt": "Phần nước mưa còn lại chảy đi đâu?"
+  },
+  {
+   "answer": "Giữ đất ẩm, che mát và giữ nước cho suối không cạn",
+   "evidence": "Rừng giữ đất ẩm, che mát mặt đất và giữ nước để suối không cạn vào mùa khô",
+   "hint": "Em đọc đoạn cuối, vai trò của rừng nhé.",
+   "prompt": "Rừng giúp giữ nước bằng những cách nào?"
+  }
+ ],
+ "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+ "text": "Một buổi sáng trong rừng, giọt nước nhỏ nằm trên một chiếc lá non, sau cơn mưa đêm. Giọt nước trong veo, long lanh như một hạt ngọc. Nắng sớm sưởi ấm chiếc lá, giọt nước dần bốc hơi và bay lên cao. Nó nhẹ nhàng rời khỏi tán cây, hòa vào bầu không khí mát lành trên rừng. Dưới mặt đất, những chiếc lá còn ướt đẫm sương đêm, đất rừng mềm và thơm mùi lá mục. Hơi nước từ mặt đất, từ lá cây cũng lặng lẽ bay lên, nhập vào dòng hơi nước đang dâng cao.\n\nCàng lên cao, hơi nước gặp không khí lạnh, ngưng tụ lại thành một đám mây trắng. Gió nhẹ đưa đám mây đi xa, trôi qua những cánh rừng xanh thẳm. Trong mây, vô số giọt nước nhỏ tụ lại với nhau. Khi các giọt nước lớn dần, đám mây nặng dần, không giữ nổi nữa nên rơi xuống thành mưa. Mưa rơi đều khắp rừng, gõ nhịp trên lá, trên cành cây. Tiếng mưa rào rào như bản nhạc của núi rừng, cuốn theo mùi đất ẩm và hương lá xanh. Những chú ếch nhỏ nhảy ra khỏi hốc cây, kêu vang đón cơn mưa mát lành.\n\nMột phần nước mưa thấm vào đất, lặng lẽ nuôi những chiếc rễ cây. Phần còn lại chảy thành dòng suối nhỏ, len qua khe đá rồi đổ ra sông lớn. Nhờ có nước, cây rừng xanh tốt quanh năm, chim chóc và thú rừng có chỗ uống nước, sinh sống. Rừng giữ đất ẩm, che mát mặt đất và giữ nước để suối không cạn vào mùa khô. Khi nắng lên, nước ở suối, ở lá cây lại bốc hơi bay lên trời, bắt đầu một hành trình mới. Hành trình của giọt nước cứ thế tiếp diễn, vòng tròn không bao giờ ngừng lại, nối đất với trời, nối rừng với biển cả xa xôi. Hiểu được điều ấy, chúng ta càng thêm yêu quý và muốn bảo vệ những cánh rừng xanh.",
+ "title": "Hành trình của giọt nước trong rừng",
+ "topic": "Khoa học và môi trường"
+},
+{
+ "date": "2026-12-28",
+ "distractors": [
+  "Ông nội mua tấm bản đồ ở một hiệu sách cũ",
+  "Khu vườn sau nhà được ông trồng toàn hoa hồng",
+  "Minh đào được một hũ tiền vàng dưới gốc mít",
+  "Ông nội vẽ bản đồ để chỉ đường ra biển",
+  "Cả nhà chuyển đi nơi khác sau khi xem bản đồ"
+ ],
+ "grade": 5,
+ "id": "2026-12-28-lop5-tam-ban-do-cu-cua-ong-noi",
+ "pairs": [
+  {
+   "answer": "Trong chiếc rương gỗ dưới gầm giường",
+   "evidence": "tấm bản đồ cũ trong chiếc rương gỗ dưới gầm giường",
+   "hint": "Em đọc câu đầu tiên của bài nhé.",
+   "prompt": "Minh tìm thấy tấm bản đồ cũ ở đâu?"
+  },
+  {
+   "answer": "Khu vườn sau nhà, vẽ bằng mực đã ngả màu nâu",
+   "evidence": "Bản đồ vẽ khu vườn sau nhà bằng mực đã ngả màu nâu",
+   "hint": "Em tìm câu tả tấm bản đồ ở đoạn một nhé.",
+   "prompt": "Tấm bản đồ vẽ nơi nào, bằng mực màu gì?"
+  },
+  {
+   "answer": "Ông vẽ khi còn trẻ, để ghi nhớ từng góc vườn",
+   "evidence": "ông vẽ tấm bản đồ khi còn trẻ, để ghi nhớ từng góc vườn",
+   "hint": "Em đọc lời ông kể ở đoạn hai nhé.",
+   "prompt": "Ông nội vẽ tấm bản đồ khi nào, để làm gì?"
+  },
+  {
+   "answer": "Cây mít, giếng nước và hàng cau",
+   "evidence": "đánh dấu cây mít, giếng nước và hàng cau",
+   "hint": "Em tìm ba dấu mốc trên bản đồ nhé.",
+   "prompt": "Trên bản đồ, ông đánh dấu ba nơi nào?"
+  },
+  {
+   "answer": "Dấu chấm đỏ cạnh gốc mít",
+   "evidence": "Minh chú ý dấu chấm đỏ cạnh gốc mít",
+   "hint": "Em đọc cuối đoạn hai nhé.",
+   "prompt": "Minh chú ý điều gì trên tấm bản đồ?"
+  },
+  {
+   "answer": "Một chiếc hộp thiếc nhỏ, đựng hạt giống",
+   "evidence": "một chiếc hộp thiếc nhỏ, bên trong đựng đầy hạt giống",
+   "hint": "Em đọc đoạn ba, lúc đào đất nhé.",
+   "prompt": "Hai ông cháu đào được vật gì dưới gốc mít?"
+  },
+  {
+   "answer": "Cất giữ để gieo lại vườn khi cần",
+   "evidence": "ông cất giữ hạt giống để gieo lại vườn khi cần",
+   "hint": "Em tìm lời giải thích của ông nhé.",
+   "prompt": "Vì sao ông cất giữ hạt giống trong hộp thiếc?"
+  },
+  {
+   "answer": "Vẽ thêm một tấm bản đồ mới của khu vườn hôm nay",
+   "evidence": "Minh vẽ thêm một tấm bản đồ mới của khu vườn hôm nay",
+   "hint": "Em đọc đoạn cuối của bài nhé.",
+   "prompt": "Cuối bài, Minh làm gì cùng tấm bản đồ cũ?"
+  }
+ ],
+ "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+ "text": "Chiều cuối tuần, Minh giúp ông nội dọn phòng và tìm thấy tấm bản đồ cũ trong chiếc rương gỗ dưới gầm giường. Bản đồ vẽ khu vườn sau nhà bằng mực đã ngả màu nâu, giấy đã ố vàng theo năm tháng. Minh tò mò mang tấm bản đồ ra sân, hỏi ông về những đường vẽ nguệch ngoạc trên đó. Nắng chiều vàng óng trải khắp sân, gió thổi nhẹ làm hàng cau xào xạc. Ông nội ngồi xuống chiếc ghế mây, đeo kính lão, chậm rãi mở tấm bản đồ ra xem cùng cháu.\n\nÔng nội mỉm cười kể rằng ông vẽ tấm bản đồ khi còn trẻ, để ghi nhớ từng góc vườn. Trên bản đồ, ông đánh dấu cây mít, giếng nước và hàng cau. Mỗi nơi đều gắn với một kỉ niệm: cây mít do bà trồng, giếng nước ông tự đào, hàng cau cao vút đón gió mỗi buổi chiều. Minh chú ý dấu chấm đỏ cạnh gốc mít và hỏi ông đó là gì.\n\nÔng dẫn Minh ra vườn, hai ông cháu cùng đào nhẹ dưới gốc mít. Một lúc sau, xẻng chạm vào một chiếc hộp thiếc nhỏ, bên trong đựng đầy hạt giống. Ông nói ngày trước ông cất giữ hạt giống để gieo lại vườn khi cần, phòng khi cây bị bão làm đổ. Minh nâng niu chiếc hộp, thấy như đang cầm cả một khu vườn thu nhỏ trong tay. Trong hộp còn có mảnh giấy nhỏ ghi tên từng loại hạt bằng nét chữ của bà: hạt mít, hạt cau, hạt đậu biếc và hạt hoa mười giờ. Ông kể bà là người cẩn thận nhất nhà, mùa nào bà cũng để dành hạt giống tốt nhất.\n\nTối hôm ấy, Minh vẽ thêm một tấm bản đồ mới của khu vườn hôm nay, đặt cạnh tấm bản đồ cũ của ông. Hai tấm bản đồ nằm cạnh nhau, một cũ một mới, kể câu chuyện của khu vườn qua hai thế hệ. Ngày mai, hai ông cháu sẽ gieo thử mấy hạt hoa mười giờ dọc lối đi vào vườn. Minh thầm hứa sẽ chăm sóc khu vườn thật tốt như ông bà đã từng, để mỗi góc vườn mãi là nơi lưu giữ kỉ niệm của gia đình.",
+ "title": "Tấm bản đồ cũ của ông nội",
+ "topic": "Gia đình và kỉ niệm"
+}
 ];
