@@ -2553,5 +2553,190 @@ window.MATCH_LESSONS=[
    "Học sinh bỏ giấy cũ xuống ao sau trường",
    "Tái chế giấy tốn nhiều cây xanh hơn làm giấy mới"
   ]
- }
+ },
+{
+ "date": "2026-12-30",
+ "distractors": [
+  "Cô giáo trồng cây đậu ngay trong vườn rau của trường",
+  "Bạn Minh ngắt hai lá nhỏ của cây đậu",
+  "Hạt đậu nảy mầm thành cây hoa hồng đỏ",
+  "Cả lớp tưới thật nhiều nước vào cốc mỗi ngày"
+ ],
+ "grade": 3,
+ "id": "2026-12-30-lop3-cay-dau-nho-ben-cua-so-lop-em",
+ "pairs": [
+  {
+   "answer": "Bông ẩm và ba hạt đậu xanh",
+   "evidence": "Trong cốc có bông ẩm và ba hạt đậu xanh",
+   "hint": "Em đọc câu thứ hai của bài nhé.",
+   "prompt": "Trong chiếc cốc cô giáo mang đến lớp có những gì?"
+  },
+  {
+   "answer": "Bên cửa sổ, nơi có nắng nhẹ buổi sáng",
+   "evidence": "Cô đặt cốc bên cửa sổ, nơi có nắng nhẹ buổi sáng",
+   "hint": "Em tìm câu có chữ “cửa sổ” nhé.",
+   "prompt": "Cô đặt cốc hạt đậu ở đâu?"
+  },
+  {
+   "answer": "Ghi lại sự thay đổi của hạt đậu vào sổ nhỏ của tổ",
+   "evidence": "Bạn Minh được phân công ghi lại sự thay đổi vào sổ nhỏ của tổ",
+   "hint": "Em đọc câu cuối của đoạn một nhé.",
+   "prompt": "Bạn Minh được phân công làm việc gì?"
+  },
+  {
+   "answer": "Vỏ hạt nứt ra, mầm trắng bé xíu nhú lên",
+   "evidence": "vỏ một hạt đậu nứt ra, mầm trắng bé xíu nhú lên",
+   "hint": "Em đọc câu đầu của đoạn hai nhé.",
+   "prompt": "Hai ngày sau, hạt đậu có thay đổi gì?"
+  },
+  {
+   "answer": "Để cây hướng về phía nắng đều hơn",
+   "evidence": "Bạn Hoa nhẹ nhàng xoay cốc để cây hướng về phía nắng đều hơn",
+   "hint": "Em tìm câu có tên bạn Hoa ở đoạn hai nhé.",
+   "prompt": "Bạn Hoa xoay cốc để làm gì?"
+  },
+  {
+   "answer": "Sang chậu đất nhỏ ở góc sân trường",
+   "evidence": "chuyển cây đậu sang chậu đất nhỏ ở góc sân trường",
+   "hint": "Em đọc câu đầu của đoạn cuối nhé.",
+   "prompt": "Tuần tiếp theo, cả lớp chuyển cây đậu đi đâu?"
+  }
+ ],
+ "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+ "text": "Sáng thứ hai, cô giáo mang đến lớp một chiếc cốc nhỏ trong suốt. Trong cốc có bông ẩm và ba hạt đậu xanh. Cô đặt cốc bên cửa sổ, nơi có nắng nhẹ buổi sáng. Cô dặn cả lớp mỗi ngày quan sát, nhưng không lắc cốc và không tưới quá nhiều nước. Bạn Minh được phân công ghi lại sự thay đổi vào sổ nhỏ của tổ.\n\nHai ngày sau, vỏ một hạt đậu nứt ra, mầm trắng bé xíu nhú lên. Đến cuối tuần, mầm đã cao hơn miệng cốc, hai lá nhỏ xanh nhạt mở ra. Cả tổ reo lên thích thú. Bạn Hoa nhẹ nhàng xoay cốc để cây hướng về phía nắng đều hơn. Cô nhắc các em rửa tay sau khi chạm vào cốc và không ngắt lá của cây.\n\nTuần tiếp theo, cô cùng cả lớp chuyển cây đậu sang chậu đất nhỏ ở góc sân trường. Minh tưới một ít nước, Hoa cắm thẻ ghi ngày trồng. Nhìn cây đậu lớn lên từng ngày, em hiểu cây cần nước, ánh sáng và sự chăm sóc kiên nhẫn. Em mong một ngày cây sẽ ra hoa, kết quả, để cả lớp cùng ngắm nhìn thành quả của mình.",
+ "title": "Cây đậu nhỏ bên cửa sổ lớp em",
+ "topic": "Thiên nhiên và quan sát khoa học"
+},
+{
+ "date": "2026-12-30",
+ "distractors": [
+  "Chú Bảy pha thêm màu và hương liệu vào nước mắm",
+  "Cá cơm được trộn với đường theo tỉ lệ ba cá một đường",
+  "Nước mắm cốt được đựng trong thùng nhựa lớn để bán",
+  "Xưởng của chú Bảy nằm giữa cánh đồng lúa",
+  "Học sinh được xả rác xuống biển sau khi tham quan"
+ ],
+ "grade": 5,
+ "id": "2026-12-30-lop5-xuong-nuoc-mam-cua-chu-bay",
+ "pairs": [
+  {
+   "answer": "Gần bến cá ở làng chài ven biển",
+   "evidence": "xưởng nước mắm của chú Bảy nằm gần bến cá",
+   "hint": "Em đọc câu đầu tiên của bài nhé.",
+   "prompt": "Xưởng nước mắm của chú Bảy nằm ở đâu?"
+  },
+  {
+   "answer": "Ba đời",
+   "evidence": "nghề làm nước mắm đã theo gia đình chú ba đời",
+   "hint": "Em tìm câu có chữ “ba đời” nhé.",
+   "prompt": "Nghề làm nước mắm đã theo gia đình chú Bảy bao lâu?"
+  },
+  {
+   "answer": "Cá phải thật tươi, muối phải sạch, người làm phải kiên nhẫn",
+   "evidence": "cá phải thật tươi, muối phải sạch và người làm phải kiên nhẫn",
+   "hint": "Em đọc cuối đoạn một nhé.",
+   "prompt": "Ông nội chú Bảy dạy điều gì để nước mắm ngon?"
+  },
+  {
+   "answer": "Ba cá một muối",
+   "evidence": "trộn với muối theo tỉ lệ ba cá một muối",
+   "hint": "Em tìm câu có chữ “tỉ lệ” ở đoạn hai nhé.",
+   "prompt": "Cá cơm được trộn với muối theo tỉ lệ nào?"
+  },
+  {
+   "answer": "Kiểm tra độ mặn, tránh ruồi và nước mưa lọt vào thùng",
+   "evidence": "chú Bảy thường xuyên kiểm tra độ mặn, tránh để ruồi và nước mưa lọt vào thùng",
+   "hint": "Em đọc gần cuối đoạn hai nhé.",
+   "prompt": "Trong những tháng đầu ủ, chú Bảy thường xuyên làm gì?"
+  },
+  {
+   "answer": "Màu cánh gián và mùi thơm dịu",
+   "evidence": "nước cốt đầu tiên được rút ra, có màu cánh gián và mùi thơm dịu",
+   "hint": "Em đọc câu đầu của đoạn ba nhé.",
+   "prompt": "Nước cốt đầu tiên rút ra có đặc điểm gì?"
+  },
+  {
+   "answer": "Ngày đóng chai",
+   "evidence": "ghi rõ ngày đóng chai trên nhãn",
+   "hint": "Em tìm câu có chữ “nhãn” nhé.",
+   "prompt": "Chú Bảy ghi rõ điều gì trên nhãn chai?"
+  },
+  {
+   "answer": "Không xả rác xuống biển",
+   "evidence": "Chú dặn các em không xả rác xuống biển",
+   "hint": "Em đọc đoạn cuối của bài nhé.",
+   "prompt": "Chú Bảy dặn học sinh điều gì khi tham quan xưởng?"
+  }
+ ],
+ "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+ "text": "Ở làng chài ven biển, xưởng nước mắm của chú Bảy nằm gần bến cá, mái ngói đã bạc màu vì nắng gió. Mỗi mùa cá cơm về, sân xưởng lại thơm mùi biển. Chú Bảy kể, nghề làm nước mắm đã theo gia đình chú ba đời. Ông nội chú dạy rằng muốn nước mắm ngon, trước hết cá phải thật tươi, muối phải sạch và người làm phải kiên nhẫn. Chú vẫn nhớ lời ông mỗi khi bắt đầu một mẻ ủ mới, dù công việc đã quen tay từ nhiều năm nay.\n\nKhi thuyền cập bến lúc trời còn mờ sáng, công nhân lựa cá cơm tươi, loại bỏ cá dập nát và tạp chất. Cá được rửa nhanh bằng nước biển sạch, để ráo rồi trộn với muối theo tỉ lệ ba cá một muối. Hỗn hợp được đưa vào thùng gỗ lớn, nén chặt và đậy kín. Trong những tháng đầu, chú Bảy thường xuyên kiểm tra độ mặn, tránh để ruồi và nước mưa lọt vào thùng. Mỗi thùng đều được ghi ngày ủ lên một tấm thẻ nhỏ treo bên ngoài.\n\nSau nhiều tháng ủ, nước cốt đầu tiên được rút ra, có màu cánh gián và mùi thơm dịu. Phần nước này được gọi là nước mắm cốt, thường đựng trong chai thủy tinh sạch. Chú Bảy không pha thêm màu hay hương liệu, chỉ lọc kĩ và ghi rõ ngày đóng chai trên nhãn. Nhờ giữ cách làm truyền thống và kiểm tra vệ sinh nghiêm ngặt, nước mắm của xưởng được nhiều cửa hàng trong tỉnh tin chọn. Khách mua quen thường nói nước mắm của chú chấm rau luộc hay kho cá đều đậm đà, thơm ngon.\n\nChiều cuối tuần, chú Bảy cho học sinh trong làng đến tham quan, xem các thùng gỗ và nghe kể chuyện nghề biển. Chú dặn các em không xả rác xuống biển, vì biển sạch thì cá mới nhiều, nghề của làng mới bền lâu. Em hiểu rằng một chai nước mắm nhỏ trên bàn ăn chứa đựng mồ hôi của ngư dân, sự khéo léo của người thợ và tình yêu đối với biển quê hương.",
+ "title": "Xưởng nước mắm của chú Bảy",
+ "topic": "Nghề truyền thống quê hương"
+},
+{
+ "date": "2026-12-30",
+ "distractors": [
+  "Đồng hồ mặt trời xem được giờ cả ban đêm",
+  "Buổi sáng bóng kim đổ về phía đông",
+  "Mặt đồng hồ khắc vạch giờ từ mười hai giờ đêm đến mười hai giờ trưa",
+  "Chiếc đồng hồ chạy bằng pin điện tử",
+  "Ngày mưa bóng nắng càng rõ nên xem giờ càng đúng"
+ ],
+ "grade": 5,
+ "id": "2026-12-30-lop5-chiec-dong-ho-mat-troi-trong-san-truong",
+ "pairs": [
+  {
+   "answer": "Các anh chị lớp trên tặng nhà trường",
+   "evidence": "do các anh chị lớp trên tặng nhà trường",
+   "hint": "Em đọc câu đầu tiên của bài nhé.",
+   "prompt": "Chiếc đồng hồ mặt trời trong sân trường do ai tặng?"
+  },
+  {
+   "answer": "Từ sáu giờ sáng đến sáu giờ chiều",
+   "evidence": "khắc các vạch giờ từ sáu giờ sáng đến sáu giờ chiều",
+   "hint": "Em tìm câu có chữ “vạch giờ” nhé.",
+   "prompt": "Mặt đồng hồ khắc các vạch giờ từ lúc nào đến lúc nào?"
+  },
+  {
+   "answer": "Kim chỉ bóng",
+   "evidence": "gọi là kim chỉ bóng",
+   "hint": "Em đọc cuối đoạn một nhé.",
+   "prompt": "Thanh kim loại nghiêng ở giữa phiến đá được gọi là gì?"
+  },
+  {
+   "answer": "Vì Trái Đất tự quay quanh trục của nó",
+   "evidence": "Trái Đất tự quay quanh trục của nó, nên vị trí của Mặt Trời trên bầu trời thay đổi",
+   "hint": "Em đọc câu đầu của đoạn hai nhé.",
+   "prompt": "Vì sao vị trí của Mặt Trời trên bầu trời thay đổi theo thời gian?"
+  },
+  {
+   "answer": "Phía tây",
+   "evidence": "Buổi sáng, Mặt Trời ở phía đông, bóng kim đổ về phía tây",
+   "hint": "Em tìm câu bắt đầu bằng “Buổi sáng” nhé.",
+   "prompt": "Buổi sáng, bóng kim đổ về phía nào?"
+  },
+  {
+   "answer": "Bóng ngắn lại khi Mặt Trời lên cao",
+   "evidence": "Đến trưa, Mặt Trời lên cao, bóng ngắn lại",
+   "hint": "Em đọc đoạn hai, sau câu buổi sáng nhé.",
+   "prompt": "Đến trưa, bóng kim thay đổi như thế nào?"
+  },
+  {
+   "answer": "Bóng nắng mờ hoặc mất hẳn",
+   "evidence": "Ngày nhiều mây hoặc mưa, bóng nắng mờ hoặc mất hẳn, không thể xem giờ",
+   "hint": "Em đọc đoạn ba, phần hạn chế nhé.",
+   "prompt": "Vì sao ngày nhiều mây không xem được đồng hồ mặt trời?"
+  },
+  {
+   "answer": "So sánh bóng kim với đồng hồ đeo tay của cô giáo",
+   "evidence": "so sánh bóng kim với đồng hồ đeo tay của cô giáo",
+   "hint": "Em đọc đoạn cuối của bài nhé.",
+   "prompt": "Giờ ra chơi, lớp em thường làm gì quanh phiến đá?"
+  }
+ ],
+ "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề",
+ "text": "Trong sân trường em, cạnh bồn hoa phượng, có một chiếc đồng hồ mặt trời bằng đá do các anh chị lớp trên tặng nhà trường. Mặt đồng hồ là một phiến đá tròn, khắc các vạch giờ từ sáu giờ sáng đến sáu giờ chiều. Ở giữa phiến đá dựng một thanh kim loại nghiêng, gọi là kim chỉ bóng. Khi trời nắng, bóng của kim đổ xuống mặt đá, chỉ gần đúng giờ tại địa phương. Nhiều học sinh mới vào trường thường tò mò dừng lại ngắm chiếc đồng hồ lạ lùng này.\n\nThầy dạy khoa học giải thích, Trái Đất tự quay quanh trục của nó, nên vị trí của Mặt Trời trên bầu trời thay đổi theo thời gian. Buổi sáng, Mặt Trời ở phía đông, bóng kim đổ về phía tây. Đến trưa, Mặt Trời lên cao, bóng ngắn lại. Chiều xuống, Mặt Trời ngả về phía tây, bóng kim kéo dài về phía đông. Nhờ quan sát bóng nắng, người xưa đã biết chia ngày thành các khoảng thời gian để làm việc và nghỉ ngơi. Cách xem giờ này tuy đơn giản nhưng cho thấy sự quan sát tinh tế của con người từ rất lâu rồi.\n\nTuy nhiên, đồng hồ mặt trời cũng có hạn chế. Ngày nhiều mây hoặc mưa, bóng nắng mờ hoặc mất hẳn, không thể xem giờ. Ban đêm, đồng hồ hoàn toàn không hoạt động. Giờ chỉ trên mặt đá cũng chỉ gần đúng, còn phụ thuộc vào mùa và vị trí của nơi đặt đồng hồ. Vì vậy, ngày nay con người dùng đồng hồ cơ và đồng hồ điện tử chính xác hơn, nhưng đồng hồ mặt trời vẫn là một dụng cụ khoa học thú vị.\n\nGiờ ra chơi, lớp em thường vây quanh phiến đá, so sánh bóng kim với đồng hồ đeo tay của cô giáo. Có bạn ghi lại vị trí bóng lúc chín giờ và mười một giờ vào sổ quan sát. Em thấy khoa học không ở đâu xa, mà nằm ngay trong sân trường, trong ánh nắng và chiếc bóng nhỏ đang lặng lẽ di chuyển mỗi ngày.",
+ "title": "Chiếc đồng hồ mặt trời trong sân trường",
+ "topic": "Khoa học và khám phá"
+}
 ];
