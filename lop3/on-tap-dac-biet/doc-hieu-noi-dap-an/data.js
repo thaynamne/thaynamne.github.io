@@ -2738,5 +2738,177 @@ window.MATCH_LESSONS=[
  "text": "Trong sân trường em, cạnh bồn hoa phượng, có một chiếc đồng hồ mặt trời bằng đá do các anh chị lớp trên tặng nhà trường. Mặt đồng hồ là một phiến đá tròn, khắc các vạch giờ từ sáu giờ sáng đến sáu giờ chiều. Ở giữa phiến đá dựng một thanh kim loại nghiêng, gọi là kim chỉ bóng. Khi trời nắng, bóng của kim đổ xuống mặt đá, chỉ gần đúng giờ tại địa phương. Nhiều học sinh mới vào trường thường tò mò dừng lại ngắm chiếc đồng hồ lạ lùng này.\n\nThầy dạy khoa học giải thích, Trái Đất tự quay quanh trục của nó, nên vị trí của Mặt Trời trên bầu trời thay đổi theo thời gian. Buổi sáng, Mặt Trời ở phía đông, bóng kim đổ về phía tây. Đến trưa, Mặt Trời lên cao, bóng ngắn lại. Chiều xuống, Mặt Trời ngả về phía tây, bóng kim kéo dài về phía đông. Nhờ quan sát bóng nắng, người xưa đã biết chia ngày thành các khoảng thời gian để làm việc và nghỉ ngơi. Cách xem giờ này tuy đơn giản nhưng cho thấy sự quan sát tinh tế của con người từ rất lâu rồi.\n\nTuy nhiên, đồng hồ mặt trời cũng có hạn chế. Ngày nhiều mây hoặc mưa, bóng nắng mờ hoặc mất hẳn, không thể xem giờ. Ban đêm, đồng hồ hoàn toàn không hoạt động. Giờ chỉ trên mặt đá cũng chỉ gần đúng, còn phụ thuộc vào mùa và vị trí của nơi đặt đồng hồ. Vì vậy, ngày nay con người dùng đồng hồ cơ và đồng hồ điện tử chính xác hơn, nhưng đồng hồ mặt trời vẫn là một dụng cụ khoa học thú vị.\n\nGiờ ra chơi, lớp em thường vây quanh phiến đá, so sánh bóng kim với đồng hồ đeo tay của cô giáo. Có bạn ghi lại vị trí bóng lúc chín giờ và mười một giờ vào sổ quan sát. Em thấy khoa học không ở đâu xa, mà nằm ngay trong sân trường, trong ánh nắng và chiếc bóng nhỏ đang lặng lẽ di chuyển mỗi ngày.",
  "title": "Chiếc đồng hồ mặt trời trong sân trường",
  "topic": "Khoa học và khám phá"
+},
+{
+ "date": "2026-12-31",
+ "distractors": [
+  "Chậu hoa hồng đỏ thắm",
+  "Bạn Tuấn tưới hoa mỗi sáng",
+  "Cả lớp hái hoa mang về nhà",
+  "Hoa vạn thọ tượng trưng cho sự giàu có"
+ ],
+ "grade": 3,
+ "id": "2026-12-31-lop3-chau-hoa-van-tho-don-tet-cua-lop-em",
+ "pairs": [
+  {
+   "answer": "Chậu hoa vạn thọ vàng rực",
+   "evidence": "Cô giáo mang đến lớp một chậu hoa vạn thọ vàng rực",
+   "hint": "Em đọc câu thứ hai của bài nhé.",
+   "prompt": "Cô giáo mang đến lớp chậu hoa gì?"
+  },
+  {
+   "answer": "Sự khỏe mạnh và sống lâu",
+   "evidence": "hoa vạn thọ tượng trưng cho sự khỏe mạnh và sống lâu",
+   "hint": "Em tìm câu có chữ “tượng trưng” nhé.",
+   "prompt": "Hoa vạn thọ tượng trưng cho điều gì?"
+  },
+  {
+   "answer": "Tưới hoa mỗi sáng",
+   "evidence": "Bạn Lan được giao tưới hoa mỗi sáng",
+   "hint": "Em đọc câu cuối của đoạn một nhé.",
+   "prompt": "Bạn Lan được giao làm việc gì mỗi sáng?"
+  },
+  {
+   "answer": "Chúc ông bà khỏe mạnh, ba mẹ vui vẻ và bạn bè học giỏi",
+   "evidence": "em viết lời chúc ông bà khỏe mạnh, ba mẹ vui vẻ và bạn bè học giỏi",
+   "hint": "Em đọc đoạn hai, câu có chữ “thiệp” nhé.",
+   "prompt": "Em viết lời chúc gì trên thiệp?"
+  },
+  {
+   "answer": "Vì nụ hoa còn non, dễ gãy",
+   "evidence": "không rung chậu vì nụ hoa còn non, dễ gãy",
+   "hint": "Em tìm câu bắt đầu bằng “Cô nhắc” nhé.",
+   "prompt": "Vì sao cô nhắc không rung chậu hoa?"
+  },
+  {
+   "answer": "Nhớ giữ an toàn khi đi chơi xuân",
+   "evidence": "nhớ giữ an toàn khi đi chơi xuân",
+   "hint": "Em đọc đoạn cuối của bài nhé.",
+   "prompt": "Trước khi nghỉ Tết, cô dặn các em điều gì khi đi chơi xuân?"
+  }
+ ],
+ "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề Học kì 2",
+ "text": "Những ngày cuối năm, sân trường em rộn ràng đón Tết. Cô giáo mang đến lớp một chậu hoa vạn thọ vàng rực, đặt cạnh cửa sổ. Cô nói hoa vạn thọ tượng trưng cho sự khỏe mạnh và sống lâu, nên ngày Tết nhiều nhà thường chưng hoa này trước cửa. Bạn Lan được giao tưới hoa mỗi sáng, còn bạn Tuấn nhặt những lá úa vàng để cây luôn sạch đẹp.\n\nEm và các bạn cắt giấy đỏ làm thiệp chúc Tết, treo lên cành mai nhỏ ở góc lớp. Trên thiệp, em viết lời chúc ông bà khỏe mạnh, ba mẹ vui vẻ và bạn bè học giỏi. Cô nhắc cả lớp không hái hoa, không rung chậu vì nụ hoa còn non, dễ gãy. Nhìn những bông hoa vàng nở đều, lớp em như sáng hẳn lên trong nắng xuân.\n\nTrước khi nghỉ Tết, cả lớp chụp ảnh bên chậu hoa. Cô dặn các em về nhà phụ ba mẹ quét dọn, chúc Tết lễ phép và nhớ giữ an toàn khi đi chơi xuân. Em mong năm mới, ai cũng khỏe mạnh như lời chúc của hoa vạn thọ.",
+ "title": "Chậu hoa vạn thọ đón Tết của lớp em",
+ "topic": "Tết và mùa xuân (HK2)"
+},
+{
+ "date": "2026-12-31",
+ "distractors": [
+  "Diều của bạn Hoa màu xanh lá",
+  "Cả lớp thả diều trên sân thượng của trường",
+  "Bạn Nam giữ cuộn dây còn em nâng diều",
+  "Khi gió yếu, em cắt đứt dây diều"
+ ],
+ "grade": 3,
+ "id": "2026-12-31-lop3-buoi-tha-dieu-tren-bai-co-sau-truong",
+ "pairs": [
+  {
+   "answer": "Bãi cỏ sau trường",
+   "evidence": "lớp em ra bãi cỏ sau trường để thả diều",
+   "hint": "Em đọc câu đầu tiên của bài nhé.",
+   "prompt": "Lớp em ra đâu để thả diều?"
+  },
+  {
+   "answer": "Hình cánh chim",
+   "evidence": "con diều giấy hình cánh chim",
+   "hint": "Em tìm câu có tên bạn Nam ở đoạn một nhé.",
+   "prompt": "Con diều của bạn Nam có hình gì?"
+  },
+  {
+   "answer": "Đường dây điện",
+   "evidence": "đứng cách xa đường dây điện",
+   "hint": "Em đọc câu cuối của đoạn một nhé.",
+   "prompt": "Cô giáo dặn cả lớp đứng cách xa điều gì?"
+  },
+  {
+   "answer": "Có đuôi dài uốn lượn như con rắn nhỏ",
+   "evidence": "diều của bạn Bình có đuôi dài uốn lượn như con rắn nhỏ",
+   "hint": "Em đọc đoạn hai, câu có tên bạn Bình nhé.",
+   "prompt": "Diều của bạn Bình có điểm gì đặc biệt?"
+  },
+  {
+   "answer": "Kéo dây nhẹ nhàng",
+   "evidence": "Khi gió yếu, em kéo dây nhẹ nhàng để diều không rơi xuống đất",
+   "hint": "Em đọc câu cuối của đoạn hai nhé.",
+   "prompt": "Khi gió yếu, em làm gì để diều không rơi?"
+  },
+  {
+   "answer": "Cuốn dây, gấp diều và nhặt giấy vụn bỏ vào thùng rác",
+   "evidence": "Chúng em cuốn dây, gấp diều cẩn thận rồi nhặt hết giấy vụn bỏ vào thùng rác",
+   "hint": "Em đọc đoạn cuối của bài nhé.",
+   "prompt": "Cuối buổi, chúng em làm gì trước khi về?"
+  }
+ ],
+ "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề Học kì 2",
+ "text": "Chiều thứ sáu, sau giờ học, lớp em ra bãi cỏ sau trường để thả diều. Trời trong xanh, gió thổi nhẹ làm cỏ lay động. Bạn Nam cầm con diều giấy hình cánh chim, còn em giữ cuộn dây. Cô giáo dặn cả lớp đứng cách xa đường dây điện và không chạy vào khu vực đang trồng rau của trường.\n\nNam nâng diều lên cao rồi chạy vài bước. Em thả dây từ từ, con diều chao qua chao lại rồi bay vút lên trời. Các bạn reo lên thích thú. Diều của bạn Hoa màu đỏ, diều của bạn Bình có đuôi dài uốn lượn như con rắn nhỏ. Khi gió yếu, em kéo dây nhẹ nhàng để diều không rơi xuống đất.\n\nCuối buổi, cô khen cả lớp biết chơi đoàn kết và giữ gìn bãi cỏ sạch sẽ. Chúng em cuốn dây, gấp diều cẩn thận rồi nhặt hết giấy vụn bỏ vào thùng rác. Trên đường về, em vẫn nhớ mãi cánh diều bay cao giữa bầu trời chiều, như mang theo ước mơ của em bay xa.",
+ "title": "Buổi thả diều trên bãi cỏ sau trường",
+ "topic": "Hoạt động ngoài trời (HK2)"
+},
+{
+ "date": "2026-12-31",
+ "distractors": [
+  "Bố Sơn là giáo viên ở trường bản",
+  "Sơn mơ trở thành phi công lái máy bay",
+  "Đám cháy do sét đánh trúng cây khô",
+  "Rừng chỉ có ích vì cho gỗ để bán",
+  "Sơn trồng cây ở sân nhà mình vào mỗi buổi tối"
+ ],
+ "grade": 5,
+ "id": "2026-12-31-lop5-uoc-mo-cua-nguoi-giu-rung-tre",
+ "pairs": [
+  {
+   "answer": "Kiểm lâm",
+   "evidence": "Bố Sơn là kiểm lâm",
+   "hint": "Em đọc đoạn một, câu có chữ “kiểm lâm” nhé.",
+   "prompt": "Bố của Sơn làm nghề gì?"
+  },
+  {
+   "answer": "Nguy cơ cháy rừng luôn rình rập",
+   "evidence": "vào mùa khô, khi nguy cơ cháy rừng luôn rình rập",
+   "hint": "Em đọc câu cuối của đoạn một nhé.",
+   "prompt": "Vào mùa khô, công việc của bố Sơn vất vả hơn vì điều gì?"
+  },
+  {
+   "answer": "Người đi rừng bất cẩn",
+   "evidence": "đám cháy nhỏ do người đi rừng bất cẩn gây ra",
+   "hint": "Em đọc câu đầu của đoạn hai nhé.",
+   "prompt": "Đám cháy nhỏ trong rừng do nguyên nhân nào gây ra?"
+  },
+  {
+   "answer": "Giữ nguồn nước, chống xói mòn và làm không khí trong lành",
+   "evidence": "rừng không chỉ là nơi ở của muông thú mà còn giữ nguồn nước, chống xói mòn và làm cho không khí trong lành",
+   "hint": "Em tìm câu có chữ “giữ nguồn nước” nhé.",
+   "prompt": "Theo bài, rừng có những vai trò gì?"
+  },
+  {
+   "answer": "Lũ quét và hạn hán",
+   "evidence": "Mất rừng, bản làng sẽ phải đối mặt với lũ quét và hạn hán",
+   "hint": "Em đọc câu cuối của đoạn hai nhé.",
+   "prompt": "Mất rừng, bản làng sẽ phải đối mặt với điều gì?"
+  },
+  {
+   "answer": "Tên của từng loài cây quanh trường",
+   "evidence": "ghi vào sổ tay tên của từng loài cây",
+   "hint": "Em đọc đoạn ba, phần Sơn học môn khoa học nhé.",
+   "prompt": "Sơn ghi điều gì vào sổ tay của mình?"
+  },
+  {
+   "answer": "Trồng thêm cây xanh, tưới nước và cắm biển nhắc bảo vệ rừng",
+   "evidence": "Sơn cùng các bạn trồng thêm cây xanh ở bìa rừng, tưới nước và cắm biển nhắc mọi người bảo vệ rừng",
+   "hint": "Em tìm câu có chữ “cuối tuần” nhé.",
+   "prompt": "Vào ngày cuối tuần, Sơn cùng các bạn làm gì ở bìa rừng?"
+  },
+  {
+   "answer": "Khi mình bắt đầu hành động từ những việc nhỏ nhất ngay hôm nay",
+   "evidence": "ước mơ chỉ thành hiện thực khi mình bắt đầu hành động từ những việc nhỏ nhất ngay hôm nay",
+   "hint": "Em đọc đoạn cuối của bài nhé.",
+   "prompt": "Theo Sơn, ước mơ thành hiện thực khi nào?"
+  }
+ ],
+ "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề Học kì 2",
+ "text": "Sơn sinh ra ở một bản nhỏ dưới chân núi, nơi rừng cây xanh mát bao quanh những mái nhà sàn. Từ nhỏ, em đã theo bố vào rừng hái nấm, nghe tiếng chim hót và học cách nhận biết dấu chân của các loài thú. Bố Sơn là kiểm lâm, ngày nào cũng đi tuần tra, ghi chép những cây gỗ quý và nhắc bà con không đốt rừng làm nương rẫy bừa bãi. Sơn ngưỡng mộ bố, nhưng em cũng nhận ra công việc của bố rất vất vả, nhất là vào mùa khô, khi nguy cơ cháy rừng luôn rình rập.\n\nMột lần, Sơn chứng kiến đám cháy nhỏ do người đi rừng bất cẩn gây ra. Lửa lan nhanh trên lớp lá khô, khói bốc lên mù mịt. Bố Sơn cùng các chú kiểm lâm và bà con trong bản phải vất vả nhiều giờ mới dập tắt được lửa. Nhìn những thân cây non cháy sém, Sơn buồn lắm. Em hiểu rằng rừng không chỉ là nơi ở của muông thú mà còn giữ nguồn nước, chống xói mòn và làm cho không khí trong lành. Mất rừng, bản làng sẽ phải đối mặt với lũ quét và hạn hán.\n\nTừ hôm đó, Sơn quyết tâm học thật giỏi để sau này trở thành kiểm lâm như bố. Em chăm chỉ học môn khoa học, tập quan sát cây cối quanh trường và ghi vào sổ tay tên của từng loài cây. Vào ngày cuối tuần, Sơn cùng các bạn trồng thêm cây xanh ở bìa rừng, tưới nước và cắm biển nhắc mọi người bảo vệ rừng. Thầy giáo khen Sơn là người giữ rừng trẻ tuổi nhất của bản.\n\nSơn mơ một ngày, những cánh rừng quanh bản sẽ xanh tốt hơn, chim chóc về làm tổ nhiều hơn. Em tin rằng ước mơ chỉ thành hiện thực khi mình bắt đầu hành động từ những việc nhỏ nhất ngay hôm nay. Với Sơn, bảo vệ rừng chính là bảo vệ ngôi nhà chung của con người và muôn loài.",
+ "title": "Ước mơ của người giữ rừng trẻ",
+ "topic": "Ước mơ và thiên nhiên (HK2)"
 }
 ];
