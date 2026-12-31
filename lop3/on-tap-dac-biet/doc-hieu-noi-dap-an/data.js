@@ -2910,5 +2910,177 @@ window.MATCH_LESSONS=[
  "text": "Sơn sinh ra ở một bản nhỏ dưới chân núi, nơi rừng cây xanh mát bao quanh những mái nhà sàn. Từ nhỏ, em đã theo bố vào rừng hái nấm, nghe tiếng chim hót và học cách nhận biết dấu chân của các loài thú. Bố Sơn là kiểm lâm, ngày nào cũng đi tuần tra, ghi chép những cây gỗ quý và nhắc bà con không đốt rừng làm nương rẫy bừa bãi. Sơn ngưỡng mộ bố, nhưng em cũng nhận ra công việc của bố rất vất vả, nhất là vào mùa khô, khi nguy cơ cháy rừng luôn rình rập.\n\nMột lần, Sơn chứng kiến đám cháy nhỏ do người đi rừng bất cẩn gây ra. Lửa lan nhanh trên lớp lá khô, khói bốc lên mù mịt. Bố Sơn cùng các chú kiểm lâm và bà con trong bản phải vất vả nhiều giờ mới dập tắt được lửa. Nhìn những thân cây non cháy sém, Sơn buồn lắm. Em hiểu rằng rừng không chỉ là nơi ở của muông thú mà còn giữ nguồn nước, chống xói mòn và làm cho không khí trong lành. Mất rừng, bản làng sẽ phải đối mặt với lũ quét và hạn hán.\n\nTừ hôm đó, Sơn quyết tâm học thật giỏi để sau này trở thành kiểm lâm như bố. Em chăm chỉ học môn khoa học, tập quan sát cây cối quanh trường và ghi vào sổ tay tên của từng loài cây. Vào ngày cuối tuần, Sơn cùng các bạn trồng thêm cây xanh ở bìa rừng, tưới nước và cắm biển nhắc mọi người bảo vệ rừng. Thầy giáo khen Sơn là người giữ rừng trẻ tuổi nhất của bản.\n\nSơn mơ một ngày, những cánh rừng quanh bản sẽ xanh tốt hơn, chim chóc về làm tổ nhiều hơn. Em tin rằng ước mơ chỉ thành hiện thực khi mình bắt đầu hành động từ những việc nhỏ nhất ngay hôm nay. Với Sơn, bảo vệ rừng chính là bảo vệ ngôi nhà chung của con người và muôn loài.",
  "title": "Ước mơ của người giữ rừng trẻ",
  "topic": "Ước mơ và thiên nhiên (HK2)"
+},
+{
+ "date": "2027-01-01",
+ "distractors": [
+  "Hàng dừa xanh và bụi hoa hồng vàng",
+  "Thuyền của bác Tư chở đầy lúa chín",
+  "Mẹ nhắc em bơi xuống sông tập bơi",
+  "Em hứa sẽ trồng cây cau trước nhà ngoại"
+ ],
+ "grade": 3,
+ "id": "2027-01-01-lop3-dong-song-que-ngoai-vao-buoi-sang",
+ "pairs": [
+  {
+   "answer": "Hàng cau cao vút và bụi hoa dâm bụt đỏ tươi",
+   "evidence": "hai bên là hàng cau cao vút và những bụi hoa dâm bụt đỏ tươi",
+   "hint": "Em đọc câu thứ hai của bài nhé.",
+   "prompt": "Hai bên con đường làng có gì?"
+  },
+  {
+   "answer": "Trong xanh, in bóng mây trắng",
+   "evidence": "mặt nước trong xanh in bóng mây trắng",
+   "hint": "Em đọc câu đầu đoạn hai nhé.",
+   "prompt": "Mặt nước dòng sông quê ngoại như thế nào?"
+  },
+  {
+   "answer": "Những sọt rau xanh mướt",
+   "evidence": "trên thuyền đầy những sọt rau xanh mướt",
+   "hint": "Em tìm câu có tên bác Tư nhé.",
+   "prompt": "Trên thuyền của bác Tư có gì?"
+  },
+  {
+   "answer": "Nhiều cá tôm",
+   "evidence": "mỗi mùa nước nổi, sông mang về nhiều cá tôm cho cả làng",
+   "hint": "Em tìm câu có chữ “nước nổi” nhé.",
+   "prompt": "Mỗi mùa nước nổi, dòng sông mang về điều gì cho cả làng?"
+  },
+  {
+   "answer": "Không bước xuống mép sông trơn trượt",
+   "evidence": "Mẹ nhắc em không được bước xuống mép sông trơn trượt",
+   "hint": "Em đọc đoạn cuối, câu có chữ “Mẹ nhắc” nhé.",
+   "prompt": "Mẹ nhắc em điều gì khi ngồi bên bờ sông?"
+  },
+  {
+   "answer": "Vẽ lại dòng sông quê ngoại",
+   "evidence": "em hứa sẽ vẽ lại dòng sông quê ngoại để tặng ngoại",
+   "hint": "Em đọc câu cuối của bài nhé.",
+   "prompt": "Em hứa sẽ làm gì để tặng ngoại dịp Tết?"
+  }
+ ],
+ "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề Học kì 2",
+ "text": "Sáng sớm, em theo mẹ về thăm nhà ngoại ở quê. Con đường làng còn ướt sương, hai bên là hàng cau cao vút và những bụi hoa dâm bụt đỏ tươi. Gió thổi nhẹ làm lá cau xào xạc như đang thì thầm kể chuyện. Từ xa, em đã nghe tiếng nước chảy rì rào dưới chân cầu gỗ.\n\nDòng sông quê ngoại hiền hòa, mặt nước trong xanh in bóng mây trắng. Thuyền của bác Tư chầm chậm trôi, trên thuyền đầy những sọt rau xanh mướt. Ngoại bảo ngày xưa, mỗi mùa nước nổi, sông mang về nhiều cá tôm cho cả làng. Nhờ dòng sông, ruộng lúa hai bên bờ luôn xanh tốt quanh năm, bà con có đủ gạo ăn và còn chia sẻ cho nhau khi khó khăn.\n\nEm ngồi bên bờ, thả một chiếc lá khô xuống nước và nhìn nó trôi xa dần. Mấy chú chim nhỏ bay lượn trên mặt sông, hót líu lo chào ngày mới. Mẹ nhắc em không được bước xuống mép sông trơn trượt. Trước khi về, em hứa sẽ vẽ lại dòng sông quê ngoại để tặng ngoại trong dịp Tết sắp tới.",
+ "title": "Dòng sông quê ngoại vào buổi sáng",
+ "topic": "Cảnh vật quê hương (HK2)"
+},
+{
+ "date": "2027-01-01",
+ "distractors": [
+  "Bác sĩ chữa bệnh cho trẻ em",
+  "Mai giữ chiếc cặp sách đầu tiên",
+  "Mỗi chiều, Mai dạy em trai học hát",
+  "Mai tin ước mơ tự đến mà không cần cố gắng"
+ ],
+ "grade": 3,
+ "id": "2027-01-01-lop3-uoc-mo-lam-co-giao-cua-be-mai",
+ "pairs": [
+  {
+   "answer": "Cô giáo dạy lớp Một",
+   "evidence": "em muốn trở thành cô giáo dạy lớp Một",
+   "hint": "Em đọc đoạn một, câu có tên bé Mai nhé.",
+   "prompt": "Bé Mai mơ ước trở thành ai?"
+  },
+  {
+   "answer": "Rụt rè, chưa biết đọc chữ",
+   "evidence": "ngày đầu đi học, em còn rụt rè, chưa biết đọc chữ",
+   "hint": "Em đọc câu đầu đoạn hai nhé.",
+   "prompt": "Ngày đầu đi học, Mai như thế nào?"
+  },
+  {
+   "answer": "Nắm tay Mai, dạy từng nét chữ và khen khi em đọc đúng",
+   "evidence": "Cô giáo đầu tiên đã nắm tay Mai, dạy em từng nét chữ và khen em mỗi khi em đọc đúng",
+   "hint": "Em tìm câu có chữ “nắm tay” nhé.",
+   "prompt": "Cô giáo đầu tiên đã giúp Mai điều gì?"
+  },
+  {
+   "answer": "Cuốn vở tập viết đầu tiên",
+   "evidence": "Mai luôn giữ cuốn vở tập viết đầu tiên như một kỉ niệm quý",
+   "hint": "Em đọc câu cuối đoạn hai nhé.",
+   "prompt": "Mai giữ vật gì như một kỉ niệm quý?"
+  },
+  {
+   "answer": "Những chú gấu bông xếp thành lớp học nhỏ",
+   "evidence": "Mai xếp những chú gấu bông thành một lớp học nhỏ rồi tập giảng bài cho chúng",
+   "hint": "Em đọc đoạn cuối, câu đầu tiên nhé.",
+   "prompt": "Mỗi chiều, Mai tập giảng bài cho ai?"
+  },
+  {
+   "answer": "Nếu cố gắng mỗi ngày, ước mơ sẽ thành sự thật",
+   "evidence": "nếu cố gắng mỗi ngày, ước mơ của em sẽ thành sự thật",
+   "hint": "Em đọc câu cuối của bài nhé.",
+   "prompt": "Mai tin điều gì về ước mơ của mình?"
+  }
+ ],
+ "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề Học kì 2",
+ "text": "Trong giờ tập làm văn, cô giáo hỏi cả lớp về ước mơ sau này. Bé Mai giơ tay thật cao và nói em muốn trở thành cô giáo dạy lớp Một. Các bạn tò mò hỏi vì sao Mai lại chọn nghề ấy, Mai mỉm cười rồi kể cho cả lớp nghe.\n\nMai kể, ngày đầu đi học, em còn rụt rè, chưa biết đọc chữ. Cô giáo đầu tiên đã nắm tay Mai, dạy em từng nét chữ và khen em mỗi khi em đọc đúng. Nhờ cô, Mai dần yêu sách và không còn sợ đến trường nữa. Từ đó, Mai luôn giữ cuốn vở tập viết đầu tiên như một kỉ niệm quý, thỉnh thoảng lại mở ra xem những dòng chữ còn nguệch ngoạc ngày xưa.\n\nMỗi chiều, Mai xếp những chú gấu bông thành một lớp học nhỏ rồi tập giảng bài cho chúng. Mai còn chăm chỉ đọc truyện, viết chữ ngay ngắn và giúp bạn cùng bàn khi bạn chưa hiểu bài. Cô giáo khen Mai biết nghĩ cho người khác. Mai tin rằng, nếu cố gắng mỗi ngày, ước mơ của em sẽ thành sự thật.",
+ "title": "Ước mơ làm cô giáo của bé Mai",
+ "topic": "Ước mơ (HK2)"
+},
+{
+ "date": "2027-01-01",
+ "distractors": [
+  "Bên bờ biển cát trắng",
+  "Hoa mai vàng nở rộ trước cổng bản",
+  "Đội của chị Sùng gói nhanh nhất",
+  "Hội chợ chỉ để mua bán kiếm lời",
+  "Em mang về một tấm vải thổ cẩm"
+ ],
+ "grade": 5,
+ "id": "2027-01-01-lop5-hoi-cho-xuan-o-ban-nho-vung-cao",
+ "pairs": [
+  {
+   "answer": "Giữa thung lũng",
+   "evidence": "bản nhỏ nằm giữa thung lũng",
+   "hint": "Em đọc câu đầu tiên của bài nhé.",
+   "prompt": "Bản nhỏ nằm ở đâu?"
+  },
+  {
+   "answer": "Nụ hoa đào hồng nhạt vừa hé nở",
+   "evidence": "những nụ hoa hồng nhạt vừa hé nở, báo hiệu mùa xuân đang đến rất gần",
+   "hint": "Em tìm câu có chữ “cành đào” nhé.",
+   "prompt": "Điều gì báo hiệu mùa xuân đang đến rất gần?"
+  },
+  {
+   "answer": "Những tấm vải thổ cẩm rực rỡ",
+   "evidence": "Gian hàng của chị Pàng bày những tấm vải thổ cẩm rực rỡ",
+   "hint": "Em đọc đoạn hai, câu có tên chị Pàng nhé.",
+   "prompt": "Gian hàng của chị Pàng bày bán gì?"
+  },
+  {
+   "answer": "Hạt giống rau",
+   "evidence": "các bạn học sinh bày sạp sách cũ để đổi lấy hạt giống rau",
+   "hint": "Em tìm câu có chữ “sách cũ” nhé.",
+   "prompt": "Các bạn học sinh bày sạp sách cũ để đổi lấy gì?"
+  },
+  {
+   "answer": "Nhanh nhất nhưng bánh hơi lệch",
+   "evidence": "Đội của anh Giàng gói nhanh nhất nhưng chiếc bánh lại hơi lệch",
+   "hint": "Em đọc đoạn ba, câu có tên anh Giàng nhé.",
+   "prompt": "Đội của anh Giàng gói bánh thế nào?"
+  },
+  {
+   "answer": "Gói chậm mà bánh vuông vức, chặt tay",
+   "evidence": "đội của chị Sùng gói chậm mà bánh vuông vức, chặt tay",
+   "hint": "Em so sánh hai đội trong đoạn ba nhé.",
+   "prompt": "Đội của chị Sùng có điểm gì khác đội anh Giàng?"
+  },
+  {
+   "answer": "Vì giữ được nghề truyền thống của bản",
+   "evidence": "điều quan trọng không chỉ là thắng thua mà còn là giữ được nghề truyền thống của bản",
+   "hint": "Em đọc câu cuối đoạn ba nhé.",
+   "prompt": "Vì sao ban giám khảo khen cả hai đội?"
+  },
+  {
+   "answer": "Gặp gỡ, sẻ chia và dạy con cháu nhớ về cội nguồn",
+   "evidence": "là dịp để người trong bản gặp gỡ, sẻ chia và dạy con cháu nhớ về cội nguồn",
+   "hint": "Em đọc đoạn cuối, câu có chữ “Em hiểu rằng” nhé.",
+   "prompt": "Theo em trong bài, hội chợ xuân còn là dịp để làm gì?"
+  }
+ ],
+ "sourceNote": "Văn bản luyện tập tự soạn theo chủ đề Học kì 2",
+ "text": "Những ngày giáp Tết, bản nhỏ nằm giữa thung lũng bỗng rộn ràng hẳn lên. Từ sáng sớm, tiếng trống hội đã vang qua những mái nhà sàn, gọi mọi người ra sân chung. Trên cành đào trước cổng bản, những nụ hoa hồng nhạt vừa hé nở, báo hiệu mùa xuân đang đến rất gần. Trẻ con mặc áo mới, chạy tung tăng theo mẹ, tiếng cười vang khắp con dốc nhỏ.\n\nHội chợ xuân năm nay có nhiều gian hàng do chính bà con trong bản dựng nên. Gian hàng của chị Pàng bày những tấm vải thổ cẩm rực rỡ, đường thêu tỉ mỉ như kể câu chuyện của núi rừng. Bên cạnh, ông Lử bán mật ong rừng vàng óng, còn các bạn học sinh bày sạp sách cũ để đổi lấy hạt giống rau. Ai đi qua cũng dừng lại hỏi han, cười nói thân tình. Có người không mua gì vẫn ghé vào chúc Tết, khiến hội chợ càng thêm ấm áp.\n\nĐiều làm em nhớ nhất là cuộc thi gói bánh chưng giữa các đội thanh niên. Lá dong được rửa sạch, gạo nếp trắng tinh, nhân đậu xanh thơm bùi. Đội của anh Giàng gói nhanh nhất nhưng chiếc bánh lại hơi lệch, còn đội của chị Sùng gói chậm mà bánh vuông vức, chặt tay. Ban giám khảo khen cả hai đội, vì điều quan trọng không chỉ là thắng thua mà còn là giữ được nghề truyền thống của bản.\n\nChiều xuống, mọi người cùng ngồi quanh bếp lửa, chia nhau miếng bánh còn nóng hổi. Người già kể chuyện ngày xưa, trẻ nhỏ lắng nghe, mắt sáng lên vì thích thú. Em hiểu rằng hội chợ xuân không chỉ để mua bán, mà còn là dịp để người trong bản gặp gỡ, sẻ chia và dạy con cháu nhớ về cội nguồn. Khi ra về, em mang theo một túi hạt giống nhỏ, hứa sẽ gieo xuống vườn nhà như gieo một niềm hi vọng cho năm mới.",
+ "title": "Hội chợ xuân ở bản nhỏ vùng cao",
+ "topic": "Tết và mùa xuân (HK2)"
 }
 ];
